@@ -2,7 +2,7 @@
 <html lang="en" data-theme="morning">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Fields Hub" />
@@ -1737,6 +1737,385 @@
       .tl-grid, .tl-body { grid-template-columns: 40px repeat(var(--tl-cols), minmax(0, 1fr)); }
       .photo-info { padding: 20px; }
     }
+
+    /* ===== Redesign: calmer header, bottom tab bar on phones, bigger touch targets ===== */
+    .header-inner { padding: 10px 0; gap: 0; }
+    .header-top-row { align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+    .brand-group { order: 1; }
+    .status-widgets { order: 3; margin-left: auto; flex-wrap: nowrap; gap: 8px; }
+    .nav-tabs {
+      order: 2;
+      flex: 0 1 auto;
+      margin: 0 auto;
+      justify-content: center;
+      flex-wrap: nowrap;
+      background: transparent;
+      border: none;
+      padding: 0;
+      gap: 4px;
+    }
+    .nav-tab {
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      gap: 7px;
+      border-radius: 12px;
+      min-height: 42px;
+    }
+    .nav-tab svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .nav-tab.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .nav-icon-wrap { position: relative; display: inline-flex; }
+    .nav-icon-wrap .sync-indicator-dot {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      width: 9px;
+      height: 9px;
+      border: 1.5px solid var(--card-solid);
+    }
+    .nav-tab .sync-age-tag { display: none; }
+    .lock-pill {
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+
+    /* Family filter row (lives on the calendar page now) */
+    .filter-strip {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 2px 2px 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .fam-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 14px 4px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 44px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.15s ease;
+    }
+    .fam-chip:active { transform: scale(0.97); }
+    .fam-chip.fam-tag { padding-left: 14px; }
+    .fam-chip.active { background: var(--text-primary); color: var(--card-solid); border-color: transparent; }
+    .fam-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px var(--ring, transparent);
+      background: var(--surface-soft);
+      flex-shrink: 0;
+    }
+    .fam-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .fam-initial {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+    .fam-all { font-size: 1.05rem; }
+
+    /* Bigger touch targets */
+    .today-btn, .primary-btn { min-height: 40px; }
+    .icon-btn { width: 40px; height: 40px; }
+    .mini-action-btn { width: 34px; height: 34px; }
+
+    /* Chore cards */
+    .chores-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .kid-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-top: 5px solid var(--member);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .kid-head { display: flex; align-items: center; gap: 12px; }
+    .member-avatar-xl { width: 50px; height: 50px; }
+    .kid-head-text { flex: 1; min-width: 0; }
+    .kid-name { font-size: 1.2rem; font-weight: 800; }
+    .kid-sub { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .star-pill.big { font-size: 0.95rem; padding: 6px 12px; }
+    .kid-progress { height: 6px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; }
+    .kid-progress span { display: block; height: 100%; background: var(--member); border-radius: 99px; transition: width 0.3s ease; }
+    .bonus-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .bonus-row button {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 36px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .bonus-row button.minus { margin-left: auto; color: var(--text-muted); }
+    .kid-chores { display: flex; flex-direction: column; gap: 8px; }
+    .chore-row { display: flex; align-items: stretch; gap: 4px; }
+    .chore-tap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 58px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .chore-tap:hover { background: var(--surface-hover); }
+    .chore-tap:active { transform: scale(0.98); }
+    .chore-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid var(--member);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .chore-row.done .chore-circle { background: var(--member); }
+    .chore-row.done .chore-text { text-decoration: line-through; opacity: 0.55; }
+    .chore-row-text { flex: 1; min-width: 0; font-size: 0.98rem; font-weight: 700; overflow-wrap: anywhere; }
+    .chore-row-stars { font-size: 0.8rem; font-weight: 800; color: #D97706; flex-shrink: 0; }
+    .chore-edit {
+      width: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      opacity: 0.55;
+    }
+    .chore-edit:hover { opacity: 1; background: var(--surface-soft); }
+    .add-chore-link {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      color: var(--accent-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .kid-empty { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; padding: 6px 2px; }
+    .danger-btn { color: #DC2626 !important; }
+
+    /* Allowance payouts */
+    .allowance-kid-card { gap: 10px; }
+    .payout-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding: 10px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+    .payout-label { font-size: 0.84rem; font-weight: 800; }
+    .payout-sub { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .pay-btn {
+      border: none;
+      background: #059669;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .paid-badge { font-size: 0.8rem; font-weight: 800; color: #059669; }
+    .paid-badge.muted { color: var(--text-muted); }
+    [data-theme="b5"] .paid-badge:not(.muted) { color: #34D399; }
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .payout-history summary { cursor: pointer; font-size: 0.8rem; font-weight: 800; color: var(--text-secondary); padding: 4px 2px; }
+    .payout-history .payout-line { margin-top: 6px; }
+    .unpaid-dot { background: #F59E0B; color: #FFFFFF; border-radius: 999px; padding: 1px 8px; font-size: 0.68rem; margin-left: 6px; }
+
+    .tl-count {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0;
+      margin-top: 2px;
+    }
+    .tl-count.inline { display: inline; margin-right: 8px; font-size: 0.7rem; }
+
+    .device-tag {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .trust-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+    .trust-row input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+    .trust-row small { color: var(--text-muted); font-weight: 600; }
+
+    @media (max-width: 1500px) {
+      .weather-tomorrow { display: none; }
+    }
+
+    /* Tablets / small laptops: tabs get their own row */
+    @media (max-width: 1180px) {
+      .nav-tabs { margin: 0; }
+      .nav-tabs { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+      .status-widgets { order: 2; }
+    }
+
+    /* Phones: tabs become a bottom bar like a normal app */
+    @media (max-width: 720px) {
+      /* No blur on the phone header: a blurred parent would trap the fixed bottom bar inside it */
+      .app-header { position: relative; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .header-top-row { flex-wrap: nowrap; gap: 8px; }
+      /* The phone already shows the time, so the clock pill gives its space to the weather */
+      .brand-text p, .clock-pill, .weather-tomorrow, .lock-word { display: none; }
+      .lock-pill { padding: 8px 10px; min-height: 36px; }
+      .brand-group { gap: 8px; min-width: 0; }
+      .brand-text h1 { font-size: 0.95rem; white-space: nowrap; }
+      .weather-card .weather-emoji { font-size: 1rem; }
+      .weather-card { gap: 5px; padding: 6px 8px; }
+      .weather-temp { font-size: 0.78rem; }
+      .header-top-row { justify-content: space-between; }
+      .status-widgets { margin-left: 0; min-width: 0; }
+      .brand-text h1 { font-size: 1rem; }
+      .status-widgets { gap: 6px; }
+      .weather-card { padding: 6px 10px; }
+      .weather-day { display: none; }
+      .nav-tabs {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        flex-basis: auto;
+        justify-content: space-around;
+        overflow: visible;
+        background: var(--header-bg);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border-subtle);
+        border-radius: 0;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      }
+      .nav-tab {
+        flex: 1;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 0.66rem;
+        padding: 6px 2px;
+        min-height: 52px;
+        border-radius: 12px;
+      }
+      .nav-tab.active { background: transparent; color: var(--accent-primary); box-shadow: none; }
+      .nav-tab svg { width: 24px; height: 24px; }
+      .main-container { margin-bottom: calc(90px + env(safe-area-inset-bottom)); }
+      .toast { bottom: calc(92px + env(safe-area-inset-bottom)); right: 12px; left: 12px; text-align: center; }
+      .chores-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 380px) {
+      .brand-text h1 { font-size: 0.85rem; }
+      .weather-card .weather-emoji { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1749,9 +2128,21 @@
           <div class="brand-icon brand-date" aria-hidden="true"><span class="brand-month" id="brandMonth">DEC</span><span class="brand-day" id="brandDay">10</span></div>
           <div class="brand-text">
             <h1>Fields Family Hub</h1>
-            <p>Raeford, NC • Skylight Command</p>
+            <p>Raeford, NC</p>
           </div>
         </div>
+
+        <nav class="nav-tabs" aria-label="Primary Views">
+          <button class="nav-tab active" data-view="calendar" onclick="switchView('calendar')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+          <button class="nav-tab" data-view="chores" onclick="switchView('chores')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Chores</span></button>
+          <button class="nav-tab" data-view="meals" onclick="switchView('meals')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.3-3.5 3.8-3.5 7v3H17"/></svg><span>Meals</span></button>
+          <button class="nav-tab" data-view="lists" onclick="switchView('lists')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Lists</span></button>
+          <button class="nav-tab" data-view="sync" onclick="switchView('sync')">
+            <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="sync-indicator-dot" id="navSyncDot"></span></span>
+            <span>Settings</span>
+            <span class="sync-age-tag" id="navSyncAge">Local</span>
+          </button>
+        </nav>
 
         <div class="status-widgets">
           <div class="clock-pill" aria-label="Live Clock">
@@ -1769,7 +2160,7 @@
                 <span class="weather-temp" id="wTodayTemp">49° H:50° L:46°</span>
               </div>
             </div>
-            <div class="weather-card">
+            <div class="weather-card weather-tomorrow">
               <span class="weather-emoji" id="wTomorrowIcon">☁️</span>
               <div class="weather-info">
                 <span class="weather-day" id="wTomorrowLabel">Tomorrow</span>
@@ -1777,42 +2168,17 @@
               </div>
             </div>
           </div>
+
+          <button class="lock-pill" id="parentLockBtn" hidden onclick="toggleParentLock()" title="Parent PIN lock">🔒 Locked</button>
         </div>
       </div>
-
-      <div class="header-mid-row">
-        <nav class="nav-tabs" aria-label="Primary Views">
-          <button class="nav-tab active" data-view="calendar" onclick="switchView('calendar')">🗓️ Calendar</button>
-          <button class="nav-tab" data-view="chores" onclick="switchView('chores')">⭐ Chores &amp; Rewards</button>
-          <button class="nav-tab" data-view="meals" onclick="switchView('meals')">🍽️ Meals &amp; Grocery</button>
-          <button class="nav-tab" data-view="lists" onclick="switchView('lists')">📝 Lists</button>
-          <button class="nav-tab" data-view="sync" onclick="switchView('sync')">
-            <span class="sync-indicator-dot" id="navSyncDot"></span>
-            ⚙️ Settings &amp; Sync
-            <span class="sync-age-tag" id="navSyncAge">Local</span>
-          </button>
-        </nav>
-
-        <div class="theme-controls-wrap">
-          <div class="theme-switcher" aria-label="Backdrop Theme">
-            <button class="theme-btn" data-theme-btn="auto" onclick="setThemeMode('auto')">🕒 Auto</button>
-            <button class="theme-btn active" data-theme-btn="morning" onclick="setThemeMode('morning')">🌤️ Morning Sky</button>
-            <button class="theme-btn" data-theme-btn="sunset" onclick="setThemeMode('sunset')">🌅 Sunset Glow</button>
-            <button class="theme-btn" data-theme-btn="b5" onclick="setThemeMode('b5')">🌌 B5 Twilight</button>
-          </div>
-          <button class="theme-btn" id="nightDimBtn" style="background:var(--surface-soft); border:1px solid var(--border-subtle);" onclick="toggleNightDimManual()" title="Dim screen for nighttime display">🌙 Dim: Auto</button>
-          <button class="theme-btn" style="background:var(--surface-soft); border:1px solid var(--border-subtle);" onclick="startPhotoMode()" title="Photo frame mode with clock and schedule">🖼️ Photo Mode</button>
-          <button class="theme-btn" id="parentLockBtn" hidden style="background:var(--surface-soft); border:1px solid var(--border-subtle);" onclick="toggleParentLock()" title="Parent PIN lock">🔒 Locked</button>
-        </div>
-      </div>
-
-      <div class="filter-strip" id="filterStrip"></div>
     </div>
   </header>
 
   <main class="main-container">
     <!-- 1. CALENDAR VIEW -->
     <section id="view-calendar" class="view-section active">
+      <div class="filter-strip" id="filterStrip"></div>
       <div class="countdown-strip" id="countdownStrip" hidden></div>
       <div class="calendar-layout">
         <div class="glass-card">
@@ -1862,7 +2228,7 @@
         <div class="glass-card upcoming-sidebar-card">
           <div class="agenda-header">
             <div class="agenda-title">
-              <h2>📌 Coming Up Next</h2>
+              <h2>Coming Up</h2>
               <p>Next 14 days for active filter</p>
             </div>
           </div>
@@ -1877,10 +2243,10 @@
       <div class="glass-card allowance-banner">
         <div class="agenda-header" style="margin-bottom: 4px; flex-wrap: wrap;">
           <div class="agenda-title">
-            <h2>💵 Weekly Allowance Tracker (Mon – Sun 11:59 PM)</h2>
-            <p id="allowanceCycleLabel">Accumulates daily from stars earned; resets Sunday at 11:59 PM for Monday</p>
+            <h2>Allowance</h2>
+            <p id="allowanceCycleLabel">Week runs Monday – Sunday 11:59 PM</p>
           </div>
-          <button class="today-btn" onclick="resetDailyChores()">Reset Daily Checkmarks</button>
+          <button class="today-btn" onclick="resetDailyChores()">Reset Today's Checkmarks</button>
         </div>
         <div class="allowance-cards" id="allowanceCards"></div>
       </div>
@@ -1890,13 +2256,10 @@
       <div class="glass-card">
         <div class="agenda-header" style="margin-bottom: 8px; flex-wrap: wrap;">
           <div class="agenda-title">
-            <h2>🏆 Family Star Rewards Shop</h2>
-            <p>Tap a name under any reward to redeem earned stars</p>
+            <h2>Rewards Shop</h2>
+            <p>Tap a name under a reward to spend that person's stars</p>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <button class="primary-btn" onclick="openRewardModal()">+ Add Reward</button>
-            <button class="today-btn" onclick="resetDailyChores()">Reset Daily Checkmarks</button>
-          </div>
+          <button class="primary-btn" onclick="openRewardModal()">+ Add Reward</button>
         </div>
         <div class="rewards-grid" id="rewardsGrid"></div>
       </div>
@@ -1908,7 +2271,7 @@
         <div class="glass-card">
           <div class="agenda-header">
             <div class="agenda-title">
-              <h2>🍽️ Weekly Family Meal Plan</h2>
+              <h2>Meal Plan</h2>
               <p>Tap any slot to edit, or tap <strong>+ 🛒</strong> on Breakfast, Lunch, or Dinner to send it to groceries</p>
             </div>
           </div>
@@ -1924,7 +2287,7 @@
 
         <div class="glass-card">
           <div class="agenda-title" style="margin-bottom: 4px;">
-            <h2>🛒 Shared Grocery List</h2>
+            <h2>Grocery List</h2>
             <p>Tap items to check them off at the store</p>
           </div>
           <div class="agenda-header" style="margin-bottom: 0; margin-top: 8px;">
@@ -1945,7 +2308,7 @@
       <div class="glass-card" style="margin-bottom: 18px;">
         <div class="agenda-header" style="margin-bottom: 0; flex-wrap: wrap;">
           <div class="agenda-title">
-            <h2>📝 Family Lists</h2>
+            <h2>Family Lists</h2>
             <p>To-dos, packing lists, class supplies — anything the family checks off</p>
           </div>
           <button class="primary-btn" onclick="createList()">+ New List</button>
@@ -1959,7 +2322,7 @@
     <section id="view-sync" class="view-section">
       <div class="glass-card" style="width: 100%;">
         <div class="agenda-title" style="margin-bottom: 14px;">
-          <h2>☁️ Live Cloud Sync &amp; JSON Backup</h2>
+          <h2>Cloud Sync &amp; Backup</h2>
           <p>Optional Firebase Realtime Database live sync + instant local JSON backup across devices</p>
         </div>
 
@@ -2008,7 +2371,24 @@
       <div class="settings-grid">
         <div class="glass-card">
           <div class="agenda-title" style="margin-bottom: 12px;">
-            <h2>🔐 Parent PIN</h2>
+            <h2>Display <span class="device-tag">This device</span></h2>
+            <p>Backdrop theme and overnight dimming (10 PM – 6:30 AM)</p>
+          </div>
+          <div class="theme-switcher" aria-label="Backdrop Theme">
+            <button class="theme-btn" data-theme-btn="auto" onclick="setThemeMode('auto')">🕒 Auto</button>
+            <button class="theme-btn active" data-theme-btn="morning" onclick="setThemeMode('morning')">🌤️ Morning Sky</button>
+            <button class="theme-btn" data-theme-btn="sunset" onclick="setThemeMode('sunset')">🌅 Sunset Glow</button>
+            <button class="theme-btn" data-theme-btn="b5" onclick="setThemeMode('b5')">🌌 B5 Twilight</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            <button class="today-btn" id="nightDimBtn" onclick="toggleNightDimManual()" title="Dim screen for nighttime display">🌙 Dim: Auto</button>
+          </div>
+          <p class="settings-note" style="margin-top: 10px;">Auto switches Morning Sky → Sunset Glow (5 PM) → B5 Twilight (8 PM). Dim cycles Auto → On → Off.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="agenda-title" style="margin-bottom: 12px;">
+            <h2>Parent PIN</h2>
             <p id="pinStatusText">No PIN yet. Anyone can add, edit, delete and redeem.</p>
           </div>
           <p class="settings-note">With a PIN on, adding/editing/deleting events, chores, rewards and meals, redeeming rewards and changing sync all ask for it. Checking off chores, groceries and list items stays open to everyone. Unlocks last 5 minutes.</p>
@@ -2020,11 +2400,15 @@
             <button class="primary-btn" onclick="saveParentPin()">Save PIN</button>
             <button class="today-btn" id="removePinBtn" hidden onclick="removeParentPin()">Turn PIN Off</button>
           </div>
+          <label class="trust-row" id="trustDeviceRow" hidden>
+            <input type="checkbox" id="trustDeviceToggle" onchange="setTrustDevice(this.checked)" />
+            <span><strong>Don't ask for the PIN on this device</strong><br /><small>For parents' own phones. Leave it off on the fridge tablet.</small></span>
+          </label>
         </div>
 
         <div class="glass-card">
           <div class="agenda-title" style="margin-bottom: 12px;">
-            <h2>🖼️ Photo Mode (this device)</h2>
+            <h2>Photo Mode <span class="device-tag">This device</span></h2>
             <p>A photo frame with the clock, weather, today's schedule, dinner and countdowns. Tap anywhere to return.</p>
           </div>
           <div class="form-group">
@@ -2184,6 +2568,7 @@
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+        <button class="today-btn danger-btn" id="choreDeleteBtn" style="margin-right: auto;" onclick="deleteChoreFromModal()">Delete</button>
         <button class="today-btn" onclick="closeChoreModal()">Cancel</button>
         <button class="primary-btn" onclick="saveChore()">Save Chore</button>
       </div>
@@ -2771,6 +3156,18 @@
         }
       }
 
+      out.payouts = {};
+      const paySrc = src.payouts && typeof src.payouts === 'object' ? src.payouts : {};
+      Object.keys(paySrc).forEach(wk => {
+        if (!DATE_KEY_RE.test(wk)) return;
+        ALLOWANCE_KIDS.forEach(kid => {
+          const p = paySrc[wk]?.[kid];
+          if (!p || !DATE_KEY_RE.test(String(p.paidOn))) return;
+          out.payouts[wk] = out.payouts[wk] || {};
+          out.payouts[wk][kid] = { amount: Math.max(0, toNum(p.amount, 0)), paidOn: String(p.paidOn) };
+        });
+      });
+
       out.settings = {};
       const pinHash = String(src.settings?.pinHash || '');
       const pinSalt = String(src.settings?.pinSalt || '');
@@ -2795,6 +3192,7 @@
         activeFilter: validFilters.includes(parsed.activeFilter) ? parsed.activeFilter : 'all',
         calView: ['month', 'week', 'day'].includes(parsed.calView) ? parsed.calView : 'month',
         photoIdleMinutes: Math.max(0, toNum(parsed.photoIdleMinutes, 0)),
+        trustedPinHash: typeof parsed.trustedPinHash === 'string' ? parsed.trustedPinHash : '',
         ...normalizeShared(src)
       };
     }
@@ -2900,6 +3298,9 @@
       });
       Object.keys(s.starLog || {}).forEach(dateKey => Object.keys(s.starLog[dateKey] || {}).forEach(kid => {
         out[`starLog/${dateKey}/${kid}`] = stableStringify(s.starLog[dateKey][kid]);
+      }));
+      Object.keys(s.payouts || {}).forEach(wk => Object.keys(s.payouts[wk] || {}).forEach(kid => {
+        out[`payouts/${wk}/${kid}`] = stableStringify(s.payouts[wk][kid]);
       }));
       Object.keys(s.settings || {}).forEach(k => {
         out[`settings/${k}`] = stableStringify(s.settings[k]);
@@ -3420,18 +3821,17 @@
     /* Filter Pills */
     function renderFilters() {
       const strip = document.getElementById('filterStrip');
+      const chip = (id, inner, extraClass = '') =>
+        `<button class="fam-chip ${extraClass} ${state.activeFilter === id ? 'active' : ''}" onclick="setFilter('${id}')">${inner}</button>`;
       const pills = [
-        `<button class="filter-pill ${state.activeFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">👨‍👩‍👧‍👦 All Family</button>`,
-        ...MEMBERS.map(m => `
-          <button class="filter-pill ${state.activeFilter === m.id ? 'active' : ''}" onclick="setFilter('${m.id}')">
-            ${renderAvatarHTML(m)}
-            ${m.name}
-          </button>
-        `),
-        `<button class="filter-pill ${state.activeFilter === 'cpr' ? 'active' : ''}" onclick="setFilter('cpr')"><span class="member-dot" style="background:#D97706;"></span>🩺 Care in the Fields LLC</button>`,
-        `<button class="filter-pill ${state.activeFilter === 'holidays' ? 'active' : ''}" onclick="setFilter('holidays')"><span class="member-dot" style="background:#059669;"></span>🇺🇸 Holidays</button>`
+        chip('all', `<span class="fam-avatar fam-all">👨‍👩‍👧‍👦</span><span class="fam-name">All</span>`),
+        ...MEMBERS.map(m => chip(m.id,
+          `<span class="fam-avatar" style="--ring:${m.color};">${m.avatar
+            ? `<img src="${m.avatar}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fam-initial',textContent:'${m.name[0]}',style:'background:${m.color}'}))" />`
+            : `<span class="fam-initial" style="background:${m.color};">${m.name[0]}</span>`}</span><span class="fam-name">${m.name}</span>`)),
+        chip('cpr', `<span class="member-dot" style="background:#D97706;"></span><span class="fam-name">Care in the Fields</span>`, 'fam-tag'),
+        chip('holidays', `<span class="member-dot" style="background:#059669;"></span><span class="fam-name">Holidays</span>`, 'fam-tag')
       ];
-
       strip.innerHTML = pills.join('');
     }
 
@@ -3791,7 +4191,7 @@
             <div class="wk-day ${key === todayKey ? 'today' : ''} ${key === selectedDateKey ? 'selected' : ''}" onclick="selectDate('${key}')">
               <div class="wk-day-head">
                 <span>${d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</span>
-                ${key === todayKey ? '<span class="wk-today-tag">Today</span>' : ''}
+                <span>${evs.length ? `<span class="tl-count inline">${evs.length} event${evs.length === 1 ? '' : 's'}</span>` : ''}${key === todayKey ? '<span class="wk-today-tag">Today</span>' : ''}</span>
               </div>
               ${evs.length ? evs.map(ev => `
                 <div class="wk-row" style="border-left-color:${getEventColorsList(ev)[0]};">
@@ -3826,8 +4226,10 @@
 
       const heads = perDay.map(({ key }) => {
         const d = dateFromKey(key);
+        const count = (map[key] || []).length;
         return `<div class="tl-dayhead ${key === todayKey ? 'today' : ''} ${key === selectedDateKey && cols > 1 ? 'selected' : ''}" onclick="selectDate('${key}')">
-          ${d.toLocaleDateString('en-US', { weekday: 'short' })}<span class="num">${d.getDate()}</span></div>`;
+          ${d.toLocaleDateString('en-US', { weekday: 'short' })}<span class="num">${d.getDate()}</span>
+          <span class="tl-count">${count ? `${count} event${count === 1 ? '' : 's'}` : '&nbsp;'}</span></div>`;
       }).join('');
 
       const allDayCells = perDay.map(({ key, allDay }) => `
@@ -4267,44 +4669,125 @@
       showToast('Event removed');
     }
 
-    /* Weekly Allowance Cards (Jordyn $1/star, Jazlyn $2/star, Mon–Sun 11:59 PM) */
+    /* ---------- Allowance: this week, last week, payout history ---------- */
+    function getWeekStarsForWeek(kid, weekKey) {
+      let total = 0;
+      for (let i = 0; i < 7; i++) total += getStarLogValue(addDaysToKey(weekKey, i), kid);
+      return total;
+    }
+
+    function weekRangeLabel(weekKey) {
+      const a = dateFromKey(weekKey);
+      const b = dateFromKey(addDaysToKey(weekKey, 6));
+      const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      return `${fmt(a)} – ${fmt(b)}`;
+    }
+
+    function getPayout(weekKey, kid) {
+      return state.payouts?.[weekKey]?.[kid] || null;
+    }
+
+    function markAllowancePaid(kid, weekKey) {
+      if (!parentGate(() => markAllowancePaid(kid, weekKey))) return;
+      const amount = getWeekStarsForWeek(kid, weekKey) * (ALLOWANCE_RATES[kid] || 0);
+      state.payouts = state.payouts || {};
+      state.payouts[weekKey] = { ...(state.payouts[weekKey] || {}), [kid]: { amount, paidOn: todayKey } };
+      saveState();
+      renderAllowanceCards();
+      const name = MEMBERS.find(m => m.id === kid)?.name || kid;
+      showToast(`Marked $${amount} paid to ${name}`);
+    }
+
+    function unmarkAllowancePaid(kid, weekKey) {
+      if (!parentGate(() => unmarkAllowancePaid(kid, weekKey))) return;
+      if (!confirm('Mark this week as NOT paid?')) return;
+      if (state.payouts?.[weekKey]) {
+        delete state.payouts[weekKey][kid];
+        if (!Object.keys(state.payouts[weekKey]).length) delete state.payouts[weekKey];
+      }
+      saveState();
+      renderAllowanceCards();
+    }
+
+    function renderPayoutLine(kid, weekKey, label) {
+      const rate = ALLOWANCE_RATES[kid] || 0;
+      const stars = getWeekStarsForWeek(kid, weekKey);
+      const owed = stars * rate;
+      const paid = getPayout(weekKey, kid);
+      let status;
+      if (paid) {
+        status = `<span class="paid-badge">✓ Paid $${paid.amount} ${formatShortDateKey(paid.paidOn).replace(/^\w+, /, '')}</span>
+          <button class="link-btn" onclick="unmarkAllowancePaid('${kid}', '${weekKey}')">Undo</button>`;
+      } else if (owed > 0) {
+        status = `<button class="pay-btn" onclick="markAllowancePaid('${kid}', '${weekKey}')">Mark $${owed} Paid</button>`;
+      } else {
+        status = `<span class="paid-badge muted">Nothing earned</span>`;
+      }
+      return `
+        <div class="payout-line">
+          <div>
+            <div class="payout-label">${label}</div>
+            <div class="payout-sub">${weekRangeLabel(weekKey)} • ${stars}⭐ = $${owed}</div>
+          </div>
+          <div class="payout-status">${status}</div>
+        </div>`;
+    }
+
     function renderAllowanceCards() {
       const cycleEl = document.getElementById('allowanceCycleLabel');
-      if (cycleEl) cycleEl.textContent = getAllowanceWeekBoundsLabel(new Date());
+      if (cycleEl) cycleEl.textContent = `This week: ${weekRangeLabel(getAllowanceWeekKey(new Date()))} • closes Sunday 11:59 PM`;
 
       const container = document.getElementById('allowanceCards');
       if (!container) return;
+      const thisWeek = getAllowanceWeekKey(new Date());
+      const lastWeek = addDaysToKey(thisWeek, -7);
 
-      const kidsConfig = [
-        { id: 'jordyn', rate: ALLOWANCE_RATES.jordyn, label: '$1 per star' },
-        { id: 'jazlyn', rate: ALLOWANCE_RATES.jazlyn, label: '$2 per star' }
-      ];
-
-      container.innerHTML = kidsConfig.map(cfg => {
-        const member = MEMBERS.find(m => m.id === cfg.id);
-        const todayEarnedStars = getStarLogValue(todayKey, cfg.id);
-        const weekStars = getWeekStars(cfg.id);
-        const weekDollars = weekStars * cfg.rate;
-        const todayDollars = todayEarnedStars * cfg.rate;
+      container.innerHTML = ALLOWANCE_KIDS.map(kid => {
+        const member = MEMBERS.find(m => m.id === kid);
+        const rate = ALLOWANCE_RATES[kid];
+        const todayStars = getStarLogValue(todayKey, kid);
+        const weekStars = getWeekStarsForWeek(kid, thisWeek);
+        const history = [];
+        for (let w = 2; w <= 7; w++) history.push(addDaysToKey(thisWeek, -7 * w));
+        const historyRows = history.filter(wk => getWeekStarsForWeek(kid, wk) > 0 || getPayout(wk, kid));
+        const unpaidOlder = historyRows.filter(wk => !getPayout(wk, kid) && getWeekStarsForWeek(kid, wk) > 0).length;
 
         return `
           <div class="allowance-kid-card" style="border-left: 4px solid ${member.color};">
             <div class="allowance-top">
-              <div style="display:flex; align-items:center; gap:9px; font-weight:800; font-size:0.98rem;">
+              <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:1rem;">
                 ${renderAvatarHTML(member, 'member-avatar-lg')}
                 <div>
                   <div>${member.name}</div>
-                  <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">${cfg.label}</div>
+                  <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">$${rate} per star • ${todayStars}⭐ today</div>
                 </div>
               </div>
-              <div class="allowance-amount">$${weekDollars}</div>
+              <div style="text-align:right;">
+                <div class="allowance-amount">$${weekStars * rate}</div>
+                <div class="payout-sub">this week so far</div>
+              </div>
             </div>
-            <div class="allowance-meta">
-              Today's Stars: <strong>${todayEarnedStars}⭐</strong> (+$${todayDollars}) • Week Total: <strong>${weekStars}⭐</strong> ($${weekDollars})
-            </div>
+            ${renderPayoutLine(kid, lastWeek, 'Last week')}
+            ${historyRows.length ? `
+              <details class="payout-history">
+                <summary>Earlier weeks${unpaidOlder ? ` <span class="unpaid-dot">${unpaidOlder} unpaid</span>` : ''}</summary>
+                ${historyRows.map(wk => renderPayoutLine(kid, wk, weekRangeLabel(wk).split(' – ')[0] + ' week')).join('')}
+              </details>` : ''}
           </div>
         `;
       }).join('');
+    }
+
+    /* Quick bonus / correction stars (parents only) */
+    function giveBonusStars(memberId, amount) {
+      if (!parentGate(() => giveBonusStars(memberId, amount))) return;
+      const before = state.stars[memberId] || 0;
+      state.stars[memberId] = Math.max(0, before + amount);
+      recordAllowanceStarDelta(memberId, amount);
+      saveState();
+      renderChores();
+      const name = MEMBERS.find(m => m.id === memberId)?.name || memberId;
+      showToast(amount > 0 ? `+${amount}⭐ bonus for ${name}!` : `Removed ${Math.abs(amount)}⭐ from ${name}`);
     }
 
     /* ---------- Chores: day-specific + taking turns ---------- */
@@ -4371,43 +4854,54 @@
         const all = getChoresForMember(mId);
         const todays = all.filter(({ chore }) => choreScheduledOn(chore, todayKey));
         const otherDays = all.filter(({ chore }) => !choreScheduledOn(chore, todayKey));
+        const doneCount = todays.filter(({ chore }) => isChoreDoneToday(chore)).length;
+        const isKid = Boolean(ALLOWANCE_RATES[mId]);
+        const progress = todays.length ? Math.round((doneCount / todays.length) * 100) : 0;
         return `
-          <div class="glass-card">
-            <div class="chore-column-header">
-              <div class="chore-member-title">
-                ${renderAvatarHTML(m, 'member-avatar-lg')}
-                ${m.name}
+          <div class="kid-card" style="--member:${m.color};">
+            <div class="kid-head">
+              ${renderAvatarHTML(m, 'member-avatar-xl')}
+              <div class="kid-head-text">
+                <div class="kid-name">${m.name}</div>
+                <div class="kid-sub">${todays.length ? `${doneCount} of ${todays.length} done today` : 'Nothing due today'}</div>
               </div>
-              <div class="chore-header-right">
-                <button class="add-chore-btn" onclick="openChoreModal('${mId}')">+ Chore</button>
-                <span class="star-pill">⭐ ${state.stars[mId] || 0}</span>
-              </div>
+              <span class="star-pill big">⭐ ${state.stars[mId] || 0}</span>
             </div>
-            ${todays.length ? todays.map(({ chore: c, owner }) => {
-              const meta = describeChoreSchedule(c);
-              return `
-              <div class="chore-item ${isChoreDoneToday(c) ? 'done' : ''}">
-                <div class="chore-left" onclick="toggleChore('${mId}', '${c.id}')">
-                  <span class="chore-check">${isChoreDoneToday(c) ? '✓' : ''}</span>
-                  <span>
-                    <span class="chore-text">${escapeHtml(c.text)}</span>
-                    ${meta ? `<span class="chore-meta">${escapeHtml(meta)}</span>` : ''}
-                  </span>
-                </div>
-                <div class="chore-right">
-                  <span style="font-size:0.76rem; font-weight:800; color:#D97706;">+${c.stars}⭐</span>
-                  <button class="mini-action-btn" title="Edit Chore" onclick="openChoreModal('${owner}', '${c.id}')">✏️</button>
-                  <button class="mini-action-btn" title="Delete Chore" onclick="deleteChore('${owner}', '${c.id}')">🗑️</button>
-                </div>
-              </div>`;
-            }).join('') : `<div class="empty-state" style="padding:18px 10px;">${otherDays.length ? 'Nothing due today 🎉' : 'No chores yet. Tap <strong>+ Chore</strong> to add one.'}</div>`}
+            ${todays.length ? `<div class="kid-progress"><span style="width:${progress}%;"></span></div>` : ''}
+            ${isKid ? `
+              <div class="bonus-row">
+                <span>Bonus</span>
+                <button onclick="giveBonusStars('${mId}', 1)">+1⭐</button>
+                <button onclick="giveBonusStars('${mId}', 2)">+2⭐</button>
+                <button class="minus" onclick="giveBonusStars('${mId}', -1)" title="Fix a mistake">−1</button>
+              </div>` : ''}
+            <div class="kid-chores">
+              ${todays.map(({ chore: c, owner }) => {
+                const meta = describeChoreSchedule(c);
+                const done = isChoreDoneToday(c);
+                return `
+                  <div class="chore-row ${done ? 'done' : ''}">
+                    <div class="chore-tap" onclick="toggleChore('${mId}', '${c.id}')">
+                      <span class="chore-circle">${done ? '✓' : ''}</span>
+                      <span class="chore-row-text">
+                        <span class="chore-text">${escapeHtml(c.text)}</span>
+                        ${meta ? `<span class="chore-meta">${escapeHtml(meta)}</span>` : ''}
+                      </span>
+                      <span class="chore-row-stars">+${c.stars}⭐</span>
+                    </div>
+                    <button class="chore-edit" title="Edit chore" onclick="openChoreModal('${owner}', '${c.id}')">✏️</button>
+                  </div>`;
+              }).join('')}
+              ${!todays.length && !otherDays.length ? '<div class="kid-empty">No chores yet.</div>' : ''}
+            </div>
             ${otherDays.length ? `
               <div class="chore-other">
                 <strong>Other days:</strong>
                 ${otherDays.map(({ chore: c, owner }) => `
                   <span class="chore-other-item">${escapeHtml(c.text)} (${(c.days || []).map(d => DAY_SHORT[d]).join(', ')})
-                    <button class="chore-other-edit" title="Edit Chore" onclick="openChoreModal('${owner}', '${c.id}')">✏️</button></span>`).join('')}
+                    <button class="chore-other-edit" title="Edit chore" onclick="openChoreModal('${owner}', '${c.id}')">✏️</button></span>`).join('')}
               </div>` : ''}
+            <button class="add-chore-link" onclick="openChoreModal('${mId}')">+ Add chore for ${m.name}</button>
           </div>
         `;
       }).join('');
@@ -4418,7 +4912,7 @@
           <div class="reward-card-top">
             <div>
               <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px;">${escapeHtml(r.title)}</div>
-              <div style="font-size:0.78rem; font-weight:700; color:#D97706;">Cost: ${r.cost} Stars</div>
+              <div style="font-size:0.78rem; font-weight:700; color:#D97706;">${r.cost} stars</div>
             </div>
             <div style="display:flex; gap:5px; flex-shrink:0;">
               <button class="mini-action-btn" title="Edit Reward" onclick="openRewardModal('${r.id}')">✏️</button>
@@ -4476,6 +4970,7 @@
       choreModalDays = existing ? [...(existing.days || [])] : [];
       choreModalRotation = existing && Array.isArray(existing.rotation) ? existing.rotation.filter(id => id !== memberId) : [];
       document.getElementById('choreRotateEvery').value = existing?.rotateEvery || 'week';
+      document.getElementById('choreDeleteBtn').hidden = !existing;
       renderChoreModalChips();
       document.getElementById('choreModal').classList.add('open');
       setTimeout(() => document.getElementById('choreText').focus(), 50);
@@ -4534,6 +5029,14 @@
       saveState();
       closeChoreModal();
       renderChores();
+    }
+
+    function deleteChoreFromModal() {
+      const owner = choreModalMemberId;
+      const choreId = editingChoreId;
+      if (!owner || !choreId || !confirm('Delete this chore?')) return;
+      closeChoreModal();
+      deleteChore(owner, choreId);
     }
 
     function deleteChore(memberId, choreId) {
@@ -4660,8 +5163,29 @@
       return Boolean(state.settings?.pinHash);
     }
 
+    function isDeviceTrusted() {
+      return hasParentPin() && Boolean(state.trustedPinHash) && state.trustedPinHash === state.settings.pinHash;
+    }
+
     function isParentUnlocked() {
-      return !hasParentPin() || Date.now() < parentUnlockedUntil;
+      return !hasParentPin() || isDeviceTrusted() || Date.now() < parentUnlockedUntil;
+    }
+
+    /* Parents' own phones can skip the PIN; tied to the current PIN, so changing the PIN resets it */
+    function setTrustDevice(on) {
+      if (!on) {
+        state.trustedPinHash = '';
+        saveLocalOnly();
+        renderPinSettings();
+        showToast('This device will ask for the PIN again');
+        return;
+      }
+      document.getElementById('trustDeviceToggle').checked = false;
+      if (!parentGate(() => setTrustDevice(true))) return;
+      state.trustedPinHash = state.settings.pinHash;
+      saveLocalOnly();
+      renderPinSettings();
+      showToast('This device won’t ask for the PIN');
     }
 
     /* Returns true if the action may run now; otherwise asks for the PIN and re-runs it after */
@@ -4715,9 +5239,12 @@
     function updateLockButton() {
       const btn = document.getElementById('parentLockBtn');
       if (!btn) return;
-      btn.hidden = !hasParentPin();
-      const label = isParentUnlocked() ? '🔓 Parent' : '🔒 Locked';
-      if (btn.textContent !== label) btn.textContent = label;
+      btn.hidden = !hasParentPin() || isDeviceTrusted();
+      const unlocked = isParentUnlocked() ? 'yes' : 'no';
+      if (btn.dataset.unlocked !== unlocked) {
+        btn.dataset.unlocked = unlocked;
+        btn.innerHTML = unlocked === 'yes' ? '🔓<span class="lock-word"> Parent</span>' : '🔒<span class="lock-word"> Locked</span>';
+      }
     }
 
     function toggleParentLock() {
@@ -4737,6 +5264,11 @@
         ? `PIN is ON for every family device. ${isParentUnlocked() ? 'Unlocked on this device right now.' : 'Locked on this device.'}`
         : 'No PIN yet. Anyone can add, edit, delete and redeem.';
       document.getElementById('removePinBtn').hidden = !hasParentPin();
+      document.getElementById('trustDeviceRow').hidden = !hasParentPin();
+      document.getElementById('trustDeviceToggle').checked = isDeviceTrusted();
+      if (hasParentPin() && isDeviceTrusted()) {
+        el.textContent = 'PIN is ON for the family. This device is trusted and never asks.';
+      }
       updateLockButton();
     }
 
@@ -4757,7 +5289,9 @@
         crypto.getRandomValues(saltBytes);
         const salt = [...saltBytes].map(b => b.toString(16).padStart(2, '0')).join('');
         const hash = await hashPin(pin, salt);
+        const wasTrusted = isDeviceTrusted();
         state.settings = { pinHash: hash, pinSalt: salt };
+        if (wasTrusted) state.trustedPinHash = hash;
       } catch (e) {
         showToast('Setting a PIN needs the secure (https) site');
         return;
