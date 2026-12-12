@@ -1344,6 +1344,399 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* ===== Powerhouse additions ===== */
+    [hidden] { display: none !important; }
+
+    .modal-box {
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+    }
+
+    /* Month / Week / Day switcher */
+    .cal-header { flex-wrap: wrap; }
+    .cal-header-right { display: flex; align-items: center; gap: 8px; }
+    .view-switch {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+    }
+    .view-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .view-switch button.active {
+      background: var(--card-solid);
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Day / Week timeline */
+    .timeline-view { flex: 1; min-height: 0; }
+    .tl-grid, .tl-body {
+      display: grid;
+      grid-template-columns: 46px repeat(var(--tl-cols), minmax(0, 1fr));
+    }
+    .tl-dayhead {
+      text-align: center;
+      padding: 6px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .tl-dayhead .num {
+      display: block;
+      margin: 3px auto 0;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      letter-spacing: 0;
+      color: var(--text-primary);
+    }
+    .tl-dayhead.today .num { background: var(--accent-primary); color: #FFFFFF; }
+    .tl-dayhead.selected { background: var(--surface-soft); }
+    .tl-gutter-label {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: right;
+      padding: 8px 6px 0 0;
+    }
+    .tl-allday-cell {
+      min-height: 30px;
+      padding: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-top: 1px solid var(--border-subtle);
+      border-left: 1px solid var(--border-subtle);
+      min-width: 0;
+    }
+    .allday-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      padding: 3px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .tl-scroll {
+      max-height: 620px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border-subtle);
+      border-radius: 0 0 14px 14px;
+    }
+    .tl-hours { position: relative; }
+    .tl-hour-label {
+      position: absolute;
+      right: 6px;
+      transform: translateY(-50%);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .tl-col {
+      position: relative;
+      border-left: 1px solid var(--border-subtle);
+      background-image: repeating-linear-gradient(to bottom,
+        var(--border-subtle) 0, var(--border-subtle) 1px, transparent 1px, transparent var(--hour-px));
+    }
+    .tl-event {
+      position: absolute;
+      border-radius: 8px;
+      padding: 3px 6px;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.2;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      z-index: 1;
+    }
+    .tl-event .t { font-size: 0.64rem; font-weight: 600; opacity: 0.92; }
+    .tl-now {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #EF4444;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .tl-now::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #EF4444;
+    }
+
+    /* Week list (phones) */
+    .wk-list { display: flex; flex-direction: column; gap: 8px; }
+    .wk-day {
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+    .wk-day.today { border-color: var(--accent-primary); }
+    .wk-day.selected { box-shadow: inset 0 0 0 2px var(--accent-primary); }
+    .wk-day-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .wk-today-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--accent-primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .wk-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 0 2px 8px;
+      margin-bottom: 4px;
+      border-left: 3px solid;
+      overflow-wrap: anywhere;
+    }
+    .wk-time { color: var(--text-muted); font-size: 0.72rem; min-width: 74px; flex-shrink: 0; }
+    .wk-empty { color: var(--text-muted); font-size: 0.76rem; font-weight: 600; }
+
+    /* Countdowns */
+    .countdown-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding: 2px 2px 4px;
+      scrollbar-width: none;
+    }
+    .countdown-strip::-webkit-scrollbar { display: none; }
+    .countdown-chip {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 16px 9px 12px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+    }
+    .countdown-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown-unit {
+      font-size: 0.58rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .countdown-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      max-width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .countdown-date { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+
+    .agenda-dinner {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary) !important;
+      margin-top: 4px !important;
+    }
+
+    /* Chores */
+    .chore-meta {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .chore-other {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+    .chore-other-item { display: inline-block; margin-right: 8px; }
+    .chore-other-edit {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.7rem;
+      padding: 0 2px;
+    }
+    .day-chip { padding: 6px 12px; min-width: 48px; justify-content: center; }
+
+    /* Meals */
+    .meal-week-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .meal-week-label { font-size: 0.9rem; font-weight: 800; min-width: 150px; text-align: center; }
+    .meal-day-label { font-size: 0.9rem; display: flex; flex-direction: column; justify-content: center; }
+    .meal-day-label small { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .meal-day-row.today .meal-day-label { color: var(--accent-primary); }
+
+    /* Lists */
+    .lists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .list-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .list-title { font-size: 1.05rem; font-weight: 800; overflow-wrap: anywhere; }
+    .quick-start { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    /* Settings */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .settings-note { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); line-height: 1.45; }
+    .pin-input { font-size: 1.6rem !important; letter-spacing: 0.4em; text-align: center; }
+    .pin-error { color: #DC2626; font-size: 0.8rem; font-weight: 700; min-height: 1.2em; margin-top: 6px; }
+
+    /* Photo Mode */
+    .photo-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: var(--bg-gradient);
+      background-color: #0B1220;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .photo-mode.show { opacity: 1; }
+    .photo-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+    .photo-layer.visible { opacity: 1; }
+    .photo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.8) 0%, rgba(2, 6, 23, 0.15) 55%, rgba(2, 6, 23, 0.3) 100%);
+    }
+    .photo-hint {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .photo-info {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 32px 34px;
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .photo-clock {
+      font-size: clamp(3.4rem, 12vw, 7.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    .photo-date { font-size: clamp(1rem, 3vw, 1.55rem); font-weight: 700; margin-top: 6px; }
+    .photo-weather { font-size: 1rem; font-weight: 700; margin-top: 6px; opacity: 0.88; }
+    .photo-side { display: flex; flex-direction: column; gap: 10px; width: min(380px, 100%); }
+    .photo-card {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+    .photo-card h4 {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 4px;
+    }
+    .photo-ev { display: grid; grid-template-columns: 136px 1fr; gap: 10px; font-size: 0.94rem; font-weight: 700; padding: 3px 0; }
+    .photo-ev .t { opacity: 0.8; font-weight: 600; }
+
+    @media (max-width: 720px) {
+      .cal-month-title { min-width: 0; font-size: 1.05rem; }
+      .tl-grid, .tl-body { grid-template-columns: 40px repeat(var(--tl-cols), minmax(0, 1fr)); }
+      .photo-info { padding: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -1392,9 +1785,10 @@
           <button class="nav-tab active" data-view="calendar" onclick="switchView('calendar')">🗓️ Calendar</button>
           <button class="nav-tab" data-view="chores" onclick="switchView('chores')">⭐ Chores &amp; Rewards</button>
           <button class="nav-tab" data-view="meals" onclick="switchView('meals')">🍽️ Meals &amp; Grocery</button>
+          <button class="nav-tab" data-view="lists" onclick="switchView('lists')">📝 Lists</button>
           <button class="nav-tab" data-view="sync" onclick="switchView('sync')">
             <span class="sync-indicator-dot" id="navSyncDot"></span>
-            ☁️ Sync &amp; Backup
+            ⚙️ Settings &amp; Sync
             <span class="sync-age-tag" id="navSyncAge">Local</span>
           </button>
         </nav>
@@ -1407,6 +1801,8 @@
             <button class="theme-btn" data-theme-btn="b5" onclick="setThemeMode('b5')">🌌 B5 Twilight</button>
           </div>
           <button class="theme-btn" id="nightDimBtn" style="background:var(--surface-soft); border:1px solid var(--border-subtle);" onclick="toggleNightDimManual()" title="Dim screen for nighttime display">🌙 Dim: Auto</button>
+          <button class="theme-btn" style="background:var(--surface-soft); border:1px solid var(--border-subtle);" onclick="startPhotoMode()" title="Photo frame mode with clock and schedule">🖼️ Photo Mode</button>
+          <button class="theme-btn" id="parentLockBtn" hidden style="background:var(--surface-soft); border:1px solid var(--border-subtle);" onclick="toggleParentLock()" title="Parent PIN lock">🔒 Locked</button>
         </div>
       </div>
 
@@ -1417,6 +1813,7 @@
   <main class="main-container">
     <!-- 1. CALENDAR VIEW -->
     <section id="view-calendar" class="view-section active">
+      <div class="countdown-strip" id="countdownStrip" hidden></div>
       <div class="calendar-layout">
         <div class="glass-card">
           <div class="cal-header">
@@ -1425,10 +1822,17 @@
               <div class="cal-month-title" id="calMonthTitle">December 2026</div>
               <button class="icon-btn" onclick="changeMonth(1)" aria-label="Next Month">›</button>
             </div>
-            <button class="today-btn" onclick="jumpToToday()">Today</button>
+            <div class="cal-header-right">
+              <div class="view-switch" role="tablist" aria-label="Calendar view">
+                <button data-cal-view="month" onclick="setCalView('month')">Month</button>
+                <button data-cal-view="week" onclick="setCalView('week')">Week</button>
+                <button data-cal-view="day" onclick="setCalView('day')">Day</button>
+              </div>
+              <button class="today-btn" onclick="jumpToToday()">Today</button>
+            </div>
           </div>
 
-          <div class="weekdays-grid">
+          <div class="weekdays-grid" id="monthWeekdays">
             <div class="weekday-label">SUN</div>
             <div class="weekday-label">MON</div>
             <div class="weekday-label">TUE</div>
@@ -1439,6 +1843,7 @@
           </div>
 
           <div class="days-grid" id="daysGrid"></div>
+          <div class="timeline-view" id="timelineView" hidden></div>
         </div>
 
         <div class="glass-card">
@@ -1446,6 +1851,7 @@
             <div class="agenda-title">
               <h2 id="agendaHeading">Today's Schedule</h2>
               <p id="agendaSubheading">Saturday, December 12, 2026</p>
+              <p class="agenda-dinner" id="agendaDinner" hidden></p>
             </div>
             <button class="primary-btn" onclick="openEventModal()">+ Add Event</button>
           </div>
@@ -1506,6 +1912,13 @@
               <p>Tap any slot to edit, or tap <strong>+ 🛒</strong> on Breakfast, Lunch, or Dinner to send it to groceries</p>
             </div>
           </div>
+          <div class="meal-week-nav">
+            <button class="icon-btn" onclick="changeMealWeek(-1)" aria-label="Previous week">‹</button>
+            <span class="meal-week-label" id="mealWeekLabel">This Week</span>
+            <button class="icon-btn" onclick="changeMealWeek(1)" aria-label="Next week">›</button>
+            <button class="today-btn" onclick="jumpMealWeekToToday()">This Week</button>
+            <button class="today-btn" onclick="copyPreviousWeekMeals()">📋 Copy Last Week</button>
+          </div>
           <div id="mealPlanList"></div>
         </div>
 
@@ -1527,7 +1940,22 @@
       </div>
     </section>
 
-    <!-- 4. SYNC & BACKUP VIEW -->
+    <!-- 4. FAMILY LISTS VIEW -->
+    <section id="view-lists" class="view-section">
+      <div class="glass-card" style="margin-bottom: 18px;">
+        <div class="agenda-header" style="margin-bottom: 0; flex-wrap: wrap;">
+          <div class="agenda-title">
+            <h2>📝 Family Lists</h2>
+            <p>To-dos, packing lists, class supplies — anything the family checks off</p>
+          </div>
+          <button class="primary-btn" onclick="createList()">+ New List</button>
+        </div>
+        <div id="listQuickStart"></div>
+      </div>
+      <div class="lists-grid" id="listsGrid"></div>
+    </section>
+
+    <!-- 5. SETTINGS & SYNC VIEW -->
     <section id="view-sync" class="view-section">
       <div class="glass-card" style="width: 100%;">
         <div class="agenda-title" style="margin-bottom: 14px;">
@@ -1576,6 +2004,50 @@
         </div>
         <textarea id="syncTextarea" class="text-input" rows="8" style="width: 100%; font-family: monospace; font-size: 0.78rem;" placeholder="Your exported family schedule JSON will appear here..."></textarea>
       </div>
+
+      <div class="settings-grid">
+        <div class="glass-card">
+          <div class="agenda-title" style="margin-bottom: 12px;">
+            <h2>🔐 Parent PIN</h2>
+            <p id="pinStatusText">No PIN yet. Anyone can add, edit, delete and redeem.</p>
+          </div>
+          <p class="settings-note">With a PIN on, adding/editing/deleting events, chores, rewards and meals, redeeming rewards and changing sync all ask for it. Checking off chores, groceries and list items stays open to everyone. Unlocks last 5 minutes.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;">
+            <input type="password" inputmode="numeric" autocomplete="new-password" id="newPinInput" class="text-input" placeholder="New PIN (4–8 digits)" />
+            <input type="password" inputmode="numeric" autocomplete="new-password" id="confirmPinInput" class="text-input" placeholder="Type it again" />
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+            <button class="primary-btn" onclick="saveParentPin()">Save PIN</button>
+            <button class="today-btn" id="removePinBtn" hidden onclick="removeParentPin()">Turn PIN Off</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="agenda-title" style="margin-bottom: 12px;">
+            <h2>🖼️ Photo Mode (this device)</h2>
+            <p>A photo frame with the clock, weather, today's schedule, dinner and countdowns. Tap anywhere to return.</p>
+          </div>
+          <div class="form-group">
+            <label for="photoIdleSelect">Start automatically when nobody has touched the screen for</label>
+            <select id="photoIdleSelect" class="text-input" style="width: 100%;" onchange="setPhotoIdle(this.value)">
+              <option value="0">Off (start it manually)</option>
+              <option value="2">2 minutes</option>
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+            </select>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="primary-btn" onclick="startPhotoMode()">🖼️ Start Photo Mode</button>
+            <button class="today-btn" onclick="document.getElementById('photoFileInput').click()">➕ Add Photos</button>
+            <button class="today-btn" onclick="clearPhotos()">🗑️ Remove All Photos</button>
+            <input type="file" id="photoFileInput" accept="image/*" multiple hidden onchange="addPhotosFromInput(this)" />
+          </div>
+          <p class="settings-note" id="photoCountLabel" style="margin-top: 10px;">No photos on this device yet.</p>
+          <p class="settings-note">Photos stay on this device only (they don't sync), so add them on the fridge tablet itself.</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -1594,12 +2066,28 @@
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
         <div class="form-group">
-          <label for="evDate">Date</label>
+          <label for="evDate">Start Date</label>
           <input type="date" id="evDate" class="text-input" style="width: 100%;" />
         </div>
         <div class="form-group">
-          <label for="evTime">Time</label>
-          <input type="text" id="evTime" class="text-input" style="width: 100%;" placeholder="e.g., 9:00 AM - 1:00 PM" />
+          <label for="evEndDate">Through Date (Optional)</label>
+          <input type="date" id="evEndDate" class="text-input" style="width: 100%;" />
+        </div>
+      </div>
+
+      <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" id="evAllDay" style="width: 18px; height: 18px;" onchange="toggleAllDayFields()" />
+        <label for="evAllDay" style="margin: 0; cursor: pointer;">All day</label>
+      </div>
+
+      <div id="evTimeRow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="form-group">
+          <label for="evStartTime">Start Time</label>
+          <input type="time" id="evStartTime" class="text-input" style="width: 100%;" />
+        </div>
+        <div class="form-group">
+          <label for="evEndTime">End Time (Optional)</label>
+          <input type="time" id="evEndTime" class="text-input" style="width: 100%;" />
         </div>
       </div>
 
@@ -1611,17 +2099,30 @@
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
         <div class="form-group">
           <label for="evRepeat">Repeat Schedule</label>
-          <select id="evRepeat" class="text-input" style="width: 100%;" onchange="toggleRepeatCountField()">
+          <select id="evRepeat" class="text-input" style="width: 100%;" onchange="onRepeatTypeChange()">
             <option value="none">Does not repeat</option>
             <option value="weekly">Every week</option>
             <option value="biweekly">Every 2 weeks</option>
             <option value="monthly">Every month</option>
+            <option value="yearly">Every year (birthdays, anniversaries)</option>
           </select>
         </div>
-        <div class="form-group" id="evRepeatCountGroup" style="display: none;">
-          <label for="evRepeatCount">Occurrences</label>
-          <input type="number" id="evRepeatCount" class="text-input" style="width: 100%;" min="2" max="52" value="6" />
+        <div class="form-group" id="evRepeatEndsGroup" style="display: none;">
+          <label for="evRepeatEnds">Ends</label>
+          <select id="evRepeatEnds" class="text-input" style="width: 100%;" onchange="toggleRepeatCountField()">
+            <option value="count">After a number of times</option>
+            <option value="until">On a date</option>
+            <option value="never">Never</option>
+          </select>
         </div>
+      </div>
+      <div class="form-group" id="evRepeatCountGroup" style="display: none;">
+        <label for="evRepeatCount">How many times (including the first)</label>
+        <input type="number" id="evRepeatCount" class="text-input" style="width: 100%;" min="1" max="520" value="6" />
+      </div>
+      <div class="form-group" id="evRepeatUntilGroup" style="display: none;">
+        <label for="evRepeatUntil">Last date</label>
+        <input type="date" id="evRepeatUntil" class="text-input" style="width: 100%;" />
       </div>
 
       <div class="form-group">
@@ -1632,6 +2133,11 @@
       <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
         <input type="checkbox" id="evIsCpr" style="width: 18px; height: 18px; accent-color: #D97706;" />
         <label for="evIsCpr" style="margin: 0; cursor: pointer;">🩺 Tag as <strong>Care in the Fields LLC</strong> (CPR / Business)</label>
+      </div>
+
+      <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" id="evCountdown" style="width: 18px; height: 18px;" />
+        <label for="evCountdown" style="margin: 0; cursor: pointer;">⏳ Show a <strong>countdown</strong> on the calendar &amp; Photo Mode</label>
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
@@ -1657,6 +2163,24 @@
       <div class="form-group">
         <label for="choreStars">Star Reward Value</label>
         <input type="number" id="choreStars" class="text-input" style="width: 100%;" min="1" max="50" value="2" />
+      </div>
+
+      <div class="form-group">
+        <label>Which days? (none picked = every day)</label>
+        <div class="member-check-grid" id="choreDayChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Take turns with (optional)</label>
+        <div class="member-check-grid" id="choreRotationChips"></div>
+      </div>
+
+      <div class="form-group" id="choreRotateEveryGroup" style="display: none;">
+        <label for="choreRotateEvery">Switch turns</label>
+        <select id="choreRotateEvery" class="text-input" style="width: 100%;">
+          <option value="week">Every week (on Monday)</option>
+          <option value="day">Every day</option>
+        </select>
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
@@ -1691,6 +2215,55 @@
     </div>
   </div>
 
+  <!-- PARENT PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box" style="max-width: 360px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.12rem; font-weight: 800;">🔒 Parent PIN</h3>
+        <button class="icon-btn" onclick="closePinModal()">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px;">Enter the PIN to make this change.</p>
+      <input type="password" inputmode="numeric" autocomplete="off" id="pinInput" class="text-input pin-input" style="width: 100%;" maxlength="8" onkeydown="if(event.key==='Enter') submitPin()" />
+      <div class="pin-error" id="pinError"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+        <button class="today-btn" onclick="closePinModal()">Cancel</button>
+        <button class="primary-btn" onclick="submitPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPEATING EVENT SCOPE MODAL -->
+  <div class="modal-backdrop" id="scopeModal">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <h3 id="scopeTitle" style="font-size: 1.08rem; font-weight: 800;">Change which events?</h3>
+        <button class="icon-btn" onclick="resolveScope(null)">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 14px;">This is a repeating event.</p>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button class="primary-btn" id="scopeOneBtn" style="justify-content: center;" onclick="resolveScope('one')">This event only</button>
+        <button class="primary-btn" id="scopeFutureBtn" style="justify-content: center;" onclick="resolveScope('future')">This and following events</button>
+        <button class="today-btn" onclick="resolveScope(null)">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO MODE -->
+  <div class="photo-mode" id="photoMode" hidden onclick="exitPhotoMode()">
+    <div class="photo-layer" id="photoLayerA"></div>
+    <div class="photo-layer" id="photoLayerB"></div>
+    <div class="photo-scrim"></div>
+    <div class="photo-hint">Tap anywhere to return</div>
+    <div class="photo-info">
+      <div>
+        <div class="photo-clock" id="pmClock"></div>
+        <div class="photo-date" id="pmDate"></div>
+        <div class="photo-weather" id="pmWeather"></div>
+      </div>
+      <div class="photo-side" id="pmSide"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Saved</div>
 
   <script>
@@ -1703,7 +2276,10 @@
     const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
     const MEAL_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const MEAL_SLOTS = ['B', 'L', 'D'];
-    const REPEAT_TYPES = ['none', 'weekly', 'biweekly', 'monthly'];
+    const REPEAT_TYPES = ['none', 'weekly', 'biweekly', 'monthly', 'yearly'];
+    const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+    const HEX_RE = /^[0-9a-f]+$/;
+
 
     /* Allowance rates per star: Jordyn = $1/star, Jazlyn = $2/star */
     const ALLOWANCE_RATES = {
@@ -1938,6 +2514,8 @@
         Sat: { B: 'Waffles & Bacon', L: 'Picnic Sandwiches', D: 'Burgers & Sweet Potato Fries' },
         Sun: { B: 'Cinnamon Rolls & Eggs', L: 'Chicken Caesar Salad', D: 'Slow Cooker Pot Roast' }
       },
+      lists: [],
+      settings: {},
       groceries: [
         { id: 'g1', text: 'Tortillas, salsa & shredded cheese', checked: false },
         { id: 'g2', text: 'Strawberries, bananas & apples', checked: true },
@@ -1978,25 +2556,126 @@
       return [];
     }
 
-    /* Cleans the shared family data (events, chores, rewards, meals, groceries, stars).
+    /* Cleans the shared family data (events, chores, rewards, meals, groceries, lists, stars, settings).
        Anything with an unexpected id, date or member is dropped, so bad data can't break the page. */
+
+    /* Turns old free-text times like "4:15 PM - 5:30 PM" into real start/end times */
+    function parseLegacyTimeText(text) {
+      const t = String(text || '').trim();
+      if (!t || /all\s*day/i.test(t)) return { allDay: true };
+      const re = /(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m?\.?/gi;
+      const found = [];
+      let m;
+      while ((m = re.exec(t)) && found.length < 2) {
+        let h = Number(m[1]) % 12;
+        if (m[3].toLowerCase() === 'p') h += 12;
+        const min = Number(m[2] || 0);
+        if (h < 24 && min < 60) found.push(`${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`);
+      }
+      if (!found.length) return null;
+      return { allDay: false, startTime: found[0], endTime: found[1] && found[1] > found[0] ? found[1] : '' };
+    }
+
+    function uniqueSortedDates(value) {
+      const arr = Array.isArray(value) ? value : (value && typeof value === 'object' ? Object.values(value) : []);
+      return [...new Set(arr.map(String).filter(d => DATE_KEY_RE.test(d)))].sort();
+    }
+
+    function normalizeEvent(ev) {
+      const clean = {
+        id: String(ev.id),
+        date: String(ev.date),
+        title: toStr(ev.title),
+        notes: toStr(ev.notes),
+        members: (Array.isArray(ev.members) ? ev.members : Object.values(ev.members || {}))
+          .filter(mId => MEMBER_IDS.includes(mId)),
+        isCpr: Boolean(ev.isCpr),
+        repeat: REPEAT_TYPES.includes(ev.repeat) ? ev.repeat : 'none',
+        allDay: false
+      };
+
+      const end = String(ev.endDate || '');
+      if (DATE_KEY_RE.test(end) && end > clean.date) clean.endDate = end;
+
+      if (ev.allDay === true) {
+        clean.allDay = true;
+      } else if (TIME_RE.test(String(ev.startTime || ''))) {
+        clean.startTime = String(ev.startTime);
+        if (TIME_RE.test(String(ev.endTime || '')) && ev.endTime > ev.startTime) clean.endTime = String(ev.endTime);
+      } else {
+        const parsed = parseLegacyTimeText(ev.time);
+        if (parsed) {
+          clean.allDay = parsed.allDay;
+          if (parsed.startTime) clean.startTime = parsed.startTime;
+          if (parsed.endTime) clean.endTime = parsed.endTime;
+        } else {
+          clean.time = toStr(ev.time);
+        }
+      }
+
+      if (ev.recurring && clean.repeat !== 'none') {
+        clean.recurring = true;
+        clean.skipDates = uniqueSortedDates(ev.skipDates);
+        const until = String(ev.repeatUntil || '');
+        if (DATE_KEY_RE.test(until) && until >= clean.date) clean.repeatUntil = until;
+      }
+      if (ev.countdown) clean.countdown = true;
+      return clean;
+    }
+
+    /* Older versions saved every repeat as its own copy (ids like ev-123-0, ev-123-1...).
+       Fold those back into one repeating event so "this / all following" editing works. */
+    function migrateLegacyRepeatCopies(events) {
+      const groups = {};
+      const out = [];
+      events.forEach(ev => {
+        const m = /^ev-(\d+)-(\d+)$/.exec(ev.id);
+        if (ev.repeat !== 'none' && !ev.recurring && m) {
+          (groups[m[1]] = groups[m[1]] || []).push({ ev, i: Number(m[2]) });
+        } else {
+          if (ev.repeat !== 'none' && !ev.recurring) ev.repeat = 'none';
+          out.push(ev);
+        }
+      });
+      const sig = e => stableStringify({
+        t: e.title, n: e.notes, m: e.members, c: e.isCpr, a: e.allDay,
+        s: e.startTime || '', e: e.endTime || '', x: e.time || '', cd: Boolean(e.countdown),
+        span: daysBetweenKeys(e.date, getEventEndKey(e))
+      });
+      Object.values(groups).forEach(list => {
+        list.sort((a, b) => a.i - b.i);
+        const base = list[0];
+        const master = { ...base.ev, recurring: true, skipDates: [] };
+        const baseSig = sig(base.ev);
+        const maxI = list[list.length - 1].i;
+        const present = {};
+        list.forEach(({ ev, i }) => { present[i] = ev; });
+        for (let i = base.i; i <= maxI; i++) {
+          const expected = computeOccurrenceDate(base.ev.date, base.ev.repeat, i - base.i);
+          const copy = present[i];
+          if (!copy) {
+            master.skipDates.push(expected);
+          } else if (i !== base.i && (copy.date !== expected || sig(copy) !== baseSig)) {
+            master.skipDates.push(expected);
+            out.push({ ...copy, repeat: 'none' });
+          }
+        }
+        master.repeatUntil = computeOccurrenceDate(base.ev.date, base.ev.repeat, maxI - base.i);
+        master.skipDates = uniqueSortedDates(master.skipDates);
+        out.push(master);
+      });
+      return out;
+    }
+
     function normalizeShared(src) {
       src = src || {};
       const out = {};
 
-      out.events = toList(src.events)
-        .filter(ev => SAFE_ID_RE.test(String(ev.id)) && DATE_KEY_RE.test(String(ev.date)))
-        .map(ev => ({
-          id: String(ev.id),
-          date: String(ev.date),
-          time: toStr(ev.time),
-          title: toStr(ev.title),
-          notes: toStr(ev.notes),
-          members: (Array.isArray(ev.members) ? ev.members : Object.values(ev.members || {}))
-            .filter(mId => MEMBER_IDS.includes(mId)),
-          isCpr: Boolean(ev.isCpr),
-          repeat: REPEAT_TYPES.includes(ev.repeat) ? ev.repeat : 'none'
-        }));
+      out.events = migrateLegacyRepeatCopies(
+        toList(src.events)
+          .filter(ev => SAFE_ID_RE.test(String(ev.id)) && DATE_KEY_RE.test(String(ev.date)))
+          .map(normalizeEvent)
+      );
 
       out.chores = {};
       MEMBER_IDS.forEach(mId => {
@@ -2007,10 +2686,19 @@
               id: String(c.id),
               text: toStr(c.text),
               stars: Math.max(1, toNum(c.stars, 1)),
-              done: Boolean(c.done)
+              done: Boolean(c.done),
+              days: [...new Set((Array.isArray(c.days) ? c.days : Object.values(c.days || {}))
+                .map(Number).filter(d => Number.isInteger(d) && d >= 0 && d <= 6))].sort((a, b) => a - b)
             };
             /* Older data had no date on checkmarks; treat those as checked today */
             if (chore.done) chore.doneOn = DATE_KEY_RE.test(String(c.doneOn)) ? String(c.doneOn) : todayKey;
+            const rotation = [...new Set((Array.isArray(c.rotation) ? c.rotation : Object.values(c.rotation || {}))
+              .filter(id => MEMBER_IDS.includes(id)))];
+            if (rotation.length >= 2) {
+              chore.rotation = rotation;
+              chore.rotateEvery = c.rotateEvery === 'day' ? 'day' : 'week';
+              chore.rotationStart = DATE_KEY_RE.test(String(c.rotationStart)) ? String(c.rotationStart) : getAllowanceWeekKey(new Date());
+            }
             return chore;
           });
       });
@@ -2023,13 +2711,36 @@
         .filter(g => SAFE_ID_RE.test(String(g.id)))
         .map(g => ({ id: String(g.id), text: toStr(g.text), checked: Boolean(g.checked) }));
 
+      /* Meals are stored per week: { 'YYYY-MM-DD (Monday)': { Mon: { B, L, D } ... } } */
       out.meals = {};
-      MEAL_DAYS.forEach(day => {
-        out.meals[day] = {};
-        MEAL_SLOTS.forEach(slot => {
-          out.meals[day][slot] = toStr(src.meals?.[day]?.[slot]);
-        });
+      const mealSrc = src.meals && typeof src.meals === 'object' ? src.meals : {};
+      const putMeal = (wk, day, slot, text) => {
+        const value = toStr(text).trim();
+        if (!value) return;
+        out.meals[wk] = out.meals[wk] || {};
+        out.meals[wk][day] = out.meals[wk][day] || {};
+        out.meals[wk][day][slot] = value;
+      };
+      if (MEAL_DAYS.some(d => mealSrc[d] && typeof mealSrc[d] === 'object')) {
+        /* One-time upgrade: the old single weekly plan becomes this week's plan */
+        const wk = getAllowanceWeekKey(new Date());
+        MEAL_DAYS.forEach(d => MEAL_SLOTS.forEach(s => putMeal(wk, d, s, mealSrc[d]?.[s])));
+      }
+      Object.keys(mealSrc).forEach(wk => {
+        if (!DATE_KEY_RE.test(wk)) return;
+        MEAL_DAYS.forEach(d => MEAL_SLOTS.forEach(s => putMeal(wk, d, s, mealSrc[wk]?.[d]?.[s])));
       });
+
+      out.lists = toList(src.lists)
+        .filter(l => SAFE_ID_RE.test(String(l.id)))
+        .map(l => ({
+          id: String(l.id),
+          name: toStr(l.name).trim() || 'List',
+          emoji: toStr(l.emoji).slice(0, 8) || '📝',
+          items: toList(l.items !== undefined ? l.items : src.listItems?.[l.id])
+            .filter(i => SAFE_ID_RE.test(String(i.id)))
+            .map(i => ({ id: String(i.id), text: toStr(i.text), checked: Boolean(i.checked) }))
+        }));
 
       out.stars = {};
       MEMBER_IDS.forEach(mId => {
@@ -2060,6 +2771,14 @@
         }
       }
 
+      out.settings = {};
+      const pinHash = String(src.settings?.pinHash || '');
+      const pinSalt = String(src.settings?.pinSalt || '');
+      if (pinHash.length === 64 && HEX_RE.test(pinHash) && pinSalt.length === 32 && HEX_RE.test(pinSalt)) {
+        out.settings.pinHash = pinHash;
+        out.settings.pinSalt = pinSalt;
+      }
+
       return out;
     }
 
@@ -2074,6 +2793,8 @@
         themeMode: parsed.themeMode || parsed.theme || 'morning',
         nightDimMode: parsed.nightDimMode || 'auto',
         activeFilter: validFilters.includes(parsed.activeFilter) ? parsed.activeFilter : 'all',
+        calView: ['month', 'week', 'day'].includes(parsed.calView) ? parsed.calView : 'month',
+        photoIdleMinutes: Math.max(0, toNum(parsed.photoIdleMinutes, 0)),
         ...normalizeShared(src)
       };
     }
@@ -2122,6 +2843,8 @@
     }
 
     function saveState() {
+      /* Keep the saved shape consistent so devices compare like with like */
+      state = { ...state, ...normalizeShared(state) };
       saveLocalOnly();
       pushToFirebaseIfConfigured();
     }
@@ -2163,15 +2886,24 @@
       Object.keys(s.chores || {}).forEach(mId => putList(s.chores[mId], `chores/${mId}`));
       putList(s.rewards, 'rewards');
       putList(s.groceries, 'groceries');
-      Object.keys(s.meals || {}).forEach(day => Object.keys(s.meals[day] || {}).forEach(slot => {
-        out[`meals/${day}/${slot}`] = stableStringify(s.meals[day][slot] ?? '');
+      Object.keys(s.meals || {}).forEach(wk => Object.keys(s.meals[wk] || {}).forEach(day => {
+        Object.keys(s.meals[wk][day] || {}).forEach(slot => {
+          out[`meals/${wk}/${day}/${slot}`] = stableStringify(s.meals[wk][day][slot] ?? '');
+        });
       }));
+      (s.lists || []).forEach((list, idx) => {
+        out[`lists/${list.id}`] = stableStringify({ id: list.id, name: list.name, emoji: list.emoji, idx });
+        putList(list.items, `listItems/${list.id}`);
+      });
       Object.keys(s.stars || {}).forEach(mId => {
         out[`stars/${mId}`] = stableStringify(s.stars[mId]);
       });
       Object.keys(s.starLog || {}).forEach(dateKey => Object.keys(s.starLog[dateKey] || {}).forEach(kid => {
         out[`starLog/${dateKey}/${kid}`] = stableStringify(s.starLog[dateKey][kid]);
       }));
+      Object.keys(s.settings || {}).forEach(k => {
+        out[`settings/${k}`] = stableStringify(s.settings[k]);
+      });
       return out;
     }
 
@@ -2322,6 +3054,13 @@
       }
     }
 
+    function remoteNeedsUpgrade(remote) {
+      const meals = remote.meals || {};
+      if (MEAL_DAYS.some(d => meals[d] && typeof meals[d] === 'object')) return true;
+      if (remote.allowanceTracker) return true;
+      return toList(remote.events).some(ev => ev.allDay === undefined);
+    }
+
     /* Reads the pre-update single-blob location once, so an existing cloud copy carries over */
     async function fetchLegacyCloudCopy() {
       try {
@@ -2336,11 +3075,11 @@
 
     function renderAllViews() {
       renderFilters();
-      renderCalendar();
-      renderAgenda();
-      renderUpcoming();
+      renderEventViews();
       renderChores();
       renderMealsAndGrocery();
+      renderLists();
+      renderPinSettings();
       const box = document.getElementById('syncTextarea');
       if (box) box.value = JSON.stringify(state, null, 2);
     }
@@ -2365,6 +3104,8 @@
           remote = await fetchLegacyCloudCopy();
           rewriteCloud = true;
         }
+        /* Cloud data saved by an older version gets rewritten once in the current format */
+        if (remote && remoteNeedsUpgrade(remote)) rewriteCloud = true;
 
         const beforeFlat = flattenShared(state);
 
@@ -2440,6 +3181,7 @@
     }
 
     function connectFirebaseSync() {
+      if (!parentGate(() => connectFirebaseSync())) return;
       const input = document.getElementById('firebaseUrlInput');
       const cleaned = (input.value || '').trim().replace(/\/+$/, '');
       if (!cleaned.startsWith('https://')) {
@@ -2463,6 +3205,7 @@
     }
 
     function disconnectFirebaseSync() {
+      if (!parentGate(() => disconnectFirebaseSync())) return;
       localStorage.removeItem(FIREBASE_URL_KEY);
       storeSyncSnapshot(null);
       document.getElementById('firebaseUrlInput').value = '';
@@ -2569,6 +3312,21 @@
         handleDayRollover(now);
       }
 
+      updateLockButton();
+      if (photoModeActive) {
+        renderPhotoInfo();
+      } else {
+        checkPhotoIdle();
+      }
+      /* Keep the red "now" line moving in Week/Day view */
+      if (now.getSeconds() === 0 && (state.calView || 'month') !== 'month') {
+        const scroller = document.querySelector('#timelineView .tl-scroll');
+        const keep = scroller ? scroller.scrollTop : 0;
+        renderCalendar();
+        const again = document.querySelector('#timelineView .tl-scroll');
+        if (again) again.scrollTop = keep;
+      }
+
       if (state.themeMode === 'auto' || (state.nightDimMode || 'auto') === 'auto') {
         applyThemeAndAutoDim();
       }
@@ -2587,10 +3345,12 @@
       if (currentMonthDate.getTime() === prevMonthStart) {
         currentMonthDate = new Date(now.getFullYear(), now.getMonth(), 1);
       }
-      renderCalendar();
-      renderAgenda();
-      renderUpcoming();
+      if (mealWeekKey === getAllowanceWeekKey(dateFromKey(prevKey))) {
+        mealWeekKey = getAllowanceWeekKey(now);
+      }
+      renderEventViews();
       renderChores();
+      renderMealsAndGrocery();
     }
 
     /* Live 2-Day Weather for Raeford, NC */
@@ -2649,8 +3409,12 @@
         document.getElementById('syncTextarea').value = JSON.stringify(state, null, 2);
         document.getElementById('firebaseUrlInput').value = getFirebaseBaseUrl();
         document.getElementById('familyKeyInput').value = getFamilyKey();
+        document.getElementById('photoIdleSelect').value = String(state.photoIdleMinutes || 0);
         refreshSyncBadges();
+        renderPinSettings();
       }
+      if (viewId === 'lists') renderLists();
+      if (viewId === 'calendar') renderCalendar();
     }
 
     /* Filter Pills */
@@ -2687,20 +3451,134 @@
       return Array.isArray(ev.members) && ev.members.includes(state.activeFilter);
     }
 
-    function getCombinedEventsForVisibleCalendar() {
-      const y = currentMonthDate.getFullYear();
-      const m = currentMonthDate.getMonth();
-      const years = new Set([y]);
-      if (m === 0) years.add(y - 1);
-      if (m === 11) years.add(y + 1);
-      return [...state.events, ...getHolidaysForYears(years)];
+    /* ---------- Event engine: dates, times, repeats ---------- */
+    function dateFromKey(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0);
+    }
+
+    function addDaysToKey(dateKey, n) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      return formatDateKey(new Date(y, m - 1, d + n, 12, 0, 0));
+    }
+
+    /* Multi-day events appear on every day from the start date through the end date */
+    function getEventEndKey(ev) {
+      return ev.endDate && ev.endDate > ev.date ? ev.endDate : ev.date;
+    }
+
+    function eventCoversDate(ev, dateStr) {
+      return ev.date <= dateStr && dateStr <= getEventEndKey(ev);
+    }
+
+    function daysBetweenKeys(startKey, endKey) {
+      const [y1, m1, d1] = startKey.split('-').map(Number);
+      const [y2, m2, d2] = endKey.split('-').map(Number);
+      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+    }
+
+    function formatShortDateKey(dateKey) {
+      return dateFromKey(dateKey).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = String(hhmm).split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function formatTime12(hhmm) {
+      const [h, m] = String(hhmm).split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function formatEventTime(ev) {
+      if (ev.allDay) return 'All Day';
+      if (ev.startTime) return ev.endTime ? `${formatTime12(ev.startTime)} – ${formatTime12(ev.endTime)}` : formatTime12(ev.startTime);
+      return ev.time || 'All Day';
+    }
+
+    /* All-day first, then by start time, then anything with an unreadable old time */
+    function eventSortKey(ev) {
+      if (ev.allDay) return '0';
+      if (ev.startTime) return '1' + ev.startTime;
+      return '2';
+    }
+
+    function compareEvents(a, b) {
+      return a.date.localeCompare(b.date) ||
+        eventSortKey(a).localeCompare(eventSortKey(b)) ||
+        String(a.title).localeCompare(String(b.title));
+    }
+
+    function computeOccurrenceDate(startDateStr, repeatType, index) {
+      const [y, m, d] = startDateStr.split('-').map(Number);
+      const base = new Date(y, m - 1, d, 12, 0, 0);
+      if (index === 0 || repeatType === 'none') return formatDateKey(base);
+      if (repeatType === 'weekly') return formatDateKey(addDays(base, index * 7));
+      if (repeatType === 'biweekly') return formatDateKey(addDays(base, index * 14));
+      if (repeatType === 'monthly') return formatDateKey(addMonthsClamped(base, index));
+      if (repeatType === 'yearly') return formatDateKey(addMonthsClamped(base, index * 12));
+      return formatDateKey(base);
+    }
+
+    /* Adds every occurrence of one event that overlaps [rangeStart, rangeEnd] */
+    function expandEvent(ev, rangeStart, rangeEnd, out) {
+      const span = daysBetweenKeys(ev.date, getEventEndKey(ev));
+      if (!ev.recurring || ev.repeat === 'none') {
+        if (ev.date <= rangeEnd && getEventEndKey(ev) >= rangeStart) out.push({ ...ev, seriesStart: ev.date });
+        return;
+      }
+      const skips = new Set(ev.skipDates || []);
+      let i = 0;
+      if (ev.repeat === 'weekly' || ev.repeat === 'biweekly') {
+        const step = ev.repeat === 'weekly' ? 7 : 14;
+        i = Math.max(0, Math.floor((daysBetweenKeys(ev.date, rangeStart) - span) / step) - 1);
+      }
+      for (let guard = 0; guard < 3000; guard++, i++) {
+        const occ = computeOccurrenceDate(ev.date, ev.repeat, i);
+        if (ev.repeatUntil && occ > ev.repeatUntil) break;
+        if (occ > rangeEnd) break;
+        const occEnd = span ? addDaysToKey(occ, span) : occ;
+        if (occEnd < rangeStart || skips.has(occ)) continue;
+        const item = { ...ev, date: occ, seriesStart: ev.date };
+        if (span) item.endDate = occEnd;
+        out.push(item);
+      }
+    }
+
+    function getEventsInRange(startKey, endKey, ignoreFilter = false) {
+      const years = new Set();
+      for (let y = Number(startKey.slice(0, 4)); y <= Number(endKey.slice(0, 4)); y++) years.add(y);
+      const out = [];
+      state.events.forEach(ev => expandEvent(ev, startKey, endKey, out));
+      getHolidaysForYears(years).forEach(h => {
+        if (h.date >= startKey && h.date <= endKey) out.push({ ...h, allDay: true, seriesStart: h.date });
+      });
+      return (ignoreFilter ? out : out.filter(matchesActiveFilter)).sort(compareEvents);
+    }
+
+    /* { 'YYYY-MM-DD': [events on that day, sorted] } */
+    function getEventsByDay(startKey, endKey, ignoreFilter = false) {
+      const map = {};
+      getEventsInRange(startKey, endKey, ignoreFilter).forEach(ev => {
+        let key = ev.date < startKey ? startKey : ev.date;
+        const last = getEventEndKey(ev) > endKey ? endKey : getEventEndKey(ev);
+        while (key <= last) {
+          (map[key] = map[key] || []).push(ev);
+          key = addDaysToKey(key, 1);
+        }
+      });
+      Object.values(map).forEach(list => list.sort((a, b) =>
+        eventSortKey(a).localeCompare(eventSortKey(b)) || String(a.title).localeCompare(String(b.title))));
+      return map;
     }
 
     function getFilteredEvents(dateStr) {
-      return getCombinedEventsForVisibleCalendar().filter(ev => ev.date === dateStr && matchesActiveFilter(ev));
+      return getEventsByDay(dateStr, dateStr)[dateStr] || [];
     }
 
-    /* Multi-Color Event Helpers & Calendar Grid */
+    /* Multi-Color Event Helpers */
     function getEventColorsList(ev) {
       if (ev.isHoliday) return ['#059669'];
       if (ev.isCpr) {
@@ -2729,8 +3607,36 @@
       return `linear-gradient(90deg, ${stops.join(', ')})`;
     }
 
+    function renderEventViews() {
+      renderCalendar();
+      renderAgenda();
+      renderUpcoming();
+      renderCountdowns();
+    }
+
+    /* ---------- Month / Week / Day navigation ---------- */
+    function getWeekStartKey(dateKey) {
+      return addDaysToKey(dateKey, -dateFromKey(dateKey).getDay());
+    }
+
+    function setCalView(mode) {
+      state.calView = mode;
+      saveLocalOnly();
+      const sel = dateFromKey(selectedDateKey);
+      currentMonthDate = new Date(sel.getFullYear(), sel.getMonth(), 1);
+      renderCalendar();
+    }
+
+    /* The ‹ › buttons move by a month, a week or a day depending on the view */
     function changeMonth(delta) {
-      currentMonthDate = new Date(currentMonthDate.getFullYear(), currentMonthDate.getMonth() + delta, 1);
+      const mode = state.calView || 'month';
+      if (mode === 'month') {
+        currentMonthDate = new Date(currentMonthDate.getFullYear(), currentMonthDate.getMonth() + delta, 1);
+      } else {
+        selectedDateKey = addDaysToKey(selectedDateKey, (mode === 'week' ? 7 : 1) * delta);
+        const sel = dateFromKey(selectedDateKey);
+        currentMonthDate = new Date(sel.getFullYear(), sel.getMonth(), 1);
+      }
       renderCalendar();
       renderAgenda();
     }
@@ -2751,12 +3657,41 @@
     }
 
     function renderCalendar() {
+      const mode = state.calView || 'month';
+      document.querySelectorAll('[data-cal-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cal-view') === mode);
+      });
+      const monthWeekdays = document.getElementById('monthWeekdays');
+      const grid = document.getElementById('daysGrid');
+      const timeline = document.getElementById('timelineView');
+      const title = document.getElementById('calMonthTitle');
+
+      if (mode !== 'month') {
+        monthWeekdays.hidden = true;
+        grid.hidden = true;
+        timeline.hidden = false;
+        const dayKeys = mode === 'week'
+          ? Array.from({ length: 7 }, (_, i) => addDaysToKey(getWeekStartKey(selectedDateKey), i))
+          : [selectedDateKey];
+        if (mode === 'week') {
+          const a = dateFromKey(dayKeys[0]);
+          const b = dateFromKey(dayKeys[6]);
+          const sameMonth = a.getMonth() === b.getMonth();
+          title.textContent = `${a.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${sameMonth ? b.getDate() : b.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${b.getFullYear()}`;
+        } else {
+          title.textContent = dateFromKey(selectedDateKey).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+        renderTimeline(dayKeys);
+        return;
+      }
+
+      monthWeekdays.hidden = false;
+      grid.hidden = false;
+      timeline.hidden = true;
+
       const year = currentMonthDate.getFullYear();
       const month = currentMonthDate.getMonth();
-      document.getElementById('calMonthTitle').textContent = currentMonthDate.toLocaleDateString('en-US', {
-        month: 'long',
-        year: 'numeric'
-      });
+      title.textContent = currentMonthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
       const firstDayIndex = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -2764,8 +3699,7 @@
 
       const cells = [];
       for (let i = firstDayIndex - 1; i >= 0; i--) {
-        const d = new Date(year, month - 1, prevMonthDays - i);
-        cells.push({ dateObj: d, otherMonth: true });
+        cells.push({ dateObj: new Date(year, month - 1, prevMonthDays - i), otherMonth: true });
       }
       for (let d = 1; d <= daysInMonth; d++) {
         cells.push({ dateObj: new Date(year, month, d), otherMonth: false });
@@ -2775,10 +3709,11 @@
         cells.push({ dateObj: new Date(year, month + 1, nextDay), otherMonth: true });
       }
 
-      const grid = document.getElementById('daysGrid');
+      const byDay = getEventsByDay(formatDateKey(cells[0].dateObj), formatDateKey(cells[cells.length - 1].dateObj));
+
       grid.innerHTML = cells.map(({ dateObj, otherMonth }) => {
         const key = formatDateKey(dateObj);
-        const dayEvents = getFilteredEvents(key);
+        const dayEvents = byDay[key] || [];
         const isSelected = key === selectedDateKey;
         const isToday = key === todayKey;
 
@@ -2811,16 +3746,144 @@
       }).join('');
     }
 
-    /* Daily Schedule Agenda */
+    /* Lays out overlapping timed events side by side */
+    function layoutTimedEvents(evs) {
+      const items = evs.map(ev => {
+        const s = timeToMinutes(ev.startTime);
+        const e = ev.endTime ? timeToMinutes(ev.endTime) : s + 60;
+        return { ev, s, e: Math.max(e, s + 20) };
+      }).sort((a, b) => a.s - b.s || b.e - a.e);
+      const result = [];
+      let cluster = [];
+      let cols = [];
+      let clusterEnd = -1;
+      const flush = () => {
+        cluster.forEach(it => { it.n = cols.length; result.push(it); });
+        cluster = [];
+        cols = [];
+      };
+      items.forEach(it => {
+        if (cluster.length && it.s >= clusterEnd) flush();
+        let c = cols.findIndex(end => end <= it.s);
+        if (c === -1) { c = cols.length; cols.push(it.e); } else { cols[c] = it.e; }
+        it.c = c;
+        cluster.push(it);
+        clusterEnd = Math.max(clusterEnd, it.e);
+      });
+      if (cluster.length) flush();
+      return result;
+    }
+
+    function isTimedForTimeline(ev) {
+      return !ev.allDay && ev.startTime && getEventEndKey(ev) === ev.date;
+    }
+
+    function renderTimeline(dayKeys) {
+      const container = document.getElementById('timelineView');
+      const map = getEventsByDay(dayKeys[0], dayKeys[dayKeys.length - 1]);
+
+      /* Phones get a simple list for the week; a 7-column timeline is too narrow to read */
+      if (dayKeys.length > 1 && window.matchMedia('(max-width: 720px)').matches) {
+        container.innerHTML = `<div class="wk-list">${dayKeys.map(key => {
+          const evs = map[key] || [];
+          const d = dateFromKey(key);
+          return `
+            <div class="wk-day ${key === todayKey ? 'today' : ''} ${key === selectedDateKey ? 'selected' : ''}" onclick="selectDate('${key}')">
+              <div class="wk-day-head">
+                <span>${d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</span>
+                ${key === todayKey ? '<span class="wk-today-tag">Today</span>' : ''}
+              </div>
+              ${evs.length ? evs.map(ev => `
+                <div class="wk-row" style="border-left-color:${getEventColorsList(ev)[0]};">
+                  <span class="wk-time">${escapeHtml(formatEventTime(ev))}</span>
+                  <span>${escapeHtml(ev.title)}</span>
+                </div>`).join('') : '<div class="wk-empty">Nothing scheduled</div>'}
+            </div>`;
+        }).join('')}</div>`;
+        return;
+      }
+
+      const HOUR_PX = 52;
+      let minH = 7;
+      let maxH = 21;
+      const perDay = dayKeys.map(key => {
+        const evs = map[key] || [];
+        const timed = evs.filter(isTimedForTimeline);
+        const allDay = evs.filter(ev => !isTimedForTimeline(ev));
+        timed.forEach(ev => {
+          const s = timeToMinutes(ev.startTime);
+          const e = ev.endTime ? timeToMinutes(ev.endTime) : s + 60;
+          minH = Math.min(minH, Math.floor(s / 60));
+          maxH = Math.max(maxH, Math.min(24, Math.ceil(e / 60)));
+        });
+        return { key, timed: layoutTimedEvents(timed), allDay };
+      });
+
+      const cols = dayKeys.length;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const bodyHeight = (maxH - minH) * HOUR_PX;
+
+      const heads = perDay.map(({ key }) => {
+        const d = dateFromKey(key);
+        return `<div class="tl-dayhead ${key === todayKey ? 'today' : ''} ${key === selectedDateKey && cols > 1 ? 'selected' : ''}" onclick="selectDate('${key}')">
+          ${d.toLocaleDateString('en-US', { weekday: 'short' })}<span class="num">${d.getDate()}</span></div>`;
+      }).join('');
+
+      const allDayCells = perDay.map(({ key, allDay }) => `
+        <div class="tl-allday-cell">${allDay.map(ev => `
+          <div class="allday-chip" style="background:${buildEventPillBackground(ev)};" title="${escapeHtml(ev.title)}" onclick="selectDate('${key}')">${escapeHtml(ev.title)}</div>`).join('')}
+        </div>`).join('');
+
+      const hourLabels = [];
+      for (let h = minH + 1; h < maxH; h++) {
+        hourLabels.push(`<div class="tl-hour-label" style="top:${(h - minH) * HOUR_PX}px;">${formatTime12(`${String(h).padStart(2, '0')}:00`).replace(':00', '')}</div>`);
+      }
+
+      const columns = perDay.map(({ key, timed }) => {
+        const blocks = timed.map(it => {
+          const top = ((it.s / 60) - minH) * HOUR_PX;
+          const height = Math.max(22, ((it.e - it.s) / 60) * HOUR_PX - 2);
+          const width = 100 / it.n;
+          return `<div class="tl-event" style="top:${top}px; height:${height}px; left:calc(${it.c * width}% + 2px); width:calc(${width}% - 4px); background:${buildEventPillBackground(it.ev)};" title="${escapeHtml(it.ev.title)}" onclick="selectDate('${key}')">
+            <div>${escapeHtml(it.ev.title)}</div><div class="t">${escapeHtml(formatEventTime(it.ev))}</div></div>`;
+        }).join('');
+        const nowLine = key === todayKey && nowMin >= minH * 60 && nowMin <= maxH * 60
+          ? `<div class="tl-now" style="top:${((nowMin / 60) - minH) * HOUR_PX}px;"></div>` : '';
+        return `<div class="tl-col" style="height:${bodyHeight}px;">${blocks}${nowLine}</div>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="tl-grid" style="--tl-cols:${cols};">
+          <div></div>${heads}
+          <div class="tl-gutter-label">All day</div>${allDayCells}
+        </div>
+        <div class="tl-scroll">
+          <div class="tl-body" style="--tl-cols:${cols}; --hour-px:${HOUR_PX}px;">
+            <div class="tl-hours" style="height:${bodyHeight}px;">${hourLabels.join('')}</div>
+            ${columns}
+          </div>
+        </div>`;
+
+      /* Start the scroll near the current time (or the first event) */
+      const scroller = container.querySelector('.tl-scroll');
+      const firstStart = Math.min(...perDay.flatMap(d => d.timed.map(it => it.s)), dayKeys.includes(todayKey) ? nowMin - 60 : 24 * 60);
+      if (scroller && Number.isFinite(firstStart)) {
+        scroller.scrollTop = Math.max(0, ((firstStart / 60) - minH) * HOUR_PX - 20);
+      }
+    }
+
+    /* ---------- Daily Schedule Agenda ---------- */
     function formatRepeatLabel(repeat) {
       if (repeat === 'weekly') return '🔁 Weekly';
       if (repeat === 'biweekly') return '🔁 Every 2 Wks';
       if (repeat === 'monthly') return '🔁 Monthly';
+      if (repeat === 'yearly') return '🔁 Yearly';
       return '';
     }
 
     function renderAgenda() {
-      const dObj = new Date(selectedDateKey + 'T12:00:00');
+      const dObj = dateFromKey(selectedDateKey);
       const isToday = selectedDateKey === todayKey;
       document.getElementById('agendaHeading').textContent = isToday
         ? "Today's Schedule"
@@ -2832,6 +3895,13 @@
         year: 'numeric'
       });
 
+      const dinner = getMealForDate(selectedDateKey, 'D');
+      const dinnerEl = document.getElementById('agendaDinner');
+      if (dinnerEl) {
+        dinnerEl.hidden = !dinner;
+        dinnerEl.textContent = dinner ? `🍽️ Dinner: ${dinner}` : '';
+      }
+
       const list = document.getElementById('eventsList');
       const items = getFilteredEvents(selectedDateKey);
 
@@ -2841,9 +3911,11 @@
       }
 
       list.innerHTML = items.map(ev => {
-        const repeatTag = ev.repeat && ev.repeat !== 'none'
+        const repeatTag = (ev.recurring && ev.repeat !== 'none'
           ? `<span class="repeat-pill">${formatRepeatLabel(ev.repeat)}</span>`
-          : '';
+          : '') + (getEventEndKey(ev) !== ev.date
+          ? `<span class="repeat-pill">📆 Day ${daysBetweenKeys(ev.date, selectedDateKey) + 1} of ${daysBetweenKeys(ev.date, getEventEndKey(ev)) + 1} • thru ${formatShortDateKey(getEventEndKey(ev))}</span>`
+          : '') + (ev.countdown ? `<span class="repeat-pill">⏳ Countdown</span>` : '');
         const noteHtml = ev.notes
           ? `<div class="event-note">📍 ${escapeHtml(ev.notes)}</div>`
           : '';
@@ -2863,8 +3935,8 @@
           ? ''
           : `
             <div class="event-actions">
-              <button class="mini-action-btn" title="Edit" onclick="openEventModal('${ev.id}')">✏️</button>
-              <button class="mini-action-btn" title="Delete" onclick="deleteEvent('${ev.id}')">🗑️</button>
+              <button class="mini-action-btn" title="Edit" onclick="openEventModal('${ev.id}', '${ev.date}')">✏️</button>
+              <button class="mini-action-btn" title="Delete" onclick="deleteEvent('${ev.id}', '${ev.date}')">🗑️</button>
             </div>
           `;
 
@@ -2873,7 +3945,7 @@
         return `
           <div class="event-card ${highlightClass}">
             <div>
-              <div class="event-time">🕒 ${escapeHtml(ev.time || 'All Day')}${repeatTag}</div>
+              <div class="event-time">🕒 ${escapeHtml(formatEventTime(ev))}${repeatTag}</div>
               <div class="event-title">${escapeHtml(ev.title)}</div>
               ${noteHtml}
               <div class="event-badges">${holidayBadge}${cprBadge}${memberBadges}</div>
@@ -2884,22 +3956,12 @@
       }).join('');
     }
 
-    /* 14-Day Coming Up Rail for Widescreen Balance */
+    /* 14-Day Coming Up Rail */
     function renderUpcoming() {
       const container = document.getElementById('upcomingList');
       if (!container) return;
 
-      const windowKeys = new Set();
-      const yearsNeeded = new Set();
-      for (let i = 0; i <= 14; i++) {
-        const d = addDays(todayObj, i);
-        windowKeys.add(formatDateKey(d));
-        yearsNeeded.add(d.getFullYear());
-      }
-
-      const pool = [...state.events, ...getHolidaysForYears(yearsNeeded)]
-        .filter(ev => windowKeys.has(ev.date) && matchesActiveFilter(ev))
-        .sort((a, b) => a.date.localeCompare(b.date));
+      const pool = getEventsInRange(todayKey, addDaysToKey(todayKey, 14));
 
       if (!pool.length) {
         container.innerHTML = `<div class="empty-state">No upcoming events in the next 14 days for this filter.</div>`;
@@ -2907,41 +3969,117 @@
       }
 
       container.innerHTML = pool.slice(0, 8).map(ev => {
-        const dObj = new Date(ev.date + 'T12:00:00');
-        const label = ev.date === todayKey
-          ? 'Today'
-          : dObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const endKey = getEventEndKey(ev);
+        const startLabel = ev.date === todayKey ? 'Today' : formatShortDateKey(ev.date);
+        const label = endKey !== ev.date
+          ? (ev.date < todayKey ? `Now – ${formatShortDateKey(endKey)}` : `${startLabel} – ${formatShortDateKey(endKey)}`)
+          : startLabel;
+        const jumpKey = ev.date < todayKey ? todayKey : ev.date;
         const barColor = getEventColorsList(ev)[0];
         return `
-          <div class="upcoming-item" style="border-left: 4px solid ${barColor};" onclick="selectDate('${ev.date}')">
-            <div class="upcoming-date-line">${label} • ${escapeHtml(ev.time || 'All Day')}</div>
+          <div class="upcoming-item" style="border-left: 4px solid ${barColor};" onclick="selectDate('${jumpKey}')">
+            <div class="upcoming-date-line">${label} • ${escapeHtml(formatEventTime(ev))}</div>
             <div style="font-size:0.88rem; font-weight:800; line-height:1.25;">${escapeHtml(ev.title)}</div>
           </div>
         `;
       }).join('');
     }
 
-    /* Event Modal + Recurring Generator */
-    function toggleRepeatCountField() {
-      const repeatVal = document.getElementById('evRepeat').value;
-      document.getElementById('evRepeatCountGroup').style.display = repeatVal === 'none' ? 'none' : 'block';
+    /* ---------- Countdowns ---------- */
+    function getCountdownItems(limit = 6) {
+      const seen = new Set();
+      return getEventsInRange(todayKey, addDaysToKey(todayKey, 400), true)
+        .filter(ev => ev.countdown && getEventEndKey(ev) >= todayKey)
+        .filter(ev => {
+          if (seen.has(ev.id)) return false;
+          seen.add(ev.id);
+          return true;
+        })
+        .slice(0, limit);
     }
 
-    function openEventModal(eventId = null) {
+    function describeCountdown(ev) {
+      const days = daysBetweenKeys(todayKey, ev.date);
+      if (days < 0) return { num: '🎉', unit: 'Happening now' };
+      if (days === 0) return { num: '🎉', unit: 'Today!' };
+      if (days === 1) return { num: '1', unit: 'day to go' };
+      return { num: String(days), unit: 'days to go' };
+    }
+
+    function renderCountdowns() {
+      const strip = document.getElementById('countdownStrip');
+      if (!strip) return;
+      const items = getCountdownItems();
+      strip.hidden = !items.length;
+      strip.innerHTML = items.map(ev => {
+        const cd = describeCountdown(ev);
+        return `
+          <div class="countdown-chip" style="border-left: 4px solid ${getEventColorsList(ev)[0]};" onclick="selectDate('${ev.date < todayKey ? todayKey : ev.date}')">
+            <div style="text-align:center;">
+              <div class="countdown-num">${cd.num}</div>
+              <div class="countdown-unit">${cd.unit}</div>
+            </div>
+            <div>
+              <div class="countdown-title">${escapeHtml(ev.title)}</div>
+              <div class="countdown-date">${formatShortDateKey(ev.date)}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ---------- Event Modal ---------- */
+    let editingOccDate = null;
+
+    function toggleRepeatCountField() {
+      const repeatVal = document.getElementById('evRepeat').value;
+      const endsSel = document.getElementById('evRepeatEnds');
+      document.getElementById('evRepeatEndsGroup').style.display = repeatVal === 'none' ? 'none' : 'block';
+      document.getElementById('evRepeatCountGroup').style.display = repeatVal !== 'none' && endsSel.value === 'count' ? 'block' : 'none';
+      document.getElementById('evRepeatUntilGroup').style.display = repeatVal !== 'none' && endsSel.value === 'until' ? 'block' : 'none';
+    }
+
+    function onRepeatTypeChange() {
+      /* Birthdays and anniversaries usually repeat forever */
+      if (document.getElementById('evRepeat').value === 'yearly' && !editingEventId) {
+        document.getElementById('evRepeatEnds').value = 'never';
+      }
+      toggleRepeatCountField();
+    }
+
+    function toggleAllDayFields() {
+      const allDay = document.getElementById('evAllDay').checked;
+      document.getElementById('evTimeRow').style.display = allDay ? 'none' : 'grid';
+    }
+
+    function openEventModal(eventId = null, occDate = null) {
+      if (!parentGate(() => openEventModal(eventId, occDate))) return;
       editingEventId = eventId;
       const existing = eventId ? state.events.find(e => e.id === eventId) : null;
+      editingOccDate = existing ? (occDate || existing.date) : null;
+      const startKey = existing ? editingOccDate : selectedDateKey;
+      const span = existing ? daysBetweenKeys(existing.date, getEventEndKey(existing)) : 0;
 
-      document.getElementById('modalTitle').textContent = existing ? 'Edit Event' : 'Add Family Event';
+      document.getElementById('modalTitle').textContent = existing
+        ? (existing.recurring ? 'Edit Repeating Event' : 'Edit Event')
+        : 'Add Family Event';
       document.getElementById('evTitle').value = existing ? existing.title : '';
-      document.getElementById('evDate').value = existing ? existing.date : selectedDateKey;
-      document.getElementById('evTime').value = existing ? existing.time : '4:30 PM';
+      document.getElementById('evDate').value = startKey;
+      document.getElementById('evEndDate').value = span ? addDaysToKey(startKey, span) : '';
+      document.getElementById('evAllDay').checked = existing ? Boolean(existing.allDay) : false;
+      document.getElementById('evStartTime').value = existing?.startTime || (existing ? '' : '16:30');
+      document.getElementById('evEndTime').value = existing?.endTime || '';
       document.getElementById('evNotes').value = existing?.notes || '';
-      document.getElementById('evRepeat').value = existing?.repeat || 'none';
-      document.getElementById('evRepeatCount').value = existing ? 1 : 6;
-      toggleRepeatCountField();
+      document.getElementById('evRepeat').value = existing?.recurring ? existing.repeat : 'none';
+      document.getElementById('evRepeatEnds').value = existing?.recurring ? (existing.repeatUntil ? 'until' : 'never') : 'count';
+      document.getElementById('evRepeatCount').value = 6;
+      document.getElementById('evRepeatUntil').value = existing?.repeatUntil || '';
       document.getElementById('evIsCpr').checked = existing ? Boolean(existing.isCpr) : false;
+      document.getElementById('evCountdown').checked = existing ? Boolean(existing.countdown) : false;
       modalSelectedMembers = existing ? [...existing.members] : ['joseph'];
+      if (!modalSelectedMembers.length) modalSelectedMembers = ['joseph'];
 
+      toggleAllDayFields();
+      toggleRepeatCountField();
       renderModalMemberChips();
       document.getElementById('eventModal').classList.add('open');
     }
@@ -2976,78 +4114,156 @@
       renderModalMemberChips();
     }
 
-    function computeOccurrenceDate(startDateStr, repeatType, index) {
-      const [y, m, d] = startDateStr.split('-').map(Number);
-      const base = new Date(y, m - 1, d, 12, 0, 0);
-      if (index === 0 || repeatType === 'none') return formatDateKey(base);
-      if (repeatType === 'weekly') return formatDateKey(addDays(base, index * 7));
-      if (repeatType === 'biweekly') return formatDateKey(addDays(base, index * 14));
-      if (repeatType === 'monthly') return formatDateKey(addMonthsClamped(base, index));
-      return formatDateKey(base);
+    function newId(prefix) {
+      return `${prefix}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
     }
 
-    function saveEvent() {
+    /* Asks "this event only" vs "this and following" for repeating events */
+    let scopeResolver = null;
+
+    function askScope(titleText, isDelete = false) {
+      document.getElementById('scopeTitle').textContent = titleText;
+      document.getElementById('scopeFutureBtn').textContent = isDelete ? 'Delete this and following' : 'This and following events';
+      document.getElementById('scopeOneBtn').textContent = isDelete ? 'Delete this event only' : 'This event only';
+      document.getElementById('scopeModal').classList.add('open');
+      return new Promise(resolve => { scopeResolver = resolve; });
+    }
+
+    function resolveScope(choice) {
+      document.getElementById('scopeModal').classList.remove('open');
+      const r = scopeResolver;
+      scopeResolver = null;
+      if (r) r(choice);
+    }
+
+    async function saveEvent() {
       const title = document.getElementById('evTitle').value.trim();
       const date = document.getElementById('evDate').value || selectedDateKey;
-      const time = document.getElementById('evTime').value.trim() || 'All Day';
+      const endInput = document.getElementById('evEndDate').value || '';
+      const allDay = document.getElementById('evAllDay').checked;
+      const startTime = document.getElementById('evStartTime').value || '';
+      const endTime = document.getElementById('evEndTime').value || '';
       const notes = document.getElementById('evNotes').value.trim();
       const repeat = document.getElementById('evRepeat').value || 'none';
-      const repeatCount = Math.min(52, Math.max(1, parseInt(document.getElementById('evRepeatCount').value, 10) || 1));
+      const ends = document.getElementById('evRepeatEnds').value || 'count';
+      const repeatCount = Math.min(520, Math.max(1, parseInt(document.getElementById('evRepeatCount').value, 10) || 1));
+      const untilInput = document.getElementById('evRepeatUntil').value || '';
       const isCpr = document.getElementById('evIsCpr').checked;
+      const countdown = document.getElementById('evCountdown').checked;
 
       if (!title) {
         showToast('Please enter an event title');
         return;
       }
+      if (endInput && endInput < date) {
+        showToast('Through date can’t be before the start date');
+        return;
+      }
+      if (!allDay && !startTime) {
+        showToast('Pick a start time, or check All day');
+        return;
+      }
+      if (!allDay && endTime && endTime <= startTime) {
+        showToast('End time must be after the start time');
+        return;
+      }
+      if (repeat !== 'none' && ends === 'until' && (!untilInput || untilInput < date)) {
+        showToast('Pick a repeat end date on or after the start date');
+        return;
+      }
 
-      if (editingEventId) {
+      const spanDays = endInput && endInput > date ? daysBetweenKeys(date, endInput) : 0;
+
+      const buildEvent = (id, startKey, withRule) => {
+        const ev = {
+          id,
+          date: startKey,
+          title,
+          notes,
+          members: [...modalSelectedMembers],
+          isCpr,
+          repeat: withRule ? repeat : 'none',
+          allDay
+        };
+        if (spanDays) ev.endDate = addDaysToKey(startKey, spanDays);
+        if (!allDay) {
+          ev.startTime = startTime;
+          if (endTime) ev.endTime = endTime;
+        }
+        if (countdown) ev.countdown = true;
+        if (withRule && repeat !== 'none') {
+          ev.recurring = true;
+          ev.skipDates = [];
+          if (ends === 'count') ev.repeatUntil = computeOccurrenceDate(startKey, repeat, repeatCount - 1);
+          if (ends === 'until') ev.repeatUntil = untilInput;
+        }
+        return ev;
+      };
+
+      if (!editingEventId) {
+        state.events.push(buildEvent(newId('ev'), date, true));
+        showToast(repeat !== 'none' ? 'Repeating event added' : 'Event added to calendar');
+      } else {
         const idx = state.events.findIndex(e => e.id === editingEventId);
-        if (idx !== -1) {
-          state.events[idx] = {
-            ...state.events[idx],
-            title,
-            date,
-            time,
-            notes,
-            members: [...modalSelectedMembers],
-            isCpr,
-            repeat
-          };
+        if (idx === -1) return;
+        const master = state.events[idx];
+        if (!master.recurring) {
+          state.events[idx] = buildEvent(master.id, date, true);
+        } else {
+          const scope = await askScope('Change which events?');
+          if (!scope) return;
+          const occ = editingOccDate || master.date;
+          if (scope === 'one') {
+            master.skipDates = uniqueSortedDates([...(master.skipDates || []), occ]);
+            state.events.push(buildEvent(newId('ev'), date, false));
+          } else if (occ === master.date) {
+            const updated = buildEvent(master.id, date, true);
+            if (updated.recurring && date === master.date) updated.skipDates = [...(master.skipDates || [])];
+            state.events[idx] = updated;
+          } else {
+            const following = buildEvent(newId('ev'), date, true);
+            if (following.recurring) following.skipDates = (master.skipDates || []).filter(d => d >= occ);
+            master.skipDates = (master.skipDates || []).filter(d => d < occ);
+            master.repeatUntil = addDaysToKey(occ, -1);
+            state.events.push(following);
+          }
         }
         showToast('Event updated');
-      } else {
-        const totalToCreate = repeat === 'none' ? 1 : repeatCount;
-        const batchId = Date.now();
-        for (let i = 0; i < totalToCreate; i++) {
-          const occDate = computeOccurrenceDate(date, repeat, i);
-          state.events.push({
-            id: `ev-${batchId}-${i}`,
-            title,
-            date: occDate,
-            time,
-            notes,
-            members: [...modalSelectedMembers],
-            isCpr,
-            repeat
-          });
-        }
-        showToast(totalToCreate > 1 ? `Added ${totalToCreate} repeating events` : 'Event added to calendar');
       }
 
       selectedDateKey = date;
+      const sel = dateFromKey(date);
+      currentMonthDate = new Date(sel.getFullYear(), sel.getMonth(), 1);
       saveState();
       closeEventModal();
-      renderCalendar();
-      renderAgenda();
-      renderUpcoming();
+      renderEventViews();
     }
 
-    function deleteEvent(eventId) {
-      state.events = state.events.filter(e => e.id !== eventId);
+    function deleteEvent(eventId, occDate = null) {
+      if (!parentGate(() => deleteEvent(eventId, occDate))) return;
+      deleteEventNow(eventId, occDate);
+    }
+
+    async function deleteEventNow(eventId, occDate) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) return;
+      if (ev.recurring) {
+        const scope = await askScope('Delete which events?', true);
+        if (!scope) return;
+        const occ = occDate || ev.date;
+        if (scope === 'one') {
+          ev.skipDates = uniqueSortedDates([...(ev.skipDates || []), occ]);
+        } else if (occ === ev.date) {
+          state.events = state.events.filter(e => e.id !== eventId);
+        } else {
+          ev.repeatUntil = addDaysToKey(occ, -1);
+          ev.skipDates = (ev.skipDates || []).filter(d => d < occ);
+        }
+      } else {
+        state.events = state.events.filter(e => e.id !== eventId);
+      }
       saveState();
-      renderCalendar();
-      renderAgenda();
-      renderUpcoming();
+      renderEventViews();
       showToast('Event removed');
     }
 
@@ -3091,7 +4307,59 @@
       }).join('');
     }
 
-    /* Chores & Customizable Star Rewards */
+    /* ---------- Chores: day-specific + taking turns ---------- */
+    const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    let choreModalDays = [];
+    let choreModalRotation = [];
+
+    function findChore(choreId) {
+      for (const owner of Object.keys(state.chores || {})) {
+        const chore = (state.chores[owner] || []).find(c => c.id === choreId);
+        if (chore) return { chore, owner };
+      }
+      return null;
+    }
+
+    function choreScheduledOn(chore, dateKey) {
+      const days = chore.days || [];
+      return !days.length || days.includes(dateFromKey(dateKey).getDay());
+    }
+
+    /* Whose turn it is on a given day */
+    function choreAssignee(chore, owner, dateKey = todayKey) {
+      const r = chore.rotation;
+      if (!Array.isArray(r) || r.length < 2) return owner;
+      const start = chore.rotationStart || dateKey;
+      const steps = chore.rotateEvery === 'day'
+        ? daysBetweenKeys(start, dateKey)
+        : Math.floor(daysBetweenKeys(getAllowanceWeekKey(dateFromKey(start)), getAllowanceWeekKey(dateFromKey(dateKey))) / 7);
+      const k = Math.max(0, r.indexOf(owner));
+      const n = r.length;
+      return r[(((k + steps) % n) + n) % n];
+    }
+
+    function describeChoreSchedule(chore) {
+      const parts = [];
+      const days = chore.days || [];
+      if (days.length && days.length < 7) parts.push(`📅 ${days.map(d => DAY_SHORT[d]).join(', ')}`);
+      if (Array.isArray(chore.rotation) && chore.rotation.length >= 2) {
+        const names = chore.rotation.map(id => MEMBERS.find(m => m.id === id)?.name).filter(Boolean);
+        parts.push(`🔁 Takes turns ${chore.rotateEvery === 'day' ? 'daily' : 'weekly'}: ${names.join(' → ')}`);
+      }
+      return parts.join(' • ');
+    }
+
+    /* All chores that belong to a member's column today (their own + turns from shared chores) */
+    function getChoresForMember(memberId, dateKey = todayKey) {
+      const list = [];
+      Object.keys(state.chores || {}).forEach(owner => {
+        (state.chores[owner] || []).forEach(chore => {
+          if (choreAssignee(chore, owner, dateKey) === memberId) list.push({ chore, owner });
+        });
+      });
+      return list;
+    }
+
     function renderChores() {
       renderAllowanceCards();
 
@@ -3100,7 +4368,9 @@
 
       grid.innerHTML = order.map(mId => {
         const m = MEMBERS.find(x => x.id === mId);
-        const list = state.chores[mId] || [];
+        const all = getChoresForMember(mId);
+        const todays = all.filter(({ chore }) => choreScheduledOn(chore, todayKey));
+        const otherDays = all.filter(({ chore }) => !choreScheduledOn(chore, todayKey));
         return `
           <div class="glass-card">
             <div class="chore-column-header">
@@ -3113,19 +4383,31 @@
                 <span class="star-pill">⭐ ${state.stars[mId] || 0}</span>
               </div>
             </div>
-            ${list.length ? list.map(c => `
+            ${todays.length ? todays.map(({ chore: c, owner }) => {
+              const meta = describeChoreSchedule(c);
+              return `
               <div class="chore-item ${isChoreDoneToday(c) ? 'done' : ''}">
                 <div class="chore-left" onclick="toggleChore('${mId}', '${c.id}')">
                   <span class="chore-check">${isChoreDoneToday(c) ? '✓' : ''}</span>
-                  <span class="chore-text">${escapeHtml(c.text)}</span>
+                  <span>
+                    <span class="chore-text">${escapeHtml(c.text)}</span>
+                    ${meta ? `<span class="chore-meta">${escapeHtml(meta)}</span>` : ''}
+                  </span>
                 </div>
                 <div class="chore-right">
                   <span style="font-size:0.76rem; font-weight:800; color:#D97706;">+${c.stars}⭐</span>
-                  <button class="mini-action-btn" title="Edit Chore" onclick="openChoreModal('${mId}', '${c.id}')">✏️</button>
-                  <button class="mini-action-btn" title="Delete Chore" onclick="deleteChore('${mId}', '${c.id}')">🗑️</button>
+                  <button class="mini-action-btn" title="Edit Chore" onclick="openChoreModal('${owner}', '${c.id}')">✏️</button>
+                  <button class="mini-action-btn" title="Delete Chore" onclick="deleteChore('${owner}', '${c.id}')">🗑️</button>
                 </div>
-              </div>
-            `).join('') : `<div class="empty-state" style="padding:18px 10px;">No chores yet. Tap <strong>+ Chore</strong> to add one.</div>`}
+              </div>`;
+            }).join('') : `<div class="empty-state" style="padding:18px 10px;">${otherDays.length ? 'Nothing due today 🎉' : 'No chores yet. Tap <strong>+ Chore</strong> to add one.'}</div>`}
+            ${otherDays.length ? `
+              <div class="chore-other">
+                <strong>Other days:</strong>
+                ${otherDays.map(({ chore: c, owner }) => `
+                  <span class="chore-other-item">${escapeHtml(c.text)} (${(c.days || []).map(d => DAY_SHORT[d]).join(', ')})
+                    <button class="chore-other-edit" title="Edit Chore" onclick="openChoreModal('${owner}', '${c.id}')">✏️</button></span>`).join('')}
+              </div>` : ''}
           </div>
         `;
       }).join('');
@@ -3154,7 +4436,33 @@
       `).join('');
     }
 
+    function renderChoreModalChips() {
+      document.getElementById('choreDayChips').innerHTML = DAY_SHORT.map((label, d) => {
+        const on = choreModalDays.includes(d);
+        return `<button type="button" class="member-toggle-chip day-chip ${on ? 'selected' : ''}" style="${on ? 'background:var(--accent-primary);' : ''}" onclick="toggleChoreDay(${d})">${label}</button>`;
+      }).join('');
+
+      document.getElementById('choreRotationChips').innerHTML = MEMBERS
+        .filter(m => m.id !== choreModalMemberId)
+        .map(m => {
+          const on = choreModalRotation.includes(m.id);
+          return `<button type="button" class="member-toggle-chip ${on ? 'selected' : ''}" style="${on ? `background:${m.color};` : ''}" onclick="toggleChoreRotation('${m.id}')">${renderAvatarHTML(m, 'member-avatar-badge')}${m.name}</button>`;
+        }).join('');
+      document.getElementById('choreRotateEveryGroup').style.display = choreModalRotation.length ? 'block' : 'none';
+    }
+
+    function toggleChoreDay(d) {
+      choreModalDays = choreModalDays.includes(d) ? choreModalDays.filter(x => x !== d) : [...choreModalDays, d].sort((a, b) => a - b);
+      renderChoreModalChips();
+    }
+
+    function toggleChoreRotation(mId) {
+      choreModalRotation = choreModalRotation.includes(mId) ? choreModalRotation.filter(x => x !== mId) : [...choreModalRotation, mId];
+      renderChoreModalChips();
+    }
+
     function openChoreModal(memberId, choreId = null) {
+      if (!parentGate(() => openChoreModal(memberId, choreId))) return;
       choreModalMemberId = memberId;
       editingChoreId = choreId;
       const member = MEMBERS.find(m => m.id === memberId);
@@ -3165,6 +4473,10 @@
         : `Add ${member.name}'s Chore`;
       document.getElementById('choreText').value = existing ? existing.text : '';
       document.getElementById('choreStars').value = existing ? existing.stars : 2;
+      choreModalDays = existing ? [...(existing.days || [])] : [];
+      choreModalRotation = existing && Array.isArray(existing.rotation) ? existing.rotation.filter(id => id !== memberId) : [];
+      document.getElementById('choreRotateEvery').value = existing?.rotateEvery || 'week';
+      renderChoreModalChips();
       document.getElementById('choreModal').classList.add('open');
       setTimeout(() => document.getElementById('choreText').focus(), 50);
     }
@@ -3187,20 +4499,35 @@
         state.chores[choreModalMemberId] = [];
       }
 
+      const rotation = choreModalRotation.length ? [choreModalMemberId, ...choreModalRotation] : null;
+      const rotateEvery = document.getElementById('choreRotateEvery').value === 'day' ? 'day' : 'week';
+      const applySchedule = (chore) => {
+        chore.days = [...choreModalDays];
+        const sameRotation = rotation && Array.isArray(chore.rotation) &&
+          chore.rotation.join(',') === rotation.join(',') && chore.rotateEvery === rotateEvery;
+        if (!rotation) {
+          delete chore.rotation;
+          delete chore.rotateEvery;
+          delete chore.rotationStart;
+        } else if (!sameRotation) {
+          chore.rotation = rotation;
+          chore.rotateEvery = rotateEvery;
+          chore.rotationStart = rotateEvery === 'day' ? todayKey : getAllowanceWeekKey(new Date());
+        }
+      };
+
       if (editingChoreId) {
         const chore = state.chores[choreModalMemberId].find(c => c.id === editingChoreId);
         if (chore) {
           chore.text = text;
           chore.stars = stars;
+          applySchedule(chore);
         }
         showToast('Chore updated');
       } else {
-        state.chores[choreModalMemberId].push({
-          id: 'c-' + Date.now(),
-          text,
-          stars,
-          done: false
-        });
+        const chore = { id: newId('c'), text, stars, done: false };
+        applySchedule(chore);
+        state.chores[choreModalMemberId].push(chore);
         showToast('Chore added');
       }
 
@@ -3210,6 +4537,7 @@
     }
 
     function deleteChore(memberId, choreId) {
+      if (!parentGate(() => deleteChore(memberId, choreId))) return;
       state.chores[memberId] = (state.chores[memberId] || []).filter(c => c.id !== choreId);
       saveState();
       renderChores();
@@ -3217,6 +4545,7 @@
     }
 
     function openRewardModal(rewardId = null) {
+      if (!parentGate(() => openRewardModal(rewardId))) return;
       editingRewardId = rewardId;
       const existing = rewardId ? state.rewards.find(r => r.id === rewardId) : null;
       document.getElementById('rewardModalTitle').textContent = existing ? 'Edit Star Reward' : 'Add Star Reward';
@@ -3247,7 +4576,7 @@
         }
         showToast('Reward updated');
       } else {
-        state.rewards.push({ id: 'r-' + Date.now(), title, cost });
+        state.rewards.push({ id: newId('r'), title, cost });
         showToast('Reward added');
       }
 
@@ -3257,6 +4586,7 @@
     }
 
     function deleteReward(rewardId) {
+      if (!parentGate(() => deleteReward(rewardId))) return;
       state.rewards = state.rewards.filter(r => r.id !== rewardId);
       saveState();
       renderChores();
@@ -3264,8 +4594,9 @@
     }
 
     function toggleChore(memberId, choreId) {
-      const chore = (state.chores[memberId] || []).find(c => c.id === choreId);
-      if (!chore) return;
+      const found = findChore(choreId);
+      if (!found) return;
+      const chore = found.chore;
       /* Checkmarks are dated, so yesterday's checks show as open today */
       const wasDone = isChoreDoneToday(chore);
       if (wasDone) {
@@ -3291,6 +4622,7 @@
 
     /* Resets daily checkmarks while preserving Mon-Sun weekly allowance accumulator */
     function resetDailyChores() {
+      if (!parentGate(() => resetDailyChores())) return;
       Object.keys(state.chores).forEach(mId => {
         state.chores[mId].forEach(c => {
           c.done = false;
@@ -3303,6 +4635,7 @@
     }
 
     function redeemReward(memberId, rewardId) {
+      if (!parentGate(() => redeemReward(memberId, rewardId))) return;
       const m = MEMBERS.find(x => x.id === memberId);
       const reward = state.rewards.find(r => r.id === rewardId);
       if (!m || !reward) return;
@@ -3318,15 +4651,203 @@
       showToast(`${m.name} redeemed ${title}!`);
     }
 
-    /* Meals & Grocery + Send ANY Meal (B / L / D) to Grocery List */
-    function renderMealsAndGrocery() {
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const slotLabels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
+    /* ---------- Parent PIN (shared by every family device) ---------- */
+    const PARENT_UNLOCK_MS = 5 * 60 * 1000;
+    let parentUnlockedUntil = 0;
+    let pendingParentAction = null;
 
-      document.getElementById('mealPlanList').innerHTML = days.map(day => {
-        const m = state.meals[day] || { B: '', L: '', D: '' };
-        const slotsHtml = ['B', 'L', 'D'].map(slot => {
-          const val = m[slot] || '';
+    function hasParentPin() {
+      return Boolean(state.settings?.pinHash);
+    }
+
+    function isParentUnlocked() {
+      return !hasParentPin() || Date.now() < parentUnlockedUntil;
+    }
+
+    /* Returns true if the action may run now; otherwise asks for the PIN and re-runs it after */
+    function parentGate(action) {
+      if (isParentUnlocked()) {
+        if (hasParentPin()) parentUnlockedUntil = Date.now() + PARENT_UNLOCK_MS;
+        return true;
+      }
+      pendingParentAction = action;
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+      return false;
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.remove('open');
+      pendingParentAction = null;
+    }
+
+    async function hashPin(pin, salt) {
+      const data = new TextEncoder().encode(`fields-family-hub:${salt}:${pin}`);
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function submitPin() {
+      const pin = document.getElementById('pinInput').value.trim();
+      const errorEl = document.getElementById('pinError');
+      if (!pin) return;
+      try {
+        const hash = await hashPin(pin, state.settings.pinSalt);
+        if (hash !== state.settings.pinHash) {
+          errorEl.textContent = 'Wrong PIN. Try again.';
+          document.getElementById('pinInput').value = '';
+          return;
+        }
+      } catch (e) {
+        errorEl.textContent = 'PIN check needs the secure (https) site.';
+        return;
+      }
+      parentUnlockedUntil = Date.now() + PARENT_UNLOCK_MS;
+      const action = pendingParentAction;
+      closePinModal();
+      updateLockButton();
+      showToast('Parent mode unlocked for 5 minutes');
+      if (action) action();
+    }
+
+    function updateLockButton() {
+      const btn = document.getElementById('parentLockBtn');
+      if (!btn) return;
+      btn.hidden = !hasParentPin();
+      const label = isParentUnlocked() ? '🔓 Parent' : '🔒 Locked';
+      if (btn.textContent !== label) btn.textContent = label;
+    }
+
+    function toggleParentLock() {
+      if (isParentUnlocked()) {
+        parentUnlockedUntil = 0;
+        updateLockButton();
+        showToast('Locked — PIN needed to make changes');
+      } else {
+        parentGate(() => {});
+      }
+    }
+
+    function renderPinSettings() {
+      const el = document.getElementById('pinStatusText');
+      if (!el) return;
+      el.textContent = hasParentPin()
+        ? `PIN is ON for every family device. ${isParentUnlocked() ? 'Unlocked on this device right now.' : 'Locked on this device.'}`
+        : 'No PIN yet. Anyone can add, edit, delete and redeem.';
+      document.getElementById('removePinBtn').hidden = !hasParentPin();
+      updateLockButton();
+    }
+
+    async function saveParentPin() {
+      if (!parentGate(() => saveParentPin())) return;
+      const pin = document.getElementById('newPinInput').value.trim();
+      const confirmPin = document.getElementById('confirmPinInput').value.trim();
+      if (!/^\d{4,8}$/.test(pin)) {
+        showToast('PIN must be 4 to 8 digits');
+        return;
+      }
+      if (pin !== confirmPin) {
+        showToast('The two PINs don’t match');
+        return;
+      }
+      try {
+        const saltBytes = new Uint8Array(16);
+        crypto.getRandomValues(saltBytes);
+        const salt = [...saltBytes].map(b => b.toString(16).padStart(2, '0')).join('');
+        const hash = await hashPin(pin, salt);
+        state.settings = { pinHash: hash, pinSalt: salt };
+      } catch (e) {
+        showToast('Setting a PIN needs the secure (https) site');
+        return;
+      }
+      parentUnlockedUntil = Date.now() + PARENT_UNLOCK_MS;
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('confirmPinInput').value = '';
+      saveState();
+      renderPinSettings();
+      showToast('Parent PIN saved for every family device');
+    }
+
+    function removeParentPin() {
+      if (!parentGate(() => removeParentPin())) return;
+      if (!confirm('Turn off the Parent PIN on every family device?')) return;
+      state.settings = {};
+      saveState();
+      renderPinSettings();
+      showToast('Parent PIN removed');
+    }
+
+    /* ---------- Meals (planned week by week) & Grocery ---------- */
+    let mealWeekKey = getAllowanceWeekKey(new Date());
+
+    function getMeal(weekKey, day, slot) {
+      return state.meals?.[weekKey]?.[day]?.[slot] || '';
+    }
+
+    function setMeal(weekKey, day, slot, text) {
+      const value = String(text || '').trim();
+      state.meals = state.meals || {};
+      if (value) {
+        state.meals[weekKey] = state.meals[weekKey] || {};
+        state.meals[weekKey][day] = state.meals[weekKey][day] || {};
+        state.meals[weekKey][day][slot] = value;
+      } else if (state.meals[weekKey]?.[day]) {
+        delete state.meals[weekKey][day][slot];
+        if (!Object.keys(state.meals[weekKey][day]).length) delete state.meals[weekKey][day];
+        if (!Object.keys(state.meals[weekKey]).length) delete state.meals[weekKey];
+      }
+    }
+
+    function getMealForDate(dateKey, slot) {
+      const d = dateFromKey(dateKey);
+      return getMeal(getAllowanceWeekKey(d), MEAL_DAYS[(d.getDay() + 6) % 7], slot);
+    }
+
+    function changeMealWeek(delta) {
+      mealWeekKey = addDaysToKey(mealWeekKey, 7 * delta);
+      renderMealsAndGrocery();
+    }
+
+    function jumpMealWeekToToday() {
+      mealWeekKey = getAllowanceWeekKey(new Date());
+      renderMealsAndGrocery();
+    }
+
+    function copyPreviousWeekMeals() {
+      if (!parentGate(() => copyPreviousWeekMeals())) return;
+      const prevKey = addDaysToKey(mealWeekKey, -7);
+      const prev = state.meals?.[prevKey];
+      if (!prev || !Object.keys(prev).length) {
+        showToast('Last week has no meals to copy');
+        return;
+      }
+      const current = state.meals?.[mealWeekKey];
+      if (current && Object.keys(current).length && !confirm('Replace this week’s meals with last week’s?')) return;
+      state.meals[mealWeekKey] = JSON.parse(JSON.stringify(prev));
+      saveState();
+      renderMealsAndGrocery();
+      renderAgenda();
+      showToast('Copied last week’s meals');
+    }
+
+    function renderMealsAndGrocery() {
+      const slotLabels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
+      const thisWeek = getAllowanceWeekKey(new Date());
+      const weekStart = dateFromKey(mealWeekKey);
+      const weekEnd = dateFromKey(addDaysToKey(mealWeekKey, 6));
+      const labelEl = document.getElementById('mealWeekLabel');
+      if (labelEl) {
+        const range = `${weekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${weekEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+        const rel = mealWeekKey === thisWeek ? 'This Week' : (mealWeekKey === addDaysToKey(thisWeek, 7) ? 'Next Week' : (mealWeekKey === addDaysToKey(thisWeek, -7) ? 'Last Week' : ''));
+        labelEl.textContent = rel ? `${rel} • ${range}` : range;
+      }
+
+      document.getElementById('mealPlanList').innerHTML = MEAL_DAYS.map((day, i) => {
+        const dayKey = addDaysToKey(mealWeekKey, i);
+        const slotsHtml = MEAL_SLOTS.map(slot => {
+          const val = getMeal(mealWeekKey, day, slot);
           return `
             <div class="meal-slot" onclick="editMeal('${day}', '${slot}')">
               <div class="meal-slot-text">
@@ -3344,8 +4865,8 @@
         }).join('');
 
         return `
-          <div class="meal-day-row">
-            <strong style="font-size:0.9rem; display:flex; align-items:center;">${day}</strong>
+          <div class="meal-day-row ${dayKey === todayKey ? 'today' : ''}">
+            <strong class="meal-day-label">${day}<small>${dateFromKey(dayKey).getMonth() + 1}/${dateFromKey(dayKey).getDate()}</small></strong>
             ${slotsHtml}
           </div>
         `;
@@ -3370,13 +4891,13 @@
 
     function sendSpecificMealToGrocery(day, slot) {
       const slotLabels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
-      const mealText = (state.meals[day]?.[slot] || '').trim();
+      const mealText = getMeal(mealWeekKey, day, slot).trim();
       if (!mealText) {
         showToast(`No ${day} ${slotLabels[slot]} set yet`);
         return;
       }
       state.groceries.unshift({
-        id: 'g-' + Date.now(),
+        id: newId('g'),
         text: `${mealText} (${day} ${slotLabels[slot]})`,
         checked: false
       });
@@ -3386,14 +4907,15 @@
     }
 
     function editMeal(day, slot) {
+      if (!parentGate(() => editMeal(day, slot))) return;
       const labels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
-      const current = state.meals[day]?.[slot] || '';
+      const current = getMeal(mealWeekKey, day, slot);
       const updated = prompt(`${day} ${labels[slot]}:`, current);
       if (updated !== null) {
-        state.meals[day] = state.meals[day] || { B: '', L: '', D: '' };
-        state.meals[day][slot] = updated.trim();
+        setMeal(mealWeekKey, day, slot, updated);
         saveState();
         renderMealsAndGrocery();
+        renderAgenda();
       }
     }
 
@@ -3401,7 +4923,7 @@
       const input = document.getElementById('groceryInput');
       const text = input.value.trim();
       if (!text) return;
-      state.groceries.unshift({ id: 'g-' + Date.now(), text, checked: false });
+      state.groceries.unshift({ id: newId('g'), text, checked: false });
       input.value = '';
       saveState();
       renderMealsAndGrocery();
@@ -3432,6 +4954,303 @@
       showToast('Cleared checked grocery items');
     }
 
+    /* ---------- Family Lists (to-dos, packing, supplies...) ---------- */
+    const LIST_TEMPLATES = [
+      { name: 'To-Do', emoji: '✅' },
+      { name: 'Packing List', emoji: '🧳' },
+      { name: 'CPR Class Supplies', emoji: '🩺' },
+      { name: 'Gift Ideas', emoji: '🎁' }
+    ];
+
+    function renderLists() {
+      const grid = document.getElementById('listsGrid');
+      if (!grid) return;
+      const lists = state.lists || [];
+      const existingNames = new Set(lists.map(l => l.name.toLowerCase()));
+      const templates = LIST_TEMPLATES.filter(t => !existingNames.has(t.name.toLowerCase()));
+      document.getElementById('listQuickStart').innerHTML = templates.length
+        ? `<div class="quick-start">${templates.map(t => `<button class="today-btn" onclick="createList(${escapeHtml(JSON.stringify(t.name))}, ${escapeHtml(JSON.stringify(t.emoji))})">${t.emoji} ${escapeHtml(t.name)}</button>`).join('')}</div>`
+        : '';
+
+      if (!lists.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No lists yet. Tap a quick-start button above or <strong>+ New List</strong>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = lists.map(list => {
+        const remaining = list.items.filter(i => !i.checked).length;
+        return `
+          <div class="glass-card">
+            <div class="list-card-head">
+              <div class="list-title">${escapeHtml(list.emoji)} ${escapeHtml(list.name)}</div>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <span class="sync-age-tag">${remaining} left</span>
+                <button class="mini-action-btn" title="Rename List" onclick="renameList('${list.id}')">✏️</button>
+                <button class="mini-action-btn" title="Delete List" onclick="deleteList('${list.id}')">🗑️</button>
+              </div>
+            </div>
+            <div class="grocery-input-row" style="margin:8px 0 12px;">
+              <input type="text" id="listInput-${list.id}" class="text-input" placeholder="Add an item..." onkeydown="if(event.key==='Enter') addListItem('${list.id}')" />
+              <button class="primary-btn" onclick="addListItem('${list.id}')">Add</button>
+            </div>
+            ${list.items.length ? list.items.map(item => `
+              <div class="chore-item ${item.checked ? 'done' : ''}" onclick="toggleListItem('${list.id}', '${item.id}')">
+                <div class="chore-left">
+                  <span class="chore-check">${item.checked ? '✓' : ''}</span>
+                  <span class="chore-text">${escapeHtml(item.text)}</span>
+                </div>
+                <button class="mini-action-btn" onclick="event.stopPropagation(); deleteListItem('${list.id}', '${item.id}')">✕</button>
+              </div>`).join('') : '<div class="wk-empty" style="padding:4px 2px 8px;">Empty — add the first item above.</div>'}
+            ${list.items.some(i => i.checked) ? `<button class="today-btn" style="margin-top:6px;" onclick="clearCheckedListItems('${list.id}')">Clear Checked</button>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function createList(name = null, emoji = '📝') {
+      const listName = name || (prompt('Name for the new list:') || '').trim();
+      if (!listName) return;
+      state.lists = state.lists || [];
+      state.lists.push({ id: newId('l'), name: listName, emoji, items: [] });
+      saveState();
+      renderLists();
+      showToast(`Created "${listName}"`);
+    }
+
+    function renameList(listId) {
+      const list = (state.lists || []).find(l => l.id === listId);
+      if (!list) return;
+      const updated = prompt('Rename list:', list.name);
+      if (updated === null || !updated.trim()) return;
+      list.name = updated.trim();
+      saveState();
+      renderLists();
+    }
+
+    function deleteList(listId) {
+      if (!parentGate(() => deleteList(listId))) return;
+      const list = (state.lists || []).find(l => l.id === listId);
+      if (!list || !confirm(`Delete the "${list.name}" list and everything on it?`)) return;
+      state.lists = state.lists.filter(l => l.id !== listId);
+      saveState();
+      renderLists();
+      showToast('List deleted');
+    }
+
+    function addListItem(listId) {
+      const input = document.getElementById(`listInput-${listId}`);
+      const text = (input?.value || '').trim();
+      const list = (state.lists || []).find(l => l.id === listId);
+      if (!text || !list) return;
+      list.items.unshift({ id: newId('i'), text, checked: false });
+      saveState();
+      renderLists();
+      setTimeout(() => document.getElementById(`listInput-${listId}`)?.focus(), 0);
+    }
+
+    function toggleListItem(listId, itemId) {
+      const item = (state.lists || []).find(l => l.id === listId)?.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.checked = !item.checked;
+      saveState();
+      renderLists();
+    }
+
+    function deleteListItem(listId, itemId) {
+      const list = (state.lists || []).find(l => l.id === listId);
+      if (!list) return;
+      list.items = list.items.filter(i => i.id !== itemId);
+      saveState();
+      renderLists();
+    }
+
+    function clearCheckedListItems(listId) {
+      const list = (state.lists || []).find(l => l.id === listId);
+      if (!list) return;
+      list.items = list.items.filter(i => !i.checked);
+      saveState();
+      renderLists();
+    }
+
+    /* ---------- Photo Mode (screensaver for the fridge tablet) ---------- */
+    const PHOTO_DB_NAME = 'fields_family_hub_photos';
+    let photoUrls = [];
+    let photoModeActive = false;
+    let photoTimer = null;
+    let photoIndex = 0;
+    let photoLayerFlip = false;
+    let lastInteractionAt = Date.now();
+
+    function openPhotoDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(PHOTO_DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('photos', { keyPath: 'id', autoIncrement: true });
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function photoStore(mode, fn) {
+      const db = await openPhotoDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('photos', mode);
+        const request = fn(tx.objectStore('photos'));
+        tx.oncomplete = () => resolve(request ? request.result : undefined);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function loadPhotos() {
+      try {
+        const all = await photoStore('readonly', store => store.getAll());
+        photoUrls.forEach(u => URL.revokeObjectURL(u));
+        photoUrls = (all || []).filter(p => p && p.blob).map(p => URL.createObjectURL(p.blob));
+      } catch (e) {
+        photoUrls = [];
+      }
+      const label = document.getElementById('photoCountLabel');
+      if (label) {
+        label.textContent = photoUrls.length
+          ? `${photoUrls.length} photo${photoUrls.length === 1 ? '' : 's'} saved on this device`
+          : 'No photos on this device yet — Photo Mode will show the clock and schedule on your theme background.';
+      }
+    }
+
+    async function resizePhoto(file, maxEdge = 1920) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = reject;
+          i.src = url;
+        });
+        const scale = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        return await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function addPhotosFromInput(input) {
+      const files = [...(input.files || [])];
+      input.value = '';
+      if (!files.length) return;
+      showToast(`Adding ${files.length} photo${files.length === 1 ? '' : 's'}…`);
+      let added = 0;
+      for (const file of files) {
+        try {
+          const blob = await resizePhoto(file);
+          if (blob) {
+            await photoStore('readwrite', store => store.add({ blob, added: Date.now() }));
+            added++;
+          }
+        } catch (e) {}
+      }
+      await loadPhotos();
+      showToast(added ? `Added ${added} photo${added === 1 ? '' : 's'}` : 'Those photos couldn’t be read');
+    }
+
+    async function clearPhotos() {
+      if (!confirm('Remove all Photo Mode pictures from this device?')) return;
+      try {
+        await photoStore('readwrite', store => store.clear());
+      } catch (e) {}
+      await loadPhotos();
+      showToast('Photos removed from this device');
+    }
+
+    function setPhotoIdle(value) {
+      state.photoIdleMinutes = Math.max(0, Number(value) || 0);
+      saveLocalOnly();
+      lastInteractionAt = Date.now();
+      showToast(state.photoIdleMinutes ? `Photo Mode starts after ${state.photoIdleMinutes} idle minutes` : 'Photo Mode auto-start is off');
+    }
+
+    function showNextPhoto() {
+      const a = document.getElementById('photoLayerA');
+      const b = document.getElementById('photoLayerB');
+      if (!photoUrls.length) {
+        a.classList.remove('visible');
+        b.classList.remove('visible');
+        return;
+      }
+      const url = photoUrls[photoIndex % photoUrls.length];
+      photoIndex++;
+      const incoming = photoLayerFlip ? a : b;
+      const outgoing = photoLayerFlip ? b : a;
+      incoming.style.backgroundImage = `url("${url}")`;
+      incoming.classList.add('visible');
+      outgoing.classList.remove('visible');
+      photoLayerFlip = !photoLayerFlip;
+    }
+
+    function renderPhotoInfo() {
+      if (!photoModeActive) return;
+      const now = new Date();
+      let hours = now.getHours() % 12 || 12;
+      document.getElementById('pmClock').textContent = `${hours}:${String(now.getMinutes()).padStart(2, '0')}`;
+      document.getElementById('pmDate').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      document.getElementById('pmWeather').textContent =
+        `${document.getElementById('wTodayIcon').textContent} ${document.getElementById('wTodayTemp').textContent}`;
+
+      const today = getEventsByDay(todayKey, todayKey, true)[todayKey] || [];
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const stillAhead = today.filter(ev => ev.allDay || !ev.startTime || timeToMinutes(ev.endTime || ev.startTime) >= nowMin);
+      const dinner = getMealForDate(todayKey, 'D');
+      const countdowns = getCountdownItems(3);
+
+      document.getElementById('pmSide').innerHTML = `
+        <div class="photo-card">
+          <h4>Today</h4>
+          ${stillAhead.length ? stillAhead.slice(0, 4).map(ev => `
+            <div class="photo-ev"><span class="t">${escapeHtml(formatEventTime(ev))}</span><span>${escapeHtml(ev.title)}</span></div>`).join('')
+            : '<div class="photo-ev"><span>Nothing else on the calendar today</span></div>'}
+          ${dinner ? `<div class="photo-ev"><span class="t">Dinner</span><span>${escapeHtml(dinner)}</span></div>` : ''}
+        </div>
+        ${countdowns.length ? `<div class="photo-card"><h4>Countdowns</h4>${countdowns.map(ev => {
+          const cd = describeCountdown(ev);
+          return `<div class="photo-ev"><span class="t">${cd.num === '🎉' ? cd.unit : `${cd.num} ${cd.num === '1' ? 'day' : 'days'}`}</span><span>${escapeHtml(ev.title)}</span></div>`;
+        }).join('')}</div>` : ''}`;
+    }
+
+    function startPhotoMode() {
+      if (photoModeActive) return;
+      photoModeActive = true;
+      const el = document.getElementById('photoMode');
+      el.hidden = false;
+      requestAnimationFrame(() => el.classList.add('show'));
+      renderPhotoInfo();
+      showNextPhoto();
+      clearInterval(photoTimer);
+      photoTimer = setInterval(showNextPhoto, 15000);
+    }
+
+    function exitPhotoMode() {
+      if (!photoModeActive) return;
+      photoModeActive = false;
+      const el = document.getElementById('photoMode');
+      el.classList.remove('show');
+      el.hidden = true;
+      clearInterval(photoTimer);
+      photoTimer = null;
+      lastInteractionAt = Date.now();
+    }
+
+    function checkPhotoIdle() {
+      const idleMin = Number(state.photoIdleMinutes) || 0;
+      if (!idleMin || photoModeActive) return;
+      if (document.querySelector('.modal-backdrop.open')) return;
+      if (Date.now() - lastInteractionAt > idleMin * 60000) startPhotoMode();
+    }
+
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(type => {
+      document.addEventListener(type, () => { lastInteractionAt = Date.now(); }, { passive: true, capture: true });
+    });
+
     /* Sync & Backup */
     function exportBackupJSON() {
       const json = JSON.stringify(state, null, 2);
@@ -3451,6 +5270,7 @@
     }
 
     function importBackupJSON() {
+      if (!parentGate(() => importBackupJSON())) return;
       try {
         const raw = document.getElementById('syncTextarea').value.trim();
         if (!raw) return showToast('Paste JSON into the box first');
@@ -3469,11 +5289,13 @@
       applyThemeAndAutoDim();
       updateClock();
       renderFilters();
-      renderCalendar();
-      renderAgenda();
-      renderUpcoming();
+      renderEventViews();
       renderChores();
       renderMealsAndGrocery();
+      renderLists();
+      renderPinSettings();
+      loadPhotos();
+      document.getElementById('photoIdleSelect').value = String(state.photoIdleMinutes || 0);
       fetchRaefordWeather(false);
       document.getElementById('firebaseUrlInput').value = getFirebaseBaseUrl();
       document.getElementById('familyKeyInput').value = getFamilyKey();
@@ -3482,6 +5304,13 @@
     }
 
     /* When a phone or tablet wakes up, catch up on the date and the family's changes right away */
+    /* Re-draw Week view when a tablet rotates between phone-width and wide layouts */
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if ((state.calView || 'month') === 'week') renderCalendar(); }, 200);
+    });
+
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
         updateClock();
