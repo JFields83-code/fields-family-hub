@@ -2,11 +2,14 @@
 <html lang="en" data-theme="morning">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Fields Hub" />
-  <meta name="theme-color" content="#FBF4EC" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23g)'/%3E%3Crect x='26' y='32' width='68' height='60' rx='12' fill='%23FFFFFF'/%3E%3Cpath d='M26 44a12 12 0 0 1 12-12h44a12 12 0 0 1 12 12v4H26z' fill='%23BFDBFE'/%3E%3Crect x='40' y='24' width='8' height='16' rx='4' fill='%23FFFFFF'/%3E%3Crect x='72' y='24' width='8' height='16' rx='4' fill='%23FFFFFF'/%3E%3Ccircle cx='44' cy='64' r='5' fill='%232563EB'/%3E%3Ccircle cx='60' cy='64' r='5' fill='%23F43F5E'/%3E%3Ccircle cx='76' cy='64' r='5' fill='%238B5CF6'/%3E%3Ccircle cx='44' cy='79' r='5' fill='%230D9488'/%3E%3Ccircle cx='60' cy='79' r='5' fill='%23D97706'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23g)'/%3E%3Crect x='26' y='32' width='68' height='60' rx='12' fill='%23FFFFFF'/%3E%3Cpath d='M26 44a12 12 0 0 1 12-12h44a12 12 0 0 1 12 12v4H26z' fill='%23BFDBFE'/%3E%3Crect x='40' y='24' width='8' height='16' rx='4' fill='%23FFFFFF'/%3E%3Crect x='72' y='24' width='8' height='16' rx='4' fill='%23FFFFFF'/%3E%3Ccircle cx='44' cy='64' r='5' fill='%232563EB'/%3E%3Ccircle cx='60' cy='64' r='5' fill='%23F43F5E'/%3E%3Ccircle cx='76' cy='64' r='5' fill='%238B5CF6'/%3E%3Ccircle cx='44' cy='79' r='5' fill='%230D9488'/%3E%3Ccircle cx='60' cy='79' r='5' fill='%23D97706'/%3E%3C/svg%3E" />
   <title>Fields Family Hub — Skylight-Style Calendar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,15 +31,19 @@
       --accent-primary-hover: #1D4ED8;
       --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
       --shadow-soft: 0 4px 12px rgba(15, 23, 42, 0.04);
+      --night-dim-opacity: 0;
 
-      /* Family & Business Palette */
+      /* Family, Business & Holiday Palette */
       --color-joseph: #2563EB;
       --color-monica: #F43F5E;
       --color-jordyn: #8B5CF6;
       --color-jazlyn: #0D9488;
       --color-cpr: #D97706;
+      --color-holiday: #059669;
       --bg-cpr: rgba(254, 243, 199, 0.85);
       --border-cpr: rgba(217, 119, 6, 0.28);
+      --bg-holiday: rgba(209, 250, 229, 0.75);
+      --border-holiday: rgba(5, 150, 105, 0.28);
     }
 
     [data-theme="sunset"] {
@@ -63,6 +70,22 @@
       --shadow-soft: 0 4px 14px rgba(2, 8, 23, 0.28);
       --bg-cpr: rgba(120, 53, 15, 0.42);
       --border-cpr: rgba(251, 191, 36, 0.35);
+      --bg-holiday: rgba(6, 78, 59, 0.45);
+      --border-holiday: rgba(52, 211, 153, 0.35);
+    }
+
+    body.night-dimmed {
+      --night-dim-opacity: 0.34;
+    }
+
+    .night-dim-overlay {
+      position: fixed;
+      inset: 0;
+      background: #020617;
+      opacity: var(--night-dim-opacity);
+      pointer-events: none;
+      z-index: 90;
+      transition: opacity 0.5s ease;
     }
 
     * {
@@ -94,8 +117,8 @@
     }
 
     .header-inner {
-      max-width: 1440px;
       width: 96%;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 12px 0;
       display: flex;
@@ -132,6 +155,25 @@
       flex-shrink: 0;
     }
 
+    .brand-date {
+      flex-direction: column;
+      gap: 1px;
+      line-height: 1;
+    }
+
+    .brand-month {
+      font-size: 0.52rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .brand-day {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
     .brand-text h1 {
       font-size: 1.12rem;
       font-weight: 800;
@@ -146,7 +188,6 @@
       margin-top: 2px;
     }
 
-    /* Live Clock & 2-Day Weather Cluster */
     .status-widgets {
       display: flex;
       align-items: center;
@@ -290,11 +331,42 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
-    .theme-switcher {
+    .sync-indicator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94A3B8;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .sync-indicator-dot.live {
+      background: #10B981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .sync-indicator-dot.error {
+      background: #F59E0B;
+    }
+
+    .sync-age-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .theme-controls-wrap {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
       background: var(--surface-soft);
       padding: 4px;
       border-radius: 14px;
@@ -308,7 +380,7 @@
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       cursor: pointer;
       display: inline-flex;
@@ -324,7 +396,7 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    /* Bottom Tier: Family & Business Filter Pills */
+    /* Bottom Tier: Family, Business & Holiday Filter Pills */
     .filter-strip {
       display: flex;
       align-items: center;
@@ -396,11 +468,60 @@
       box-shadow: none;
     }
 
-    /* Main Workspace Container */
+    /* Laptop Preserved (<=1450px) + Widescreen Expand (>1450px) */
     .main-container {
-      max-width: 1440px;
       width: 96%;
-      margin: 22px auto 40px;
+      max-width: 1440px;
+      margin: 18px auto 34px;
+    }
+
+    .calendar-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .upcoming-sidebar-card {
+      grid-column: 1 / -1;
+      height: auto !important;
+    }
+
+    .upcoming-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 11px;
+    }
+
+    @media (min-width: 1451px) {
+      .header-inner, .main-container {
+        width: 92%;
+        max-width: none;
+      }
+      .calendar-layout {
+        grid-template-columns: minmax(0, 1.6fr) minmax(330px, 0.95fr) minmax(290px, 0.8fr);
+      }
+      .upcoming-sidebar-card {
+        grid-column: auto;
+        height: 100% !important;
+      }
+      .upcoming-list {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        max-height: 630px;
+        padding-right: 2px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .calendar-layout {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .calendar-layout > .glass-card {
+        height: auto;
+      }
     }
 
     .view-section {
@@ -411,36 +532,27 @@
       display: block;
     }
 
-    /* Frosted Glass Cards */
     .glass-card {
       background: var(--card-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-subtle);
       border-radius: 24px;
-      padding: 22px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-card);
     }
 
-    /* Calendar Split Grid */
-    .calendar-layout {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .calendar-layout {
-        grid-template-columns: 1fr;
-      }
+    .calendar-layout > .glass-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
 
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       gap: 10px;
     }
 
@@ -451,10 +563,10 @@
     }
 
     .cal-month-title {
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      min-width: 165px;
+      min-width: 170px;
       text-align: center;
     }
 
@@ -496,7 +608,7 @@
 
     .weekdays-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 8px;
       text-align: center;
@@ -512,12 +624,14 @@
 
     .days-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-auto-rows: minmax(98px, 1fr);
       gap: 8px;
+      flex: 1;
     }
 
     .day-tile {
-      min-height: 82px;
+      min-height: 98px;
       border-radius: 16px;
       background: var(--surface-soft);
       border: 1px solid transparent;
@@ -526,7 +640,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
       transition: all 0.16s ease;
       position: relative;
@@ -554,7 +668,7 @@
     }
 
     .day-number {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
       line-height: 1.1;
       text-align: center;
@@ -564,9 +678,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: nowrap;
-      gap: 5px;
+      flex-wrap: wrap;
+      gap: 4px;
       min-height: 8px;
+      max-width: 100%;
     }
 
     .day-dot {
@@ -589,9 +704,9 @@
 
     .day-mini-label {
       width: 100%;
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 2px 5px;
+      padding: 2px 6px;
       border-radius: 6px;
       white-space: nowrap;
       overflow: hidden;
@@ -609,32 +724,43 @@
     }
 
     @media (max-width: 720px) {
+      .days-grid {
+        grid-auto-rows: minmax(58px, auto);
+      }
       .day-tile {
-        min-height: 56px;
+        min-height: 58px;
         padding: 6px 2px;
       }
       .day-mini-stack {
         display: none;
       }
+      /* Phones: let the header scroll away instead of pinning half the screen */
+      .app-header {
+        position: relative;
+      }
+      /* 16px inputs stop iPhone from auto-zooming when a field is tapped */
+      .text-input {
+        font-size: 16px;
+      }
     }
 
-    /* Daily Schedule Panel */
+    /* Daily Schedule & Upcoming Panels */
     .agenda-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .agenda-title h2 {
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .agenda-title p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-top: 2px;
@@ -645,9 +771,9 @@
       background: var(--accent-primary);
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 13px;
       cursor: pointer;
       display: inline-flex;
@@ -666,18 +792,21 @@
     .events-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
+      overflow-y: auto;
+      max-height: 630px;
+      padding-right: 2px;
     }
 
     .event-card {
       background: var(--surface-soft);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       transition: transform 0.15s ease;
     }
 
@@ -690,21 +819,69 @@
       border-color: var(--border-cpr);
     }
 
+    .event-card.holiday-highlight {
+      background: var(--bg-holiday);
+      border-color: var(--border-holiday);
+    }
+
+    .upcoming-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .upcoming-item:hover {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .upcoming-date-line {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      margin-bottom: 3px;
+    }
+
     .event-time {
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 5px;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 4px;
     }
 
+    .repeat-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--accent-primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
     .event-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       line-height: 1.3;
-      margin-bottom: 9px;
+      margin-bottom: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .event-note {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
     .event-badges {
@@ -753,21 +930,67 @@
 
     .empty-state {
       text-align: center;
-      padding: 34px 16px;
+      padding: 28px 16px;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       background: var(--surface-soft);
       border-radius: 18px;
       border: 1px dashed var(--border-strong);
     }
 
-    /* Chores & Star Rewards View */
+    /* Chores, Weekly Allowance & Star Rewards View */
     .chores-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 18px;
       margin-bottom: 22px;
+    }
+
+    .allowance-banner {
+      margin-bottom: 22px;
+    }
+
+    .allowance-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .allowance-kid-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .allowance-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .allowance-amount {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #059669;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="b5"] .allowance-amount {
+      color: #34D399;
+    }
+
+    .allowance-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.35;
     }
 
     .chore-column-header {
@@ -885,7 +1108,7 @@
 
     .rewards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 14px;
       margin-top: 14px;
     }
@@ -899,6 +1122,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .reward-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .reward-actions {
@@ -921,7 +1151,7 @@
     /* Meals & Grocery View */
     .meals-layout {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.55fr 1fr;
       gap: 22px;
     }
 
@@ -933,14 +1163,14 @@
 
     .meal-day-row {
       display: grid;
-      grid-template-columns: 95px repeat(3, 1fr);
+      grid-template-columns: 78px repeat(3, minmax(0, 1fr));
       gap: 8px;
-      align-items: center;
+      align-items: stretch;
       padding: 8px 0;
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .meal-day-row {
         grid-template-columns: 1fr;
       }
@@ -954,7 +1184,21 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      min-height: 44px;
+      min-height: 52px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .meal-slot:hover {
+      background: var(--surface-hover);
+    }
+
+    .meal-slot-text {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .meal-slot small {
@@ -963,6 +1207,27 @@
       font-weight: 800;
       color: var(--text-muted);
       text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .meal-slot-cart-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card-solid);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .meal-slot-cart-btn:hover {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
     }
 
     .grocery-input-row {
@@ -1003,7 +1268,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--card-solid);
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
@@ -1082,12 +1347,13 @@
   </style>
 </head>
 <body>
+  <div class="night-dim-overlay" aria-hidden="true"></div>
+
   <header class="app-header">
     <div class="header-inner">
-      <!-- Top Row: Brand Title + Live Clock + 2-Day Raeford NC Weather -->
       <div class="header-top-row">
         <div class="brand-group">
-          <div class="brand-icon">📅</div>
+          <div class="brand-icon brand-date" aria-hidden="true"><span class="brand-month" id="brandMonth">DEC</span><span class="brand-day" id="brandDay">10</span></div>
           <div class="brand-text">
             <h1>Fields Family Hub</h1>
             <p>Raeford, NC • Skylight Command</p>
@@ -1121,23 +1387,29 @@
         </div>
       </div>
 
-      <!-- Middle Row: Navigation Tabs + Theme Presets -->
       <div class="header-mid-row">
         <nav class="nav-tabs" aria-label="Primary Views">
-          <button class="nav-tab active" data-view="calendar" onclick="switchView('calendar')">📅 Calendar</button>
+          <button class="nav-tab active" data-view="calendar" onclick="switchView('calendar')">🗓️ Calendar</button>
           <button class="nav-tab" data-view="chores" onclick="switchView('chores')">⭐ Chores &amp; Rewards</button>
           <button class="nav-tab" data-view="meals" onclick="switchView('meals')">🍽️ Meals &amp; Grocery</button>
-          <button class="nav-tab" data-view="sync" onclick="switchView('sync')">☁️ Sync &amp; Backup</button>
+          <button class="nav-tab" data-view="sync" onclick="switchView('sync')">
+            <span class="sync-indicator-dot" id="navSyncDot"></span>
+            ☁️ Sync &amp; Backup
+            <span class="sync-age-tag" id="navSyncAge">Local</span>
+          </button>
         </nav>
 
-        <div class="theme-switcher" aria-label="Backdrop Theme">
-          <button class="theme-btn active" data-theme-btn="morning" onclick="setTheme('morning')">🌤️ Morning Sky</button>
-          <button class="theme-btn" data-theme-btn="sunset" onclick="setTheme('sunset')">🌅 Sunset Glow</button>
-          <button class="theme-btn" data-theme-btn="b5" onclick="setTheme('b5')">🌌 B5 Twilight</button>
+        <div class="theme-controls-wrap">
+          <div class="theme-switcher" aria-label="Backdrop Theme">
+            <button class="theme-btn" data-theme-btn="auto" onclick="setThemeMode('auto')">🕒 Auto</button>
+            <button class="theme-btn active" data-theme-btn="morning" onclick="setThemeMode('morning')">🌤️ Morning Sky</button>
+            <button class="theme-btn" data-theme-btn="sunset" onclick="setThemeMode('sunset')">🌅 Sunset Glow</button>
+            <button class="theme-btn" data-theme-btn="b5" onclick="setThemeMode('b5')">🌌 B5 Twilight</button>
+          </div>
+          <button class="theme-btn" id="nightDimBtn" style="background:var(--surface-soft); border:1px solid var(--border-subtle);" onclick="toggleNightDimManual()" title="Dim screen for nighttime display">🌙 Dim: Auto</button>
         </div>
       </div>
 
-      <!-- Bottom Row: Family & Business Filter Pills -->
       <div class="filter-strip" id="filterStrip"></div>
     </div>
   </header>
@@ -1173,27 +1445,52 @@
           <div class="agenda-header">
             <div class="agenda-title">
               <h2 id="agendaHeading">Today's Schedule</h2>
-              <p id="agendaSubheading">Thursday, December 10, 2026</p>
+              <p id="agendaSubheading">Saturday, December 12, 2026</p>
             </div>
             <button class="primary-btn" onclick="openEventModal()">+ Add Event</button>
           </div>
 
           <div class="events-list" id="eventsList"></div>
         </div>
+
+        <div class="glass-card upcoming-sidebar-card">
+          <div class="agenda-header">
+            <div class="agenda-title">
+              <h2>📌 Coming Up Next</h2>
+              <p>Next 14 days for active filter</p>
+            </div>
+          </div>
+
+          <div class="upcoming-list" id="upcomingList"></div>
+        </div>
       </div>
     </section>
 
     <!-- 2. CHORES & STAR REWARDS VIEW -->
     <section id="view-chores" class="view-section">
+      <div class="glass-card allowance-banner">
+        <div class="agenda-header" style="margin-bottom: 4px; flex-wrap: wrap;">
+          <div class="agenda-title">
+            <h2>💵 Weekly Allowance Tracker (Mon – Sun 11:59 PM)</h2>
+            <p id="allowanceCycleLabel">Accumulates daily from stars earned; resets Sunday at 11:59 PM for Monday</p>
+          </div>
+          <button class="today-btn" onclick="resetDailyChores()">Reset Daily Checkmarks</button>
+        </div>
+        <div class="allowance-cards" id="allowanceCards"></div>
+      </div>
+
       <div class="chores-grid" id="choresGrid"></div>
 
       <div class="glass-card">
-        <div class="agenda-header" style="margin-bottom: 8px;">
+        <div class="agenda-header" style="margin-bottom: 8px; flex-wrap: wrap;">
           <div class="agenda-title">
             <h2>🏆 Family Star Rewards Shop</h2>
             <p>Tap a name under any reward to redeem earned stars</p>
           </div>
-          <button class="today-btn" onclick="resetDailyChores()">Reset Daily Checkmarks</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="primary-btn" onclick="openRewardModal()">+ Add Reward</button>
+            <button class="today-btn" onclick="resetDailyChores()">Reset Daily Checkmarks</button>
+          </div>
         </div>
         <div class="rewards-grid" id="rewardsGrid"></div>
       </div>
@@ -1206,16 +1503,20 @@
           <div class="agenda-header">
             <div class="agenda-title">
               <h2>🍽️ Weekly Family Meal Plan</h2>
-              <p>Tap any meal slot to update Breakfast, Lunch, or Dinner</p>
+              <p>Tap any slot to edit, or tap <strong>+ 🛒</strong> on Breakfast, Lunch, or Dinner to send it to groceries</p>
             </div>
           </div>
           <div id="mealPlanList"></div>
         </div>
 
         <div class="glass-card">
-          <div class="agenda-title">
+          <div class="agenda-title" style="margin-bottom: 4px;">
             <h2>🛒 Shared Grocery List</h2>
             <p>Tap items to check them off at the store</p>
+          </div>
+          <div class="agenda-header" style="margin-bottom: 0; margin-top: 8px;">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);" id="groceryCountLabel">0 items</span>
+            <button class="today-btn" onclick="clearCheckedGroceries()">Clear Checked</button>
           </div>
           <div class="grocery-input-row">
             <input type="text" id="groceryInput" class="text-input" placeholder="Add milk, fruit, CPR class snacks..." onkeydown="if(event.key==='Enter') addGroceryItem()" />
@@ -1228,7 +1529,7 @@
 
     <!-- 4. SYNC & BACKUP VIEW -->
     <section id="view-sync" class="view-section">
-      <div class="glass-card" style="max-width: 820px; margin: 0 auto;">
+      <div class="glass-card" style="width: 100%;">
         <div class="agenda-title" style="margin-bottom: 14px;">
           <h2>☁️ Live Cloud Sync &amp; JSON Backup</h2>
           <p>Optional Firebase Realtime Database live sync + instant local JSON backup across devices</p>
@@ -1243,11 +1544,28 @@
               class="text-input"
               placeholder="https://your-project-default-rtdb.firebaseio.com"
             />
+          </div>
+          <label for="familyKeyInput" style="margin-top: 12px;">🔑 Family Sync Key (same key on every family device — keep it private)</label>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <input
+              type="text"
+              id="familyKeyInput"
+              class="text-input"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Generate on the first device, then copy it to the others"
+            />
+            <button class="today-btn" onclick="generateFamilyKey()">Generate Key</button>
+            <button class="today-btn" onclick="copyFamilyKey()">Copy Key</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
             <button class="primary-btn" onclick="connectFirebaseSync()">Connect &amp; Sync</button>
             <button class="today-btn" onclick="disconnectFirebaseSync()">Use Local Only</button>
           </div>
-          <p id="cloudSyncStatus" style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-top: 8px;">
-            Status: Local Browser Storage Active (Offline Ready)
+          <p id="cloudSyncStatus" style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-top: 8px; display: flex; align-items: center; gap: 7px;">
+            <span class="sync-indicator-dot" id="detailSyncDot"></span>
+            <span id="cloudSyncStatusText">Status: Local Browser Storage Active (Offline Ready)</span>
           </p>
         </div>
 
@@ -1282,6 +1600,27 @@
         <div class="form-group">
           <label for="evTime">Time</label>
           <input type="text" id="evTime" class="text-input" style="width: 100%;" placeholder="e.g., 9:00 AM - 1:00 PM" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="evNotes">Location or Notes (Optional)</label>
+        <input type="text" id="evNotes" class="text-input" style="width: 100%;" placeholder="e.g., Bring water bottle, CPR manikins, or room #" />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="form-group">
+          <label for="evRepeat">Repeat Schedule</label>
+          <select id="evRepeat" class="text-input" style="width: 100%;" onchange="toggleRepeatCountField()">
+            <option value="none">Does not repeat</option>
+            <option value="weekly">Every week</option>
+            <option value="biweekly">Every 2 weeks</option>
+            <option value="monthly">Every month</option>
+          </select>
+        </div>
+        <div class="form-group" id="evRepeatCountGroup" style="display: none;">
+          <label for="evRepeatCount">Occurrences</label>
+          <input type="number" id="evRepeatCount" class="text-input" style="width: 100%;" min="2" max="52" value="6" />
         </div>
       </div>
 
@@ -1327,11 +1666,50 @@
     </div>
   </div>
 
+  <!-- ADD / EDIT REWARD MODAL -->
+  <div class="modal-backdrop" id="rewardModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="rewardModalTitle" style="font-size: 1.12rem; font-weight: 800;">Add Star Reward</h3>
+        <button class="icon-btn" onclick="closeRewardModal()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label for="rewardTitleInput">Reward Name</label>
+        <input type="text" id="rewardTitleInput" class="text-input" style="width: 100%;" placeholder="e.g., 🎮 Extra 30 Mins iPad / Game Time" />
+      </div>
+
+      <div class="form-group">
+        <label for="rewardCostInput">Star Cost</label>
+        <input type="number" id="rewardCostInput" class="text-input" style="width: 100%;" min="1" max="200" value="10" />
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+        <button class="today-btn" onclick="closeRewardModal()">Cancel</button>
+        <button class="primary-btn" onclick="saveReward()">Save Reward</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Saved</div>
 
   <script>
     const STORAGE_KEY = 'fields_family_hub_v2';
     const FIREBASE_URL_KEY = 'fields_family_hub_fb_url';
+    const FIREBASE_FAMILY_KEY = 'fields_family_hub_fb_key';
+    const SYNC_SNAPSHOT_KEY = 'fields_family_hub_sync_snapshot';
+    const FAMILY_KEY_RE = /^[A-Za-z0-9_-]{20,64}$/;
+    const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
+    const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+    const MEAL_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const MEAL_SLOTS = ['B', 'L', 'D'];
+    const REPEAT_TYPES = ['none', 'weekly', 'biweekly', 'monthly'];
+
+    /* Allowance rates per star: Jordyn = $1/star, Jazlyn = $2/star */
+    const ALLOWANCE_RATES = {
+      jordyn: 1,
+      jazlyn: 2
+    };
 
     const MEMBERS = [
       { id: 'joseph', name: 'Joseph', color: '#2563EB', avatar: 'avatars/joseph.jpeg' },
@@ -1339,6 +1717,16 @@
       { id: 'jordyn', name: 'Jordyn', color: '#8B5CF6', avatar: 'avatars/jordyn.jpeg' },
       { id: 'jazlyn', name: 'Jazlyn', color: '#0D9488', avatar: 'avatars/jazlyn.jpg' }
     ];
+
+    const MEMBER_IDS = MEMBERS.map(m => m.id);
+    const ALLOWANCE_KIDS = Object.keys(ALLOWANCE_RATES);
+
+    /* Escape any user-entered text before it goes into the page */
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
 
     function renderAvatarHTML(member, sizeClass = '') {
       const fallbackHtml = `<span class="member-dot" style="background:${member.color};"></span>`;
@@ -1362,65 +1750,156 @@
     }
 
     function addDays(baseDate, days) {
-      const copy = new Date(baseDate);
-      copy.setDate(copy.getDate() + days);
-      return copy;
+      return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + days, 12, 0, 0);
     }
 
-    const todayObj = new Date();
-    const todayKey = formatDateKey(todayObj);
+    function addMonthsClamped(baseDate, monthsToAdd) {
+      const targetYear = baseDate.getFullYear();
+      const targetMonth = baseDate.getMonth() + monthsToAdd;
+      const lastDayOfTargetMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+      const clampedDay = Math.min(baseDate.getDate(), lastDayOfTargetMonth);
+      return new Date(targetYear, targetMonth, clampedDay, 12, 0, 0);
+    }
+
+    /* Monday-to-Sunday (ending Sunday 11:59:59 PM) Allowance Cycle Key */
+    function getAllowanceWeekKey(now = new Date()) {
+      const dayOfWeek = now.getDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+      const daysSinceMonday = (dayOfWeek + 6) % 7;
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysSinceMonday, 0, 0, 0, 0);
+      return formatDateKey(monday);
+    }
+
+    function getAllowanceWeekBoundsLabel(now = new Date()) {
+      const dayOfWeek = now.getDay();
+      const daysSinceMonday = (dayOfWeek + 6) % 7;
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysSinceMonday, 12, 0, 0);
+      const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6, 12, 0, 0);
+      const monStr = monday.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const sunStr = sunday.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      return `Current Cycle: Mon ${monStr} – Sun ${sunStr} at 11:59 PM`;
+    }
+
+    /* US Federal & Family Holidays for Any Year */
+    function getNthWeekdayOfMonth(year, monthIndexZeroBased, weekdayIndexSun0, nth) {
+      const firstOfMonth = new Date(year, monthIndexZeroBased, 1, 12, 0, 0);
+      const offset = (weekdayIndexSun0 - firstOfMonth.getDay() + 7) % 7;
+      const day = 1 + offset + (nth - 1) * 7;
+      return new Date(year, monthIndexZeroBased, day, 12, 0, 0);
+    }
+
+    function getLastWeekdayOfMonth(year, monthIndexZeroBased, weekdayIndexSun0) {
+      const lastOfMonth = new Date(year, monthIndexZeroBased + 1, 0, 12, 0, 0);
+      const offset = (lastOfMonth.getDay() - weekdayIndexSun0 + 7) % 7;
+      const day = lastOfMonth.getDate() - offset;
+      return new Date(year, monthIndexZeroBased, day, 12, 0, 0);
+    }
+
+    function getHolidaysForYear(year) {
+      const list = [
+        { date: `${year}-01-01`, title: "🇺🇸 New Year's Day" },
+        { date: formatDateKey(getNthWeekdayOfMonth(year, 0, 1, 3)), title: '🇺🇸 MLK Jr. Day' },
+        { date: formatDateKey(getNthWeekdayOfMonth(year, 1, 1, 3)), title: "🇺🇸 Presidents' Day" },
+        { date: formatDateKey(getLastWeekdayOfMonth(year, 4, 1)), title: '🇺🇸 Memorial Day' },
+        { date: `${year}-06-19`, title: '🇺🇸 Juneteenth' },
+        { date: `${year}-07-04`, title: '🇺🇸 Independence Day' },
+        { date: formatDateKey(getNthWeekdayOfMonth(year, 8, 1, 1)), title: '🇺🇸 Labor Day' },
+        { date: formatDateKey(getNthWeekdayOfMonth(year, 9, 1, 2)), title: '🇺🇸 Columbus / Indigenous Peoples Day' },
+        { date: `${year}-11-11`, title: '🇺🇸 Veterans Day' },
+        { date: formatDateKey(getNthWeekdayOfMonth(year, 10, 4, 4)), title: '🦃 Thanksgiving Day' },
+        { date: `${year}-12-25`, title: '🎄 Christmas Day' }
+      ];
+      return list.map(h => ({
+        id: `holiday-${h.date}`,
+        date: h.date,
+        time: 'All Day',
+        title: h.title,
+        notes: 'Federal / Family Holiday',
+        members: [],
+        isCpr: false,
+        isHoliday: true,
+        repeat: 'none'
+      }));
+    }
+
+    function getHolidaysForYears(yearsSet) {
+      const combined = [];
+      yearsSet.forEach(y => combined.push(...getHolidaysForYear(y)));
+      return combined;
+    }
+
+    /* "Today" updates itself at midnight (see handleDayRollover) */
+    let todayObj = new Date();
+    let todayKey = formatDateKey(todayObj);
 
     const DEFAULT_STATE = {
       theme: 'morning',
+      themeMode: 'morning',
+      nightDimMode: 'auto',
       activeFilter: 'all',
+      /* Allowance star ledger by date: { 'YYYY-MM-DD': { jordyn: n, jazlyn: n } } */
+      starLog: {
+        [todayKey]: { jordyn: 2, jazlyn: 2 }
+      },
       events: [
         {
           id: 'ev-1',
           date: todayKey,
           time: '9:00 AM - 1:00 PM',
           title: 'Care in the Fields LLC — BLS & CPR Certification Class',
+          notes: 'Check manikin kits & student roster',
           members: ['monica'],
-          isCpr: true
+          isCpr: true,
+          repeat: 'none'
         },
         {
           id: 'ev-2',
           date: todayKey,
           time: '4:15 PM - 5:30 PM',
           title: 'Jordyn & Jazlyn After-School Practice',
+          notes: 'Pack water bottles & snacks',
           members: ['jordyn', 'jazlyn', 'joseph'],
-          isCpr: false
+          isCpr: false,
+          repeat: 'none'
         },
         {
           id: 'ev-3',
           date: todayKey,
           time: '6:30 PM',
           title: 'Family Taco & Game Night',
+          notes: '',
           members: ['joseph', 'monica', 'jordyn', 'jazlyn'],
-          isCpr: false
+          isCpr: false,
+          repeat: 'none'
         },
         {
           id: 'ev-4',
           date: formatDateKey(addDays(todayObj, 1)),
           time: '10:00 AM - 12:00 PM',
           title: 'Care in the Fields LLC — Heartsaver First Aid Prep',
+          notes: '',
           members: ['monica'],
-          isCpr: true
+          isCpr: true,
+          repeat: 'none'
         },
         {
           id: 'ev-5',
           date: formatDateKey(addDays(todayObj, 2)),
           time: '11:00 AM',
           title: 'Jazlyn Art & Library Morning',
+          notes: 'Return library books',
           members: ['jazlyn', 'joseph'],
-          isCpr: false
+          isCpr: false,
+          repeat: 'none'
         },
         {
           id: 'ev-6',
           date: formatDateKey(addDays(todayObj, -1)),
           time: '3:45 PM',
           title: 'Jordyn Reading & Presentation Check-In',
+          notes: '',
           members: ['jordyn', 'joseph'],
-          isCpr: false
+          isCpr: false,
+          repeat: 'none'
         }
       ],
       stars: { joseph: 12, monica: 15, jordyn: 18, jazlyn: 16 },
@@ -1474,20 +1953,176 @@
     let modalSelectedMembers = ['joseph'];
     let choreModalMemberId = null;
     let editingChoreId = null;
+    let editingRewardId = null;
     let firebasePollTimer = null;
+    let lastSyncedTimestamp = null;
+    let syncHealthState = 'local';
+
+    function toNum(value, fallback = 0) {
+      const n = Number(value);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function toStr(value) {
+      return value == null ? '' : String(value);
+    }
+
+    /* Accepts a plain array or a Firebase keyed object and returns an ordered array */
+    function toList(value) {
+      if (Array.isArray(value)) return value.filter(x => x && typeof x === 'object');
+      if (value && typeof value === 'object') {
+        return Object.values(value)
+          .filter(x => x && typeof x === 'object')
+          .sort((a, b) => toNum(a.idx) - toNum(b.idx) || String(a.id).localeCompare(String(b.id)));
+      }
+      return [];
+    }
+
+    /* Cleans the shared family data (events, chores, rewards, meals, groceries, stars).
+       Anything with an unexpected id, date or member is dropped, so bad data can't break the page. */
+    function normalizeShared(src) {
+      src = src || {};
+      const out = {};
+
+      out.events = toList(src.events)
+        .filter(ev => SAFE_ID_RE.test(String(ev.id)) && DATE_KEY_RE.test(String(ev.date)))
+        .map(ev => ({
+          id: String(ev.id),
+          date: String(ev.date),
+          time: toStr(ev.time),
+          title: toStr(ev.title),
+          notes: toStr(ev.notes),
+          members: (Array.isArray(ev.members) ? ev.members : Object.values(ev.members || {}))
+            .filter(mId => MEMBER_IDS.includes(mId)),
+          isCpr: Boolean(ev.isCpr),
+          repeat: REPEAT_TYPES.includes(ev.repeat) ? ev.repeat : 'none'
+        }));
+
+      out.chores = {};
+      MEMBER_IDS.forEach(mId => {
+        out.chores[mId] = toList(src.chores?.[mId])
+          .filter(c => SAFE_ID_RE.test(String(c.id)))
+          .map(c => {
+            const chore = {
+              id: String(c.id),
+              text: toStr(c.text),
+              stars: Math.max(1, toNum(c.stars, 1)),
+              done: Boolean(c.done)
+            };
+            /* Older data had no date on checkmarks; treat those as checked today */
+            if (chore.done) chore.doneOn = DATE_KEY_RE.test(String(c.doneOn)) ? String(c.doneOn) : todayKey;
+            return chore;
+          });
+      });
+
+      out.rewards = toList(src.rewards)
+        .filter(r => SAFE_ID_RE.test(String(r.id)))
+        .map(r => ({ id: String(r.id), title: toStr(r.title), cost: Math.max(1, toNum(r.cost, 1)) }));
+
+      out.groceries = toList(src.groceries)
+        .filter(g => SAFE_ID_RE.test(String(g.id)))
+        .map(g => ({ id: String(g.id), text: toStr(g.text), checked: Boolean(g.checked) }));
+
+      out.meals = {};
+      MEAL_DAYS.forEach(day => {
+        out.meals[day] = {};
+        MEAL_SLOTS.forEach(slot => {
+          out.meals[day][slot] = toStr(src.meals?.[day]?.[slot]);
+        });
+      });
+
+      out.stars = {};
+      MEMBER_IDS.forEach(mId => {
+        out.stars[mId] = Math.max(0, toNum(src.stars?.[mId], 0));
+      });
+
+      out.starLog = {};
+      const addToLog = (dateKey, kid, amount) => {
+        if (!DATE_KEY_RE.test(String(dateKey)) || amount <= 0) return;
+        out.starLog[dateKey] = out.starLog[dateKey] || {};
+        out.starLog[dateKey][kid] = (out.starLog[dateKey][kid] || 0) + amount;
+      };
+      if (src.starLog && typeof src.starLog === 'object') {
+        Object.keys(src.starLog).forEach(dateKey => {
+          ALLOWANCE_KIDS.forEach(kid => addToLog(dateKey, kid, Math.max(0, toNum(src.starLog[dateKey]?.[kid], 0))));
+        });
+      } else if (src.allowanceTracker && typeof src.allowanceTracker === 'object') {
+        /* One-time upgrade from the old daily/weekly counters: keep this week's totals */
+        const t = src.allowanceTracker;
+        if (t.weekKey === getAllowanceWeekKey(new Date())) {
+          ALLOWANCE_KIDS.forEach(kid => {
+            const daily = Math.max(0, toNum(t.dailyStars?.[kid], 0));
+            const weekly = Math.max(0, toNum(t.weeklyStars?.[kid], 0));
+            const todayPart = t.dayKey === todayKey ? Math.min(daily, weekly) : 0;
+            addToLog(todayKey, kid, todayPart);
+            addToLog(t.weekKey, kid, weekly - todayPart);
+          });
+        }
+      }
+
+      return out;
+    }
+
+    /* Full app state = this device's display settings + the shared family data */
+    function buildState(parsed) {
+      parsed = parsed || {};
+      const src = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      if (!('starLog' in parsed) && parsed.allowanceTracker) delete src.starLog;
+      const validFilters = ['all', 'cpr', 'holidays', ...MEMBER_IDS];
+      return {
+        theme: parsed.theme || 'morning',
+        themeMode: parsed.themeMode || parsed.theme || 'morning',
+        nightDimMode: parsed.nightDimMode || 'auto',
+        activeFilter: validFilters.includes(parsed.activeFilter) ? parsed.activeFilter : 'all',
+        ...normalizeShared(src)
+      };
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+        if (raw) return buildState(JSON.parse(raw));
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      return buildState({});
     }
 
-    function saveState() {
+    /* Allowance stars come from the dated ledger, so nothing has to be reset at midnight */
+    function getStarLogValue(dateKey, kid) {
+      return Math.max(0, toNum(state.starLog?.[dateKey]?.[kid], 0));
+    }
+
+    function getWeekStars(kid, now = new Date()) {
+      const [y, m, d] = getAllowanceWeekKey(now).split('-').map(Number);
+      let total = 0;
+      for (let i = 0; i < 7; i++) {
+        total += getStarLogValue(formatDateKey(new Date(y, m - 1, d + i, 12, 0, 0)), kid);
+      }
+      return total;
+    }
+
+    function recordAllowanceStarDelta(memberId, deltaStars) {
+      if (!ALLOWANCE_RATES[memberId]) return;
+      const next = Math.max(0, getStarLogValue(todayKey, memberId) + deltaStars);
+      state.starLog = state.starLog || {};
+      const day = { ...(state.starLog[todayKey] || {}) };
+      if (next > 0) day[memberId] = next;
+      else delete day[memberId];
+      if (Object.keys(day).length) state.starLog[todayKey] = day;
+      else delete state.starLog[todayKey];
+    }
+
+    function isChoreDoneToday(chore) {
+      return Boolean(chore.done) && chore.doneOn === todayKey;
+    }
+
+    function saveLocalOnly() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+    }
+
+    function saveState() {
+      saveLocalOnly();
       pushToFirebaseIfConfigured();
     }
 
@@ -1495,55 +2130,313 @@
       return (localStorage.getItem(FIREBASE_URL_KEY) || '').trim().replace(/\/+$/, '');
     }
 
-    function updateSyncStatusLabel(text) {
-      const el = document.getElementById('cloudSyncStatus');
-      if (el) el.textContent = text;
+    function getFamilyKey() {
+      return (localStorage.getItem(FIREBASE_FAMILY_KEY) || '').trim();
+    }
+
+    /* Family data lives at /hubs/<Family Sync Key>, which only devices with the key can reach */
+    function getHubUrl() {
+      const base = getFirebaseBaseUrl();
+      const key = getFamilyKey();
+      return base && FAMILY_KEY_RE.test(key) ? `${base}/hubs/${key}` : '';
+    }
+
+    /* ---------- Item-level sync helpers ----------
+       Each event, chore, reward, grocery item, meal slot and star count is its own cloud entry.
+       A device only uploads the entries it changed, so two people editing at once don't erase each other. */
+    function stableStringify(value) {
+      if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';
+      if (value && typeof value === 'object') {
+        return '{' + Object.keys(value).sort()
+          .filter(k => value[k] !== undefined)
+          .map(k => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
+      }
+      return JSON.stringify(value === undefined ? null : value);
+    }
+
+    function flattenShared(s) {
+      const out = {};
+      const putList = (arr, prefix) => (arr || []).forEach((item, idx) => {
+        out[`${prefix}/${item.id}`] = stableStringify({ ...item, idx });
+      });
+      putList(s.events, 'events');
+      Object.keys(s.chores || {}).forEach(mId => putList(s.chores[mId], `chores/${mId}`));
+      putList(s.rewards, 'rewards');
+      putList(s.groceries, 'groceries');
+      Object.keys(s.meals || {}).forEach(day => Object.keys(s.meals[day] || {}).forEach(slot => {
+        out[`meals/${day}/${slot}`] = stableStringify(s.meals[day][slot] ?? '');
+      }));
+      Object.keys(s.stars || {}).forEach(mId => {
+        out[`stars/${mId}`] = stableStringify(s.stars[mId]);
+      });
+      Object.keys(s.starLog || {}).forEach(dateKey => Object.keys(s.starLog[dateKey] || {}).forEach(kid => {
+        out[`starLog/${dateKey}/${kid}`] = stableStringify(s.starLog[dateKey][kid]);
+      }));
+      return out;
+    }
+
+    function nestFlat(flat, target = {}) {
+      Object.keys(flat).forEach(path => {
+        const parts = path.split('/');
+        let node = target;
+        for (let i = 0; i < parts.length - 1; i++) {
+          if (!node[parts[i]] || typeof node[parts[i]] !== 'object') node[parts[i]] = {};
+          node = node[parts[i]];
+        }
+        node[parts[parts.length - 1]] = JSON.parse(flat[path]);
+      });
+      return target;
+    }
+
+    function unflattenShared(flat) {
+      return normalizeShared(nestFlat(flat, { starLog: {} }));
+    }
+
+    function diffFlat(oldFlat, newFlat) {
+      const patch = {};
+      Object.keys(newFlat).forEach(k => {
+        if (oldFlat[k] !== newFlat[k]) patch[k] = JSON.parse(newFlat[k]);
+      });
+      Object.keys(oldFlat).forEach(k => {
+        if (!(k in newFlat)) patch[k] = null;
+      });
+      return patch;
+    }
+
+    function applyPatchToFlat(flat, patch) {
+      const out = { ...flat };
+      Object.keys(patch).forEach(k => {
+        if (patch[k] === null) delete out[k];
+        else out[k] = stableStringify(patch[k]);
+      });
+      return out;
+    }
+
+    function buildRemoteDoc(s) {
+      return nestFlat(flattenShared(s), { schema: 2, updatedAt: Date.now() });
+    }
+
+    /* What the cloud held the last time this device synced (saved so offline edits survive a reload) */
+    let syncSnapshot = null;
+    let pushInFlight = false;
+    let pushQueued = false;
+    let pullInFlight = false;
+
+    function loadSyncSnapshot() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SYNC_SNAPSHOT_KEY) || 'null');
+        if (raw && raw.hub && raw.hub === getHubUrl() && raw.flat) return raw.flat;
+      } catch (e) {}
+      return null;
+    }
+
+    function storeSyncSnapshot(flat) {
+      syncSnapshot = flat;
+      try {
+        if (flat) localStorage.setItem(SYNC_SNAPSHOT_KEY, JSON.stringify({ hub: getHubUrl(), flat }));
+        else localStorage.removeItem(SYNC_SNAPSHOT_KEY);
+      } catch (e) {}
+    }
+
+    function formatElapsedSync(ts) {
+      if (!ts) return 'Local';
+      const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (sec < 10) return 'Just now';
+      if (sec < 60) return `${sec}s ago`;
+      const mins = Math.floor(sec / 60);
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      return `${hrs}h ago`;
+    }
+
+    function refreshSyncBadges(detailText = null) {
+      const navDot = document.getElementById('navSyncDot');
+      const navAge = document.getElementById('navSyncAge');
+      const detailDot = document.getElementById('detailSyncDot');
+      const detailTextEl = document.getElementById('cloudSyncStatusText');
+
+      const hubUrl = getHubUrl();
+      if (!hubUrl) {
+        syncHealthState = 'local';
+        if (navDot) navDot.className = 'sync-indicator-dot';
+        if (navAge) navAge.textContent = 'Local';
+        if (detailDot) detailDot.className = 'sync-indicator-dot';
+        const needsKey = getFirebaseBaseUrl() && !FAMILY_KEY_RE.test(getFamilyKey());
+        if (detailTextEl) {
+          detailTextEl.textContent = detailText || (needsKey
+            ? 'Status: Add your Family Sync Key and tap Connect & Sync (Local Only for now)'
+            : 'Status: Local Browser Storage Active (Offline Ready)');
+        }
+        return;
+      }
+
+      if (navDot) navDot.className = `sync-indicator-dot ${syncHealthState}`;
+      if (navAge) navAge.textContent = lastSyncedTimestamp ? formatElapsedSync(lastSyncedTimestamp) : 'Syncing';
+      if (detailDot) detailDot.className = `sync-indicator-dot ${syncHealthState}`;
+      if (detailTextEl && detailText) detailTextEl.textContent = detailText;
     }
 
     async function pushToFirebaseIfConfigured() {
-      const baseUrl = getFirebaseBaseUrl();
-      if (!baseUrl) return;
+      const hubUrl = getHubUrl();
+      if (!hubUrl) {
+        refreshSyncBadges();
+        return;
+      }
+      /* Never upload before this device has seen the family copy */
+      if (!syncSnapshot) {
+        pullFromFirebaseIfConfigured(false);
+        return;
+      }
+      if (pushInFlight || pullInFlight) {
+        pushQueued = true;
+        return;
+      }
+
+      const patch = diffFlat(syncSnapshot, flattenShared(state));
+      if (!Object.keys(patch).length) {
+        refreshSyncBadges();
+        return;
+      }
+
+      pushInFlight = true;
       try {
-        await fetch(`${baseUrl}/fieldsFamilyHub.json`, {
-          method: 'PUT',
+        const res = await fetch(`${hubUrl}.json`, {
+          method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...state, updatedAt: Date.now() })
+          body: JSON.stringify({ ...patch, schema: 2, updatedAt: Date.now() })
         });
-        updateSyncStatusLabel(`Status: Connected & Synced (${baseUrl})`);
+        if (!res.ok) throw new Error('Push failed');
+        storeSyncSnapshot(applyPatchToFlat(syncSnapshot, patch));
+        lastSyncedTimestamp = Date.now();
+        syncHealthState = 'live';
+        refreshSyncBadges(`Status: Connected & Synced (${getFirebaseBaseUrl()})`);
       } catch (e) {
-        updateSyncStatusLabel('Status: Cloud Push Retry Pending (Local Saved)');
+        syncHealthState = 'error';
+        refreshSyncBadges('Status: Cloud Push Retry Pending (Local Saved)');
+      } finally {
+        pushInFlight = false;
+        if (pushQueued) {
+          pushQueued = false;
+          pushToFirebaseIfConfigured();
+        }
       }
     }
 
+    /* Reads the pre-update single-blob location once, so an existing cloud copy carries over */
+    async function fetchLegacyCloudCopy() {
+      try {
+        const res = await fetch(`${getFirebaseBaseUrl()}/fieldsFamilyHub.json`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data && typeof data === 'object' && data.events ? data : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function renderAllViews() {
+      renderFilters();
+      renderCalendar();
+      renderAgenda();
+      renderUpcoming();
+      renderChores();
+      renderMealsAndGrocery();
+      const box = document.getElementById('syncTextarea');
+      if (box) box.value = JSON.stringify(state, null, 2);
+    }
+
     async function pullFromFirebaseIfConfigured(showFeedback = false) {
-      const baseUrl = getFirebaseBaseUrl();
-      if (!baseUrl) {
-        updateSyncStatusLabel('Status: Local Browser Storage Active (Offline Ready)');
+      const hubUrl = getHubUrl();
+      if (!hubUrl) {
+        refreshSyncBadges();
         return;
       }
+      if (pullInFlight || pushInFlight) return;
+
+      pullInFlight = true;
+      let ok = false;
       try {
-        const res = await fetch(`${baseUrl}/fieldsFamilyHub.json`);
+        const res = await fetch(`${hubUrl}.json`);
         if (!res.ok) throw new Error('Fetch failed');
-        const remote = await res.json();
-        if (remote && typeof remote === 'object') {
-          const { updatedAt, ...cleanRemote } = remote;
-          const merged = { ...DEFAULT_STATE, ...cleanRemote };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-          state = merged;
-          setTheme(state.theme || 'morning');
-          renderFilters();
-          renderCalendar();
-          renderAgenda();
-          renderChores();
-          renderMealsAndGrocery();
-          const box = document.getElementById('syncTextarea');
-          if (box) box.value = JSON.stringify(state, null, 2);
-          updateSyncStatusLabel(`Status: Live Cloud Sync Active (${baseUrl})`);
-          if (showFeedback) showToast('Synced latest family updates');
+        let remote = await res.json();
+        let rewriteCloud = false;
+
+        if (!remote || typeof remote !== 'object') {
+          remote = await fetchLegacyCloudCopy();
+          rewriteCloud = true;
         }
+
+        const beforeFlat = flattenShared(state);
+
+        if (!remote) {
+          /* Cloud is empty: this device's data becomes the family starting copy */
+          const put = await fetch(`${hubUrl}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(buildRemoteDoc(state))
+          });
+          if (!put.ok) throw new Error('Seed failed');
+          storeSyncSnapshot(beforeFlat);
+        } else {
+          /* Cloud copy wins, except for edits made on this device that haven't uploaded yet */
+          const remoteFlat = flattenShared(normalizeShared(remote));
+          const pending = syncSnapshot ? diffFlat(syncSnapshot, beforeFlat) : {};
+          const merged = unflattenShared(applyPatchToFlat(remoteFlat, pending));
+          state = { ...state, ...merged };
+          saveLocalOnly();
+
+          if (rewriteCloud) {
+            const put = await fetch(`${hubUrl}.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(buildRemoteDoc(state))
+            });
+            if (!put.ok) throw new Error('Upgrade write failed');
+            storeSyncSnapshot(flattenShared(state));
+          } else {
+            storeSyncSnapshot(remoteFlat);
+          }
+
+          if (stableStringify(flattenShared(state)) !== stableStringify(beforeFlat)) {
+            renderAllViews();
+          }
+        }
+
+        ok = true;
+        lastSyncedTimestamp = Date.now();
+        syncHealthState = 'live';
+        refreshSyncBadges(`Status: Live Cloud Sync Active (${getFirebaseBaseUrl()})`);
+        if (showFeedback) showToast('Synced latest family updates');
       } catch (e) {
-        updateSyncStatusLabel('Status: Using Local Cache (Check Firebase URL)');
+        syncHealthState = 'error';
+        refreshSyncBadges('Status: Using Local Cache (Check Firebase URL, key & rules)');
+      } finally {
+        pullInFlight = false;
       }
+
+      /* Upload any local edits that were waiting */
+      if (ok && (pushQueued || Object.keys(diffFlat(syncSnapshot || {}, flattenShared(state))).length)) {
+        pushQueued = false;
+        pushToFirebaseIfConfigured();
+      }
+    }
+
+    function generateFamilyKey() {
+      const bytes = new Uint8Array(24);
+      crypto.getRandomValues(bytes);
+      const key = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      document.getElementById('familyKeyInput').value = key;
+      showToast('New key created. Tap Connect & Sync, then copy it to the other devices');
+    }
+
+    function copyFamilyKey() {
+      const key = (document.getElementById('familyKeyInput').value || '').trim();
+      if (!key) {
+        showToast('No key yet. Generate one first');
+        return;
+      }
+      navigator.clipboard?.writeText(key);
+      showToast('Family Sync Key copied');
     }
 
     function connectFirebaseSync() {
@@ -1553,26 +2446,41 @@
         showToast('Enter a valid https:// Firebase URL');
         return;
       }
+      const key = (document.getElementById('familyKeyInput').value || '').trim();
+      if (!FAMILY_KEY_RE.test(key)) {
+        showToast('Family Sync Key must be 20–64 letters, numbers, - or _');
+        return;
+      }
+      const ok = confirm('Connect this device to the family calendar?\n\nIf the family calendar already has data in the cloud, it will replace what is on this device. If the cloud is empty, this device becomes the starting copy.');
+      if (!ok) return;
+
       localStorage.setItem(FIREBASE_URL_KEY, cleaned);
-      pushToFirebaseIfConfigured();
+      localStorage.setItem(FIREBASE_FAMILY_KEY, key);
+      storeSyncSnapshot(null);
+      lastSyncedTimestamp = null;
       startFirebasePolling();
-      showToast('Firebase live sync enabled');
+      showToast('Connecting… downloading the family copy first');
     }
 
     function disconnectFirebaseSync() {
       localStorage.removeItem(FIREBASE_URL_KEY);
+      storeSyncSnapshot(null);
       document.getElementById('firebaseUrlInput').value = '';
+      lastSyncedTimestamp = null;
       if (firebasePollTimer) {
         clearInterval(firebasePollTimer);
         firebasePollTimer = null;
       }
-      updateSyncStatusLabel('Status: Local Browser Storage Active (Offline Ready)');
+      refreshSyncBadges('Status: Local Browser Storage Active (Offline Ready)');
       showToast('Switched back to local storage');
     }
 
     function startFirebasePolling() {
       if (firebasePollTimer) clearInterval(firebasePollTimer);
-      if (!getFirebaseBaseUrl()) return;
+      if (!getHubUrl()) {
+        refreshSyncBadges();
+        return;
+      }
       pullFromFirebaseIfConfigured(false);
       firebasePollTimer = setInterval(() => pullFromFirebaseIfConfigured(false), 15000);
     }
@@ -1585,14 +2493,57 @@
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    /* Theme Handling */
-    function setTheme(themeName) {
-      state.theme = themeName;
-      document.documentElement.setAttribute('data-theme', themeName);
+    /* Auto Theme & Overnight Dimmer (10:00 PM to 6:30 AM) */
+    function isOvernightQuietHours(now = new Date()) {
+      const minutes = now.getHours() * 60 + now.getMinutes();
+      const startNight = 22 * 60;
+      const endNight = 6 * 60 + 30;
+      return minutes >= startNight || minutes < endNight;
+    }
+
+    function computeAutoTheme(now = new Date()) {
+      const hour = now.getHours();
+      if (hour >= 7 && hour < 17) return 'morning';
+      if (hour >= 17 && hour < 20) return 'sunset';
+      return 'b5';
+    }
+
+    function applyThemeAndAutoDim() {
+      const mode = state.themeMode || state.theme || 'morning';
+      const resolvedTheme = mode === 'auto' ? computeAutoTheme() : mode;
+      state.theme = resolvedTheme;
+      document.documentElement.setAttribute('data-theme', resolvedTheme);
+
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === themeName);
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === mode);
       });
+
+      const dimMode = state.nightDimMode || 'auto';
+      const shouldDim = dimMode === 'on' ? true : (dimMode === 'off' ? false : isOvernightQuietHours());
+      document.body.classList.toggle('night-dimmed', shouldDim);
+
+      const dimBtn = document.getElementById('nightDimBtn');
+      if (dimBtn) {
+        if (dimMode === 'auto') {
+          dimBtn.textContent = shouldDim ? '🌙 Dim: Night' : '🌙 Dim: Auto';
+        } else {
+          dimBtn.textContent = dimMode === 'on' ? '🌙 Dim: On' : '☀️ Dim: Off';
+        }
+      }
+    }
+
+    function setThemeMode(mode) {
+      state.themeMode = mode;
+      applyThemeAndAutoDim();
       saveState();
+    }
+
+    function toggleNightDimManual() {
+      const cycle = { auto: 'on', on: 'off', off: 'auto' };
+      state.nightDimMode = cycle[state.nightDimMode || 'auto'];
+      applyThemeAndAutoDim();
+      saveState();
+      showToast(`Night dimming: ${state.nightDimMode.toUpperCase()}`);
     }
 
     /* Live Clock */
@@ -1611,6 +2562,35 @@
         month: 'short',
         day: 'numeric'
       });
+      document.getElementById('brandMonth').textContent = now.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+      document.getElementById('brandDay').textContent = now.getDate();
+
+      if (formatDateKey(now) !== todayKey) {
+        handleDayRollover(now);
+      }
+
+      if (state.themeMode === 'auto' || (state.nightDimMode || 'auto') === 'auto') {
+        applyThemeAndAutoDim();
+      }
+      if (lastSyncedTimestamp && getHubUrl()) {
+        refreshSyncBadges();
+      }
+    }
+
+    /* At midnight: move "today", follow the selection if it was on today, refresh every view */
+    function handleDayRollover(now) {
+      const prevKey = todayKey;
+      const prevMonthStart = new Date(todayObj.getFullYear(), todayObj.getMonth(), 1).getTime();
+      todayObj = now;
+      todayKey = formatDateKey(now);
+      if (selectedDateKey === prevKey) selectedDateKey = todayKey;
+      if (currentMonthDate.getTime() === prevMonthStart) {
+        currentMonthDate = new Date(now.getFullYear(), now.getMonth(), 1);
+      }
+      renderCalendar();
+      renderAgenda();
+      renderUpcoming();
+      renderChores();
     }
 
     /* Live 2-Day Weather for Raeford, NC */
@@ -1668,6 +2648,8 @@
       if (viewId === 'sync') {
         document.getElementById('syncTextarea').value = JSON.stringify(state, null, 2);
         document.getElementById('firebaseUrlInput').value = getFirebaseBaseUrl();
+        document.getElementById('familyKeyInput').value = getFamilyKey();
+        refreshSyncBadges();
       }
     }
 
@@ -1682,7 +2664,8 @@
             ${m.name}
           </button>
         `),
-        `<button class="filter-pill ${state.activeFilter === 'cpr' ? 'active' : ''}" onclick="setFilter('cpr')"><span class="member-dot" style="background:#D97706;"></span>🩺 Care in the Fields LLC</button>`
+        `<button class="filter-pill ${state.activeFilter === 'cpr' ? 'active' : ''}" onclick="setFilter('cpr')"><span class="member-dot" style="background:#D97706;"></span>🩺 Care in the Fields LLC</button>`,
+        `<button class="filter-pill ${state.activeFilter === 'holidays' ? 'active' : ''}" onclick="setFilter('holidays')"><span class="member-dot" style="background:#059669;"></span>🇺🇸 Holidays</button>`
       ];
 
       strip.innerHTML = pills.join('');
@@ -1694,21 +2677,62 @@
       renderFilters();
       renderCalendar();
       renderAgenda();
+      renderUpcoming();
+    }
+
+    function matchesActiveFilter(ev) {
+      if (state.activeFilter === 'all') return true;
+      if (state.activeFilter === 'holidays') return Boolean(ev.isHoliday);
+      if (state.activeFilter === 'cpr') return Boolean(ev.isCpr);
+      return Array.isArray(ev.members) && ev.members.includes(state.activeFilter);
+    }
+
+    function getCombinedEventsForVisibleCalendar() {
+      const y = currentMonthDate.getFullYear();
+      const m = currentMonthDate.getMonth();
+      const years = new Set([y]);
+      if (m === 0) years.add(y - 1);
+      if (m === 11) years.add(y + 1);
+      return [...state.events, ...getHolidaysForYears(years)];
     }
 
     function getFilteredEvents(dateStr) {
-      return state.events.filter(ev => {
-        if (ev.date !== dateStr) return false;
-        if (state.activeFilter === 'all') return true;
-        if (state.activeFilter === 'cpr') return Boolean(ev.isCpr);
-        return ev.members.includes(state.activeFilter);
-      });
+      return getCombinedEventsForVisibleCalendar().filter(ev => ev.date === dateStr && matchesActiveFilter(ev));
     }
 
-    /* Calendar Grid */
+    /* Multi-Color Event Helpers & Calendar Grid */
+    function getEventColorsList(ev) {
+      if (ev.isHoliday) return ['#059669'];
+      if (ev.isCpr) {
+        const list = ['#D97706'];
+        (ev.members || []).forEach(mId => {
+          const c = MEMBERS.find(m => m.id === mId)?.color;
+          if (c && !list.includes(c)) list.push(c);
+        });
+        return list;
+      }
+      const colors = (ev.members || [])
+        .map(mId => MEMBERS.find(m => m.id === mId)?.color)
+        .filter(Boolean);
+      return colors.length ? colors : ['#2563EB'];
+    }
+
+    function buildEventPillBackground(ev) {
+      const colors = getEventColorsList(ev);
+      if (colors.length <= 1) return colors[0];
+      const step = 100 / colors.length;
+      const stops = colors.map((c, idx) => {
+        const start = (idx * step).toFixed(1);
+        const end = ((idx + 1) * step).toFixed(1);
+        return `${c} ${start}%, ${c} ${end}%`;
+      });
+      return `linear-gradient(90deg, ${stops.join(', ')})`;
+    }
+
     function changeMonth(delta) {
       currentMonthDate = new Date(currentMonthDate.getFullYear(), currentMonthDate.getMonth() + delta, 1);
       renderCalendar();
+      renderAgenda();
     }
 
     function jumpToToday() {
@@ -1717,6 +2741,7 @@
       selectedDateKey = formatDateKey(now);
       renderCalendar();
       renderAgenda();
+      renderUpcoming();
     }
 
     function selectDate(dateStr) {
@@ -1757,18 +2782,19 @@
         const isSelected = key === selectedDateKey;
         const isToday = key === todayKey;
 
-        const dots = dayEvents.slice(0, 4).map(ev => {
-          const color = ev.isCpr
-            ? '#D97706'
-            : (MEMBERS.find(m => m.id === ev.members[0])?.color || '#2563EB');
-          return `<span class="day-dot" style="background:${color};"></span>`;
-        }).join('');
+        const multiDots = [];
+        dayEvents.slice(0, 3).forEach(ev => {
+          getEventColorsList(ev).forEach(color => {
+            if (multiDots.length < 6) {
+              multiDots.push(`<span class="day-dot" style="background:${color};"></span>`);
+            }
+          });
+        });
 
         const previewItems = !isSelected ? dayEvents.slice(0, 2).map(ev => {
-          const color = ev.isCpr
-            ? '#D97706'
-            : (MEMBERS.find(m => m.id === ev.members[0])?.color || '#2563EB');
-          return `<div class="day-mini-label" style="background:${color};">${ev.title}</div>`;
+          const bgStyle = buildEventPillBackground(ev);
+          const safeTitle = escapeHtml(ev.title);
+          return `<div class="day-mini-label" style="background:${bgStyle};" title="${safeTitle}">${safeTitle}</div>`;
         }).join('') : '';
 
         const extraCount = !isSelected && dayEvents.length > 2
@@ -1778,7 +2804,7 @@
         return `
           <div class="day-tile ${otherMonth ? 'other-month' : ''} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}" onclick="selectDate('${key}')">
             <span class="day-number">${dateObj.getDate()}</span>
-            <div class="day-dots">${dots}</div>
+            <div class="day-dots">${multiDots.join('')}</div>
             ${previewItems || extraCount ? `<div class="day-mini-stack">${previewItems}${extraCount}</div>` : ''}
           </div>
         `;
@@ -1786,6 +2812,13 @@
     }
 
     /* Daily Schedule Agenda */
+    function formatRepeatLabel(repeat) {
+      if (repeat === 'weekly') return '🔁 Weekly';
+      if (repeat === 'biweekly') return '🔁 Every 2 Wks';
+      if (repeat === 'monthly') return '🔁 Monthly';
+      return '';
+    }
+
     function renderAgenda() {
       const dObj = new Date(selectedDateKey + 'T12:00:00');
       const isToday = selectedDateKey === todayKey;
@@ -1803,37 +2836,97 @@
       const items = getFilteredEvents(selectedDateKey);
 
       if (!items.length) {
-        list.innerHTML = `<div class="empty-state">No events scheduled for this filter. Tap <strong>+ Add Event</strong> to plan the day!</div>`;
+        list.innerHTML = `<div class="empty-state">No events scheduled for this filter. Tap <strong>+ Add Event</strong> or switch to <strong>All Family</strong>.</div>`;
         return;
       }
 
       list.innerHTML = items.map(ev => {
+        const repeatTag = ev.repeat && ev.repeat !== 'none'
+          ? `<span class="repeat-pill">${formatRepeatLabel(ev.repeat)}</span>`
+          : '';
+        const noteHtml = ev.notes
+          ? `<div class="event-note">📍 ${escapeHtml(ev.notes)}</div>`
+          : '';
+        const holidayBadge = ev.isHoliday
+          ? `<span class="member-badge" style="background:#059669; padding-left:9px;">US Holiday</span>`
+          : '';
         const cprBadge = ev.isCpr
           ? `<span class="member-badge" style="background:#D97706; padding-left:9px;">🩺 Care in the Fields LLC</span>`
           : '';
-        const memberBadges = ev.members.map(mId => {
+        const memberBadges = (ev.members || []).map(mId => {
           const m = MEMBERS.find(x => x.id === mId);
           if (!m) return '';
           return `<span class="member-badge" style="background:${m.color};">${renderAvatarHTML(m, 'member-avatar-badge')}${m.name}</span>`;
         }).join('');
 
-        return `
-          <div class="event-card ${ev.isCpr ? 'cpr-highlight' : ''}">
-            <div>
-              <div class="event-time">🕒 ${ev.time || 'All Day'}</div>
-              <div class="event-title">${ev.title}</div>
-              <div class="event-badges">${cprBadge}${memberBadges}</div>
-            </div>
+        const actionsHtml = ev.isHoliday
+          ? ''
+          : `
             <div class="event-actions">
               <button class="mini-action-btn" title="Edit" onclick="openEventModal('${ev.id}')">✏️</button>
               <button class="mini-action-btn" title="Delete" onclick="deleteEvent('${ev.id}')">🗑️</button>
             </div>
+          `;
+
+        const highlightClass = ev.isHoliday ? 'holiday-highlight' : (ev.isCpr ? 'cpr-highlight' : '');
+
+        return `
+          <div class="event-card ${highlightClass}">
+            <div>
+              <div class="event-time">🕒 ${escapeHtml(ev.time || 'All Day')}${repeatTag}</div>
+              <div class="event-title">${escapeHtml(ev.title)}</div>
+              ${noteHtml}
+              <div class="event-badges">${holidayBadge}${cprBadge}${memberBadges}</div>
+            </div>
+            ${actionsHtml}
           </div>
         `;
       }).join('');
     }
 
-    /* Event Modal */
+    /* 14-Day Coming Up Rail for Widescreen Balance */
+    function renderUpcoming() {
+      const container = document.getElementById('upcomingList');
+      if (!container) return;
+
+      const windowKeys = new Set();
+      const yearsNeeded = new Set();
+      for (let i = 0; i <= 14; i++) {
+        const d = addDays(todayObj, i);
+        windowKeys.add(formatDateKey(d));
+        yearsNeeded.add(d.getFullYear());
+      }
+
+      const pool = [...state.events, ...getHolidaysForYears(yearsNeeded)]
+        .filter(ev => windowKeys.has(ev.date) && matchesActiveFilter(ev))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (!pool.length) {
+        container.innerHTML = `<div class="empty-state">No upcoming events in the next 14 days for this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = pool.slice(0, 8).map(ev => {
+        const dObj = new Date(ev.date + 'T12:00:00');
+        const label = ev.date === todayKey
+          ? 'Today'
+          : dObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const barColor = getEventColorsList(ev)[0];
+        return `
+          <div class="upcoming-item" style="border-left: 4px solid ${barColor};" onclick="selectDate('${ev.date}')">
+            <div class="upcoming-date-line">${label} • ${escapeHtml(ev.time || 'All Day')}</div>
+            <div style="font-size:0.88rem; font-weight:800; line-height:1.25;">${escapeHtml(ev.title)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Event Modal + Recurring Generator */
+    function toggleRepeatCountField() {
+      const repeatVal = document.getElementById('evRepeat').value;
+      document.getElementById('evRepeatCountGroup').style.display = repeatVal === 'none' ? 'none' : 'block';
+    }
+
     function openEventModal(eventId = null) {
       editingEventId = eventId;
       const existing = eventId ? state.events.find(e => e.id === eventId) : null;
@@ -1842,6 +2935,10 @@
       document.getElementById('evTitle').value = existing ? existing.title : '';
       document.getElementById('evDate').value = existing ? existing.date : selectedDateKey;
       document.getElementById('evTime').value = existing ? existing.time : '4:30 PM';
+      document.getElementById('evNotes').value = existing?.notes || '';
+      document.getElementById('evRepeat').value = existing?.repeat || 'none';
+      document.getElementById('evRepeatCount').value = existing ? 1 : 6;
+      toggleRepeatCountField();
       document.getElementById('evIsCpr').checked = existing ? Boolean(existing.isCpr) : false;
       modalSelectedMembers = existing ? [...existing.members] : ['joseph'];
 
@@ -1879,10 +2976,23 @@
       renderModalMemberChips();
     }
 
+    function computeOccurrenceDate(startDateStr, repeatType, index) {
+      const [y, m, d] = startDateStr.split('-').map(Number);
+      const base = new Date(y, m - 1, d, 12, 0, 0);
+      if (index === 0 || repeatType === 'none') return formatDateKey(base);
+      if (repeatType === 'weekly') return formatDateKey(addDays(base, index * 7));
+      if (repeatType === 'biweekly') return formatDateKey(addDays(base, index * 14));
+      if (repeatType === 'monthly') return formatDateKey(addMonthsClamped(base, index));
+      return formatDateKey(base);
+    }
+
     function saveEvent() {
       const title = document.getElementById('evTitle').value.trim();
       const date = document.getElementById('evDate').value || selectedDateKey;
       const time = document.getElementById('evTime').value.trim() || 'All Day';
+      const notes = document.getElementById('evNotes').value.trim();
+      const repeat = document.getElementById('evRepeat').value || 'none';
+      const repeatCount = Math.min(52, Math.max(1, parseInt(document.getElementById('evRepeatCount').value, 10) || 1));
       const isCpr = document.getElementById('evIsCpr').checked;
 
       if (!title) {
@@ -1893,19 +3003,35 @@
       if (editingEventId) {
         const idx = state.events.findIndex(e => e.id === editingEventId);
         if (idx !== -1) {
-          state.events[idx] = { ...state.events[idx], title, date, time, members: [...modalSelectedMembers], isCpr };
+          state.events[idx] = {
+            ...state.events[idx],
+            title,
+            date,
+            time,
+            notes,
+            members: [...modalSelectedMembers],
+            isCpr,
+            repeat
+          };
         }
         showToast('Event updated');
       } else {
-        state.events.push({
-          id: 'ev-' + Date.now(),
-          title,
-          date,
-          time,
-          members: [...modalSelectedMembers],
-          isCpr
-        });
-        showToast('Event added to calendar');
+        const totalToCreate = repeat === 'none' ? 1 : repeatCount;
+        const batchId = Date.now();
+        for (let i = 0; i < totalToCreate; i++) {
+          const occDate = computeOccurrenceDate(date, repeat, i);
+          state.events.push({
+            id: `ev-${batchId}-${i}`,
+            title,
+            date: occDate,
+            time,
+            notes,
+            members: [...modalSelectedMembers],
+            isCpr,
+            repeat
+          });
+        }
+        showToast(totalToCreate > 1 ? `Added ${totalToCreate} repeating events` : 'Event added to calendar');
       }
 
       selectedDateKey = date;
@@ -1913,6 +3039,7 @@
       closeEventModal();
       renderCalendar();
       renderAgenda();
+      renderUpcoming();
     }
 
     function deleteEvent(eventId) {
@@ -1920,11 +3047,54 @@
       saveState();
       renderCalendar();
       renderAgenda();
+      renderUpcoming();
       showToast('Event removed');
     }
 
-    /* Chores & Star Rewards */
+    /* Weekly Allowance Cards (Jordyn $1/star, Jazlyn $2/star, Mon–Sun 11:59 PM) */
+    function renderAllowanceCards() {
+      const cycleEl = document.getElementById('allowanceCycleLabel');
+      if (cycleEl) cycleEl.textContent = getAllowanceWeekBoundsLabel(new Date());
+
+      const container = document.getElementById('allowanceCards');
+      if (!container) return;
+
+      const kidsConfig = [
+        { id: 'jordyn', rate: ALLOWANCE_RATES.jordyn, label: '$1 per star' },
+        { id: 'jazlyn', rate: ALLOWANCE_RATES.jazlyn, label: '$2 per star' }
+      ];
+
+      container.innerHTML = kidsConfig.map(cfg => {
+        const member = MEMBERS.find(m => m.id === cfg.id);
+        const todayEarnedStars = getStarLogValue(todayKey, cfg.id);
+        const weekStars = getWeekStars(cfg.id);
+        const weekDollars = weekStars * cfg.rate;
+        const todayDollars = todayEarnedStars * cfg.rate;
+
+        return `
+          <div class="allowance-kid-card" style="border-left: 4px solid ${member.color};">
+            <div class="allowance-top">
+              <div style="display:flex; align-items:center; gap:9px; font-weight:800; font-size:0.98rem;">
+                ${renderAvatarHTML(member, 'member-avatar-lg')}
+                <div>
+                  <div>${member.name}</div>
+                  <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">${cfg.label}</div>
+                </div>
+              </div>
+              <div class="allowance-amount">$${weekDollars}</div>
+            </div>
+            <div class="allowance-meta">
+              Today's Stars: <strong>${todayEarnedStars}⭐</strong> (+$${todayDollars}) • Week Total: <strong>${weekStars}⭐</strong> ($${weekDollars})
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Chores & Customizable Star Rewards */
     function renderChores() {
+      renderAllowanceCards();
+
       const grid = document.getElementById('choresGrid');
       const order = ['jordyn', 'jazlyn', 'joseph', 'monica'];
 
@@ -1944,10 +3114,10 @@
               </div>
             </div>
             ${list.length ? list.map(c => `
-              <div class="chore-item ${c.done ? 'done' : ''}">
+              <div class="chore-item ${isChoreDoneToday(c) ? 'done' : ''}">
                 <div class="chore-left" onclick="toggleChore('${mId}', '${c.id}')">
-                  <span class="chore-check">${c.done ? '✓' : ''}</span>
-                  <span class="chore-text">${c.text}</span>
+                  <span class="chore-check">${isChoreDoneToday(c) ? '✓' : ''}</span>
+                  <span class="chore-text">${escapeHtml(c.text)}</span>
                 </div>
                 <div class="chore-right">
                   <span style="font-size:0.76rem; font-weight:800; color:#D97706;">+${c.stars}⭐</span>
@@ -1963,13 +3133,19 @@
       const rewardsGrid = document.getElementById('rewardsGrid');
       rewardsGrid.innerHTML = state.rewards.map(r => `
         <div class="reward-card">
-          <div>
-            <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px;">${r.title}</div>
-            <div style="font-size:0.78rem; font-weight:700; color:#D97706;">Cost: ${r.cost} Stars</div>
+          <div class="reward-card-top">
+            <div>
+              <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px;">${escapeHtml(r.title)}</div>
+              <div style="font-size:0.78rem; font-weight:700; color:#D97706;">Cost: ${r.cost} Stars</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="mini-action-btn" title="Edit Reward" onclick="openRewardModal('${r.id}')">✏️</button>
+              <button class="mini-action-btn" title="Delete Reward" onclick="deleteReward('${r.id}')">🗑️</button>
+            </div>
           </div>
           <div class="reward-actions">
             ${MEMBERS.map(m => `
-              <button class="redeem-btn" style="background:${m.color};" onclick="redeemReward('${m.id}', ${r.cost}, '${r.title.replace(/'/g, "\\'")}')">
+              <button class="redeem-btn" style="background:${m.color};" onclick="redeemReward('${m.id}', '${r.id}')">
                 ${m.name}
               </button>
             `).join('')}
@@ -2040,27 +3216,98 @@
       showToast('Chore removed');
     }
 
+    function openRewardModal(rewardId = null) {
+      editingRewardId = rewardId;
+      const existing = rewardId ? state.rewards.find(r => r.id === rewardId) : null;
+      document.getElementById('rewardModalTitle').textContent = existing ? 'Edit Star Reward' : 'Add Star Reward';
+      document.getElementById('rewardTitleInput').value = existing ? existing.title : '';
+      document.getElementById('rewardCostInput').value = existing ? existing.cost : 10;
+      document.getElementById('rewardModal').classList.add('open');
+      setTimeout(() => document.getElementById('rewardTitleInput').focus(), 50);
+    }
+
+    function closeRewardModal() {
+      document.getElementById('rewardModal').classList.remove('open');
+      editingRewardId = null;
+    }
+
+    function saveReward() {
+      const title = document.getElementById('rewardTitleInput').value.trim();
+      const cost = Math.max(1, parseInt(document.getElementById('rewardCostInput').value, 10) || 5);
+      if (!title) {
+        showToast('Please enter a reward name');
+        return;
+      }
+
+      if (editingRewardId) {
+        const existing = state.rewards.find(r => r.id === editingRewardId);
+        if (existing) {
+          existing.title = title;
+          existing.cost = cost;
+        }
+        showToast('Reward updated');
+      } else {
+        state.rewards.push({ id: 'r-' + Date.now(), title, cost });
+        showToast('Reward added');
+      }
+
+      saveState();
+      closeRewardModal();
+      renderChores();
+    }
+
+    function deleteReward(rewardId) {
+      state.rewards = state.rewards.filter(r => r.id !== rewardId);
+      saveState();
+      renderChores();
+      showToast('Reward removed');
+    }
+
     function toggleChore(memberId, choreId) {
       const chore = (state.chores[memberId] || []).find(c => c.id === choreId);
       if (!chore) return;
-      chore.done = !chore.done;
-      state.stars[memberId] = Math.max(0, (state.stars[memberId] || 0) + (chore.done ? chore.stars : -chore.stars));
+      /* Checkmarks are dated, so yesterday's checks show as open today */
+      const wasDone = isChoreDoneToday(chore);
+      if (wasDone) {
+        chore.done = false;
+        delete chore.doneOn;
+      } else {
+        chore.done = true;
+        chore.doneOn = todayKey;
+      }
+      const delta = wasDone ? -chore.stars : chore.stars;
+      state.stars[memberId] = Math.max(0, (state.stars[memberId] || 0) + delta);
+      recordAllowanceStarDelta(memberId, delta);
+
       saveState();
       renderChores();
-      if (chore.done) showToast(`+${chore.stars} stars for ${MEMBERS.find(m => m.id === memberId).name}!`);
+      const memberName = MEMBERS.find(m => m.id === memberId).name;
+      if (!wasDone) {
+        const rate = ALLOWANCE_RATES[memberId];
+        const bonusNote = rate ? ` (+$${chore.stars * rate} weekly allowance)` : '';
+        showToast(`+${chore.stars} stars for ${memberName}${bonusNote}!`);
+      }
     }
 
+    /* Resets daily checkmarks while preserving Mon-Sun weekly allowance accumulator */
     function resetDailyChores() {
       Object.keys(state.chores).forEach(mId => {
-        state.chores[mId].forEach(c => { c.done = false; });
+        state.chores[mId].forEach(c => {
+          c.done = false;
+          delete c.doneOn;
+        });
       });
       saveState();
       renderChores();
-      showToast('Daily chore checkmarks reset');
+      showToast('Daily checkmarks reset (weekly allowance kept)');
     }
 
-    function redeemReward(memberId, cost, title) {
+    function redeemReward(memberId, rewardId) {
       const m = MEMBERS.find(x => x.id === memberId);
+      const reward = state.rewards.find(r => r.id === rewardId);
+      if (!m || !reward) return;
+      const cost = reward.cost;
+      const title = reward.title;
       if ((state.stars[memberId] || 0) < cost) {
         showToast(`${m.name} needs ${cost - (state.stars[memberId] || 0)} more stars`);
         return;
@@ -2071,30 +3318,71 @@
       showToast(`${m.name} redeemed ${title}!`);
     }
 
-    /* Meals & Grocery */
+    /* Meals & Grocery + Send ANY Meal (B / L / D) to Grocery List */
     function renderMealsAndGrocery() {
       const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const slotLabels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
+
       document.getElementById('mealPlanList').innerHTML = days.map(day => {
         const m = state.meals[day] || { B: '', L: '', D: '' };
+        const slotsHtml = ['B', 'L', 'D'].map(slot => {
+          const val = m[slot] || '';
+          return `
+            <div class="meal-slot" onclick="editMeal('${day}', '${slot}')">
+              <div class="meal-slot-text">
+                <small>${slotLabels[slot]}</small>
+                ${escapeHtml(val) || '—'}
+              </div>
+              <button
+                type="button"
+                class="meal-slot-cart-btn"
+                title="Add ${day} ${slotLabels[slot]} to Grocery List"
+                onclick="event.stopPropagation(); sendSpecificMealToGrocery('${day}', '${slot}')"
+              >+ 🛒</button>
+            </div>
+          `;
+        }).join('');
+
         return `
           <div class="meal-day-row">
-            <strong style="font-size:0.9rem;">${day}</strong>
-            <div class="meal-slot" onclick="editMeal('${day}', 'B')"><small>Breakfast</small>${m.B || '—'}</div>
-            <div class="meal-slot" onclick="editMeal('${day}', 'L')"><small>Lunch</small>${m.L || '—'}</div>
-            <div class="meal-slot" onclick="editMeal('${day}', 'D')"><small>Dinner</small>${m.D || '—'}</div>
+            <strong style="font-size:0.9rem; display:flex; align-items:center;">${day}</strong>
+            ${slotsHtml}
           </div>
         `;
       }).join('');
+
+      const countEl = document.getElementById('groceryCountLabel');
+      if (countEl) {
+        const remaining = state.groceries.filter(g => !g.checked).length;
+        countEl.textContent = `${remaining} remaining • ${state.groceries.length} total`;
+      }
 
       document.getElementById('groceryList').innerHTML = state.groceries.map(item => `
         <div class="chore-item ${item.checked ? 'done' : ''}" onclick="toggleGrocery('${item.id}')">
           <div class="chore-left">
             <span class="chore-check">${item.checked ? '✓' : ''}</span>
-            <span class="chore-text">${item.text}</span>
+            <span class="chore-text">${escapeHtml(item.text)}</span>
           </div>
           <button class="mini-action-btn" onclick="event.stopPropagation(); deleteGrocery('${item.id}')">✕</button>
         </div>
       `).join('');
+    }
+
+    function sendSpecificMealToGrocery(day, slot) {
+      const slotLabels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
+      const mealText = (state.meals[day]?.[slot] || '').trim();
+      if (!mealText) {
+        showToast(`No ${day} ${slotLabels[slot]} set yet`);
+        return;
+      }
+      state.groceries.unshift({
+        id: 'g-' + Date.now(),
+        text: `${mealText} (${day} ${slotLabels[slot]})`,
+        checked: false
+      });
+      saveState();
+      renderMealsAndGrocery();
+      showToast(`Added "${mealText}" to Grocery List`);
     }
 
     function editMeal(day, slot) {
@@ -2102,6 +3390,7 @@
       const current = state.meals[day]?.[slot] || '';
       const updated = prompt(`${day} ${labels[slot]}:`, current);
       if (updated !== null) {
+        state.meals[day] = state.meals[day] || { B: '', L: '', D: '' };
         state.meals[day][slot] = updated.trim();
         saveState();
         renderMealsAndGrocery();
@@ -2131,6 +3420,18 @@
       renderMealsAndGrocery();
     }
 
+    function clearCheckedGroceries() {
+      const before = state.groceries.length;
+      state.groceries = state.groceries.filter(g => !g.checked);
+      if (state.groceries.length === before) {
+        showToast('No checked items to clear');
+        return;
+      }
+      saveState();
+      renderMealsAndGrocery();
+      showToast('Cleared checked grocery items');
+    }
+
     /* Sync & Backup */
     function exportBackupJSON() {
       const json = JSON.stringify(state, null, 2);
@@ -2154,7 +3455,7 @@
         const raw = document.getElementById('syncTextarea').value.trim();
         if (!raw) return showToast('Paste JSON into the box first');
         const parsed = JSON.parse(raw);
-        state = { ...DEFAULT_STATE, ...parsed };
+        state = buildState(parsed);
         saveState();
         initApp();
         showToast('Family Hub synced!');
@@ -2164,17 +3465,29 @@
     }
 
     function initApp() {
-      setTheme(state.theme || 'morning');
+      syncSnapshot = loadSyncSnapshot();
+      applyThemeAndAutoDim();
       updateClock();
       renderFilters();
       renderCalendar();
       renderAgenda();
+      renderUpcoming();
       renderChores();
       renderMealsAndGrocery();
       fetchRaefordWeather(false);
       document.getElementById('firebaseUrlInput').value = getFirebaseBaseUrl();
+      document.getElementById('familyKeyInput').value = getFamilyKey();
+      refreshSyncBadges();
       startFirebasePolling();
     }
+
+    /* When a phone or tablet wakes up, catch up on the date and the family's changes right away */
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        updateClock();
+        pullFromFirebaseIfConfigured(false);
+      }
+    });
 
     initApp();
     setInterval(updateClock, 1000);
