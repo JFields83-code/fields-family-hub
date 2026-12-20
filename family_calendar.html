@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Fields Hub" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#2563EB" />
+  <meta name="theme-color" content="#F5B54A" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23g)'/%3E%3Crect x='26' y='32' width='68' height='60' rx='12' fill='%23FFFFFF'/%3E%3Cpath d='M26 44a12 12 0 0 1 12-12h44a12 12 0 0 1 12 12v4H26z' fill='%23BFDBFE'/%3E%3Crect x='40' y='24' width='8' height='16' rx='4' fill='%23FFFFFF'/%3E%3Crect x='72' y='24' width='8' height='16' rx='4' fill='%23FFFFFF'/%3E%3Ccircle cx='44' cy='64' r='5' fill='%232563EB'/%3E%3Ccircle cx='60' cy='64' r='5' fill='%23F43F5E'/%3E%3Ccircle cx='76' cy='64' r='5' fill='%238B5CF6'/%3E%3Ccircle cx='44' cy='79' r='5' fill='%230D9488'/%3E%3Ccircle cx='60' cy='79' r='5' fill='%23D97706'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23g)'/%3E%3Crect x='26' y='32' width='68' height='60' rx='12' fill='%23FFFFFF'/%3E%3Cpath d='M26 44a12 12 0 0 1 12-12h44a12 12 0 0 1 12 12v4H26z' fill='%23BFDBFE'/%3E%3Crect x='40' y='24' width='8' height='16' rx='4' fill='%23FFFFFF'/%3E%3Crect x='72' y='24' width='8' height='16' rx='4' fill='%23FFFFFF'/%3E%3Ccircle cx='44' cy='64' r='5' fill='%232563EB'/%3E%3Ccircle cx='60' cy='64' r='5' fill='%23F43F5E'/%3E%3Ccircle cx='76' cy='64' r='5' fill='%238B5CF6'/%3E%3Ccircle cx='44' cy='79' r='5' fill='%230D9488'/%3E%3Ccircle cx='60' cy='79' r='5' fill='%23D97706'/%3E%3C/svg%3E" />
   <title>Fields Family Hub — Skylight-Style Calendar</title>
@@ -2199,7 +2199,9 @@
     .focus-ev .repeat-pill { margin-left: 6px; }
     .focus-empty { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; padding: 4px 2px 8px; }
     .focus-chores { display: flex; flex-direction: column; gap: 8px; }
-    .fam-today-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .fam-today-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 1300px) { .fam-today-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .fam-today-grid { grid-template-columns: 1fr; } }
     .fam-today-card {
       background: var(--surface-soft); border: 1px solid var(--border-subtle); border-top: 4px solid var(--member);
       border-radius: 16px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
@@ -2211,6 +2213,199 @@
     @media (max-width: 380px) {
       .brand-text h1 { font-size: 0.85rem; }
       .weather-card .weather-emoji { display: none; }
+    }
+
+    /* ===== Redesign v2: warm cream days, charcoal evenings, amber accent ===== */
+    :root {
+      --bg-gradient: linear-gradient(180deg, #FBF6EE 0%, #FBF6EE 100%);
+      --header-bg: rgba(251, 246, 238, 0.92);
+      --card-bg: #FFFFFF;
+      --card-solid: #FFFFFF;
+      --surface-soft: #F3ECE1;
+      --surface-hover: #EBE2D3;
+      --border-subtle: rgba(28, 25, 23, 0.08);
+      --border-strong: rgba(28, 25, 23, 0.16);
+      --text-primary: #1C1917;
+      --text-secondary: #57534E;
+      --text-muted: #6B6560;
+      --accent-primary: #F5B54A;
+      --accent-primary-hover: #F0A62A;
+      --accent-ink: #1A1206;
+      --accent-text: #B45309;
+      --shadow-card: 0 8px 24px rgba(28, 25, 23, 0.06);
+      --shadow-soft: 0 3px 10px rgba(28, 25, 23, 0.05);
+    }
+    [data-theme="sunset"] {
+      --bg-gradient: linear-gradient(180deg, #F9ECE3 0%, #F9ECE3 100%);
+      --header-bg: rgba(249, 236, 227, 0.92);
+      --card-bg: #FFFBF8;
+      --card-solid: #FFFBF8;
+      --surface-soft: #F3E2D6;
+      --surface-hover: #EDD6C6;
+    }
+    [data-theme="b5"] {
+      --bg-gradient: linear-gradient(180deg, #0D1220 0%, #0D1220 100%);
+      --header-bg: rgba(13, 18, 32, 0.92);
+      --card-bg: #172036;
+      --card-solid: #1E2844;
+      --surface-soft: #1E2844;
+      --surface-hover: #26314F;
+      --border-subtle: rgba(244, 241, 234, 0.08);
+      --border-strong: rgba(244, 241, 234, 0.18);
+      --text-primary: #F4F1EA;
+      --text-secondary: #B9C0D4;
+      --text-muted: #8E97B0;
+      --accent-primary: #F5B54A;
+      --accent-primary-hover: #FFC566;
+      --accent-ink: #1A1206;
+      --accent-text: #F5B54A;
+      --shadow-card: 0 10px 28px rgba(2, 6, 16, 0.45);
+      --shadow-soft: 0 4px 12px rgba(2, 6, 16, 0.3);
+    }
+    .glass-card, .kid-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+    /* Things that sit ON the amber accent use dark ink, not white */
+    .primary-btn { color: var(--accent-ink); box-shadow: 0 6px 16px rgba(245, 181, 74, 0.3); }
+    .day-tile.selected { color: var(--accent-ink); box-shadow: 0 8px 20px rgba(245, 181, 74, 0.35); }
+    .day-tile.selected .day-mini-label { color: #FFFFFF; }
+    .day-tile.today .day-number { color: var(--accent-ink); }
+    .day-tile.selected.today .day-number { background: var(--accent-ink); color: var(--accent-primary); }
+    .day-tile.selected:not(.today) { box-shadow: 0 0 0 3px rgba(245, 181, 74, 0.3), 0 8px 20px rgba(245, 181, 74, 0.35); }
+    .tl-dayhead.today .num, .wk-today-tag { color: var(--accent-ink); }
+    .add-chore-btn:hover, .meal-slot-cart-btn:hover { color: var(--accent-ink); }
+
+    /* Accent-colored text uses a readable shade on light themes */
+    .upcoming-date-line, .repeat-pill, .add-chore-link, .event-link-tag, .meal-day-row.today .meal-day-label { color: var(--accent-text); }
+    .repeat-pill { background: rgba(245, 181, 74, 0.18); }
+
+    /* Menu bar: one pill, active tab inverted, Settings as a gear */
+    .nav-tabs { background: var(--surface-soft); border: 1px solid var(--border-subtle); padding: 5px; border-radius: 16px; }
+    .nav-tab.active { background: var(--text-primary); color: var(--card-solid); box-shadow: none; }
+    .nav-tab[data-view="sync"] .nav-label { display: none; }
+    .nav-tab[data-view="sync"] { padding-left: 12px; padding-right: 12px; }
+
+    /* Bigger, bolder headings */
+    .brand-text h1 { font-size: 1.3rem; }
+    .cal-month-title { font-size: 1.5rem; }
+    .agenda-title h2 { font-size: 1.45rem; }
+    .kid-name { font-size: 1.6rem; }
+    .chore-row-text { font-size: 1.08rem; }
+    .focus-title { font-size: 1.5rem; }
+    .allowance-amount { font-size: 1.7rem; }
+
+    .brand-icon { background: var(--accent-primary); color: var(--accent-ink); box-shadow: 0 6px 16px rgba(245, 181, 74, 0.3); }
+    @media (max-width: 1300px) {
+      .chores-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 721px) and (max-width: 1180px) {
+      .nav-tabs { flex-basis: auto; overflow-x: visible; }
+    }
+    @media (max-width: 720px) {
+      .chores-grid { grid-template-columns: 1fr; }
+      .nav-tabs { background: var(--header-bg); border-radius: 0; border: none; border-top: 1px solid var(--border-subtle); }
+      .nav-tab.active { background: transparent; color: var(--accent-text); }
+      .nav-tab[data-view="sync"] .nav-label { display: inline; }
+    }
+
+    /* ===== Home screen (redesign step 2) ===== */
+    .home-hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: stretch; margin-bottom: 20px; }
+    .home-greet { font-size: 1.6rem; font-weight: 700; color: var(--accent-text); }
+    .home-clock { font-size: clamp(5rem, 13vw, 10.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-variant-numeric: tabular-nums; margin-top: 4px; }
+    .home-clock small { font-size: 0.26em; letter-spacing: 0; color: var(--text-muted); margin-left: 10px; }
+    .home-date { font-size: 1.9rem; font-weight: 700; margin-top: 8px; }
+    .home-weather { display: flex; align-items: center; gap: 18px; margin-top: 28px; cursor: pointer; background: none; border: none; color: inherit; font-family: inherit; text-align: left; padding: 0; }
+    .home-weather .ico { font-size: 4.2rem; line-height: 1; }
+    .home-weather .temp { font-size: 4rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    .home-weather .sub { font-size: 1.05rem; font-weight: 600; color: var(--text-secondary); margin-top: 6px; }
+    .home-photo { border-radius: 32px; background: var(--surface-soft) center / cover no-repeat; min-height: 440px; }
+    .home-photo-family { display: grid; grid-template-columns: repeat(2, auto); place-content: center; gap: 28px; position: relative; }
+    .home-photo-hint { position: absolute; bottom: 14px; left: 16px; right: 16px; text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .home-av { border-radius: 50%; object-fit: cover; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: #0D1220; font-weight: 800; }
+    .home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .home-cd { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 24px; padding: 20px 22px; cursor: pointer; box-shadow: var(--shadow-soft); color: var(--text-primary); font-family: inherit; text-align: left; }
+    .home-cd.hot { background: var(--accent-primary); color: var(--accent-ink); border-color: transparent; }
+    .home-cd .lbl { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
+    .home-cd.hot .lbl, .home-cd.hot .sub { color: var(--accent-ink); opacity: 0.8; }
+    .home-cd .big { font-size: 4.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-top: 6px; }
+    .home-cd .big small { font-size: 1.4rem; letter-spacing: 0; margin-left: 8px; }
+    .home-cd .mid { font-size: 1.5rem; font-weight: 800; line-height: 1.2; margin-top: 10px; overflow-wrap: anywhere; }
+    .home-cd .sub { font-size: 0.95rem; font-weight: 700; margin-top: 8px; color: var(--text-secondary); }
+    .home-section-title { font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 12px; }
+    .home-family { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .home-person { border: none; font-family: inherit; color: var(--text-primary); cursor: pointer; background: var(--card-bg); border-radius: 24px; padding: 22px 14px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; box-shadow: inset 0 -6px 0 var(--member), var(--shadow-soft); }
+    .home-person .nm { font-size: 1.5rem; font-weight: 800; margin-top: 6px; }
+    .home-person .nx { font-size: 0.92rem; font-weight: 600; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .home-person .ch { font-size: 0.92rem; font-weight: 800; color: var(--accent-text); }
+    .home-week { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 28px; padding: 22px; box-shadow: var(--shadow-card); }
+    .home-week-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .home-week-head .home-section-title { margin: 0; }
+    .home-week-head span { font-size: 0.95rem; font-weight: 700; color: var(--text-muted); }
+    .home-week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 8px; row-gap: 8px; }
+    .home-dayhead { text-align: center; font-size: 0.85rem; font-weight: 800; color: var(--text-muted); cursor: pointer; border: none; background: none; font-family: inherit; padding: 0; }
+    .home-dayhead b { display: block; font-size: 1.6rem; color: var(--text-primary); margin-top: 2px; }
+    .home-dayhead.today b { width: fit-content; margin: 2px auto 0; background: var(--accent-primary); color: var(--accent-ink); border-radius: 999px; padding: 0 12px; }
+    body.on-home .clock-pill, body.on-home .weather-strip { display: none; }
+    .home-bar { border: none; border-radius: 10px; padding: 7px 12px; font-family: inherit; font-size: 0.9rem; font-weight: 800; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; text-align: left; }
+    .home-col { background: var(--surface-soft); border-radius: 14px; padding: 6px; display: flex; flex-direction: column; gap: 6px; min-height: 320px; cursor: pointer; }
+    .home-col.today { box-shadow: inset 0 0 0 2px var(--accent-primary); }
+    .home-ev { display: block; width: 100%; box-sizing: border-box; background: var(--card-bg); border: none; border-left: 5px solid; border-radius: 10px; padding: 8px; text-align: left; font-family: inherit; color: var(--text-primary); font-size: 0.86rem; font-weight: 800; line-height: 1.25; cursor: pointer; overflow-wrap: anywhere; }
+    .home-ev .t { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 3px; }
+    .home-open, .home-more { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-align: center; padding-top: 6px; }
+    .home-daylist { display: flex; flex-direction: column; gap: 8px; }
+    .home-dayrow { background: var(--surface-soft); border-radius: 14px; padding: 10px 12px; cursor: pointer; }
+    .home-dayrow.today { box-shadow: inset 0 0 0 2px var(--accent-primary); }
+    .home-dayrow h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 6px; }
+    @media (max-width: 960px) {
+      .home-hero { grid-template-columns: minmax(0, 1fr) 300px; }
+      .home-photo { min-height: 360px; }
+    }
+    @media (max-width: 720px) {
+      .home-hero { grid-template-columns: 1fr; }
+      .home-photo { min-height: 240px; }
+      .home-photo-family { display: none; }
+      .home-clock { font-size: 4.6rem; }
+      .home-date { font-size: 1.3rem; }
+      .home-cards { grid-template-columns: 1fr; }
+      .home-family { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ===== Meals: dinners first + favorites (redesign step 3) ===== */
+    .meal-tonight { background: var(--accent-primary); color: var(--accent-ink); border-radius: 28px; padding: 26px 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; box-shadow: var(--shadow-card); }
+    .meal-tonight .lbl { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+    .meal-tonight h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-top: 6px; overflow-wrap: anywhere; }
+    .meal-tonight-btn { background: var(--accent-ink); color: var(--accent-primary); border: none; border-radius: 16px; padding: 14px 20px; font-family: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; min-height: 48px; }
+    .meal-week-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .meal-week-top h2 { font-size: 1.45rem; font-weight: 800; }
+    .bl-toggle { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; color: var(--text-secondary); cursor: pointer; min-height: 44px; }
+    .bl-toggle input { width: 22px; height: 22px; accent-color: #F5B54A; }
+    .dinner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .dinner-card { background: var(--surface-soft); border-radius: 20px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; cursor: pointer; border: 2px solid transparent; }
+    .dinner-card:hover { background: var(--surface-hover); }
+    .dinner-card:last-child { grid-column: 1 / -1; }
+    .dinner-card.past { opacity: 0.55; }
+    .dinner-card.today { border-color: var(--accent-primary); background: var(--card-solid); }
+    .dinner-grid.picking .dinner-card { border: 2px dashed var(--accent-primary); opacity: 1; }
+    .dinner-day { width: 58px; flex-shrink: 0; }
+    .dinner-day small { display: block; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); }
+    .dinner-day b { font-size: 1.6rem; font-weight: 800; }
+    .dinner-card.today .dinner-day small { color: var(--accent-text); }
+    .dinner-main { flex: 1; min-width: 0; }
+    .dinner-name { font-size: 1.15rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+    .dinner-name.empty { color: var(--text-muted); font-weight: 700; }
+    .dinner-bl { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+    .dinner-bl button { text-align: left; background: none; border: none; font-family: inherit; color: var(--text-secondary); font-size: 0.88rem; font-weight: 700; padding: 4px 0; cursor: pointer; }
+    .dinner-bl b { color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.05em; margin-right: 6px; }
+    .tonight-tag { font-size: 0.72rem; font-weight: 800; background: var(--accent-primary); color: var(--accent-ink); border-radius: 999px; padding: 3px 9px; white-space: nowrap; align-self: center; }
+    .dinner-cart { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--card-solid); color: var(--text-primary); cursor: pointer; font-size: 1rem; }
+    .fav-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .fav-chip { border: none; background: var(--surface-soft); color: var(--text-primary); border-radius: 999px; padding: 12px 18px; font-family: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; min-height: 46px; display: inline-flex; align-items: center; gap: 8px; }
+    .fav-chip.picked { background: var(--text-primary); color: var(--card-solid); }
+    .fav-chip.add { background: transparent; border: 2px dashed var(--border-strong); color: var(--text-secondary); }
+    .fav-chip .x { font-size: 0.85rem; opacity: 0.7; }
+    .fav-hint { font-size: 0.92rem; font-weight: 700; color: var(--accent-text); margin-top: 12px; }
+    @media (max-width: 720px) {
+      .dinner-grid { grid-template-columns: 1fr; }
+      .meal-tonight { padding: 20px; }
     }
   </style>
 </head>
@@ -2229,13 +2424,14 @@
         </div>
 
         <nav class="nav-tabs" aria-label="Primary Views">
-          <button class="nav-tab active" data-view="calendar" onclick="switchView('calendar')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+          <button class="nav-tab active" data-view="home" onclick="switchView('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></button>
+          <button class="nav-tab" data-view="calendar" onclick="switchView('calendar')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
           <button class="nav-tab" data-view="chores" onclick="switchView('chores')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Chores</span></button>
           <button class="nav-tab" data-view="meals" onclick="switchView('meals')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.3-3.5 3.8-3.5 7v3H17"/></svg><span>Meals</span></button>
           <button class="nav-tab" data-view="lists" onclick="switchView('lists')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Lists</span></button>
-          <button class="nav-tab" data-view="sync" onclick="switchView('sync')">
+          <button class="nav-tab" data-view="sync" onclick="switchView('sync')" aria-label="Settings" title="Settings">
             <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="sync-indicator-dot" id="navSyncDot"></span></span>
-            <span>Settings</span>
+            <span class="nav-label">Settings</span>
             <span class="sync-age-tag" id="navSyncAge">Local</span>
           </button>
         </nav>
@@ -2273,7 +2469,9 @@
 
   <main class="main-container">
     <!-- 1. CALENDAR VIEW -->
-    <section id="view-calendar" class="view-section active">
+    <section id="view-home" class="view-section active"></section>
+
+    <section id="view-calendar" class="view-section">
       <div class="filter-strip" id="filterStrip"></div>
       <div class="countdown-strip" id="countdownStrip" hidden></div>
       <div class="calendar-layout">
@@ -2341,7 +2539,7 @@
         <div class="agenda-header" style="margin-bottom: 4px; flex-wrap: wrap;">
           <div class="agenda-title">
             <h2>Allowance</h2>
-            <p id="allowanceCycleLabel">Week runs Monday – Sunday 11:59 PM</p>
+            <p id="allowanceCycleLabel">Stars are worth money until they’re spent or paid out</p>
           </div>
           <button class="today-btn" onclick="resetDailyChores()">Reset Today's Checkmarks</button>
         </div>
@@ -2364,39 +2562,48 @@
 
     <!-- 3. MEALS & GROCERY VIEW -->
     <section id="view-meals" class="view-section">
-      <div class="meals-layout">
-        <div class="glass-card">
-          <div class="agenda-header">
-            <div class="agenda-title">
-              <h2>Meal Plan</h2>
-              <p>Tap any slot to edit, or tap <strong>+ 🛒</strong> on Breakfast, Lunch, or Dinner to send it to groceries</p>
-            </div>
-          </div>
-          <div class="meal-week-nav">
-            <button class="icon-btn" onclick="changeMealWeek(-1)" aria-label="Previous week">‹</button>
-            <span class="meal-week-label" id="mealWeekLabel">This Week</span>
-            <button class="icon-btn" onclick="changeMealWeek(1)" aria-label="Next week">›</button>
-            <button class="today-btn" onclick="jumpMealWeekToToday()">This Week</button>
-            <button class="today-btn" onclick="copyPreviousWeekMeals()">📋 Copy Last Week</button>
-          </div>
-          <div id="mealPlanList"></div>
-        </div>
+      <div id="mealTonight"></div>
 
-        <div class="glass-card">
-          <div class="agenda-title" style="margin-bottom: 4px;">
-            <h2>Grocery List</h2>
-            <p>Tap items to check them off at the store</p>
+      <div class="glass-card" style="margin-bottom: 18px;">
+        <div class="meal-week-top">
+          <div class="meal-week-nav" style="margin: 0;">
+            <button class="icon-btn" onclick="changeMealWeek(-1)" aria-label="Previous week">‹</button>
+            <h2 id="mealWeekLabel">This Week</h2>
+            <button class="icon-btn" onclick="changeMealWeek(1)" aria-label="Next week">›</button>
           </div>
-          <div class="agenda-header" style="margin-bottom: 0; margin-top: 8px;">
-            <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);" id="groceryCountLabel">0 items</span>
-            <button class="today-btn" onclick="clearCheckedGroceries()">Clear Checked</button>
-          </div>
-          <div class="grocery-input-row">
-            <input type="text" id="groceryInput" class="text-input" placeholder="Add milk, fruit, CPR class snacks..." onkeydown="if(event.key==='Enter') addGroceryItem()" />
-            <button class="primary-btn" onclick="addGroceryItem()">Add</button>
-          </div>
-          <div id="groceryList"></div>
+          <label class="bl-toggle"><input type="checkbox" id="mealShowBL" onchange="setMealShowBL(this.checked)" /> Show breakfast &amp; lunch</label>
         </div>
+        <div id="mealPlanList" class="dinner-grid"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;">
+          <button class="today-btn" onclick="jumpMealWeekToToday()">This Week</button>
+          <button class="today-btn" onclick="copyPreviousWeekMeals()">📋 Copy Last Week</button>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-bottom: 18px;">
+        <div class="agenda-header" style="margin-bottom: 12px; flex-wrap: wrap;">
+          <div class="agenda-title">
+            <h2>Family Favorites</h2>
+            <p>Tap a favorite, then tap a day to put it on the menu</p>
+          </div>
+          <button class="today-btn" id="favManageBtn" onclick="toggleFavEdit()">Edit</button>
+        </div>
+        <div id="favoritesBox"></div>
+      </div>
+
+      <div class="glass-card">
+        <div class="agenda-header" style="margin-bottom: 0; flex-wrap: wrap;">
+          <div class="agenda-title">
+            <h2>Grocery List</h2>
+            <p id="groceryCountLabel">0 items</p>
+          </div>
+          <button class="today-btn" onclick="clearCheckedGroceries()">Clear Checked</button>
+        </div>
+        <div class="grocery-input-row">
+          <input type="text" id="groceryInput" class="text-input" placeholder="Add milk, fruit, CPR class snacks..." onkeydown="if(event.key==='Enter') addGroceryItem()" />
+          <button class="primary-btn" onclick="addGroceryItem()">Add</button>
+        </div>
+        <div id="groceryList"></div>
       </div>
     </section>
 
@@ -2473,14 +2680,14 @@
           </div>
           <div class="theme-switcher" aria-label="Backdrop Theme">
             <button class="theme-btn" data-theme-btn="auto" onclick="setThemeMode('auto')">🕒 Auto</button>
-            <button class="theme-btn active" data-theme-btn="morning" onclick="setThemeMode('morning')">🌤️ Morning Sky</button>
+            <button class="theme-btn active" data-theme-btn="morning" onclick="setThemeMode('morning')">☀️ Daytime</button>
             <button class="theme-btn" data-theme-btn="sunset" onclick="setThemeMode('sunset')">🌅 Sunset Glow</button>
-            <button class="theme-btn" data-theme-btn="b5" onclick="setThemeMode('b5')">🌌 B5 Twilight</button>
+            <button class="theme-btn" data-theme-btn="b5" onclick="setThemeMode('b5')">🌙 Evening</button>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
             <button class="today-btn" id="nightDimBtn" onclick="toggleNightDimManual()" title="Dim screen for nighttime display">🌙 Dim: Auto</button>
           </div>
-          <p class="settings-note" style="margin-top: 10px;">Auto switches Morning Sky → Sunset Glow (5 PM) → B5 Twilight (8 PM). Dim cycles Auto → On → Off.</p>
+          <p class="settings-note" style="margin-top: 10px;">Auto switches Daytime → Sunset Glow (5 PM) → Evening (8 PM). Dim cycles Auto → On → Off.</p>
         </div>
 
         <div class="glass-card">
@@ -2501,6 +2708,22 @@
             <input type="checkbox" id="trustDeviceToggle" onchange="setTrustDevice(this.checked)" />
             <span><strong>Don't ask for the PIN on this device</strong><br /><small>For parents' own phones. Leave it off on the fridge tablet.</small></span>
           </label>
+        </div>
+
+        <div class="glass-card">
+          <div class="agenda-title" style="margin-bottom: 12px;">
+            <h2>Start Fresh 🎉</h2>
+            <p>For launch day: everyone starts the new year at zero.</p>
+          </div>
+          <p class="settings-note"><strong>Resets:</strong> everyone's stars, allowance owed, payment history, the weekly star log and today's chore checkmarks.<br /><strong>Keeps:</strong> events, chores, rewards, meals, favorites, lists, groceries, photos, sync and your PIN.</p>
+          <label class="trust-row" style="margin-top: 12px;">
+            <input type="checkbox" id="freshRemoveSamples" />
+            <span><strong>Also remove the sample events and grocery items</strong><br /><small id="freshSampleNote">The demo entries the Hub started with.</small></span>
+          </label>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            <button class="primary-btn" onclick="startFresh()">Start Fresh</button>
+          </div>
+          <p class="settings-note" style="margin-top: 10px;">A backup file downloads first, and this device also keeps a copy, just in case.</p>
         </div>
 
         <div class="glass-card">
@@ -3267,6 +3490,10 @@
             .map(i => ({ id: String(i.id), text: toStr(i.text), checked: Boolean(i.checked) }))
         }));
 
+      out.favorites = toList(src.favorites)
+        .filter(f => SAFE_ID_RE.test(String(f.id)) && toStr(f.text).trim())
+        .map(f => ({ id: String(f.id), text: toStr(f.text).trim() }));
+
       out.stars = {};
       MEMBER_IDS.forEach(mId => {
         out.stars[mId] = Math.max(0, toNum(src.stars?.[mId], 0));
@@ -3308,6 +3535,10 @@
         });
       });
 
+      out.cashouts = toList(src.cashouts)
+        .filter(c => SAFE_ID_RE.test(String(c.id)) && ALLOWANCE_KIDS.includes(c.kid) && DATE_KEY_RE.test(String(c.paidOn)))
+        .map(c => ({ id: String(c.id), kid: c.kid, stars: Math.max(0, toNum(c.stars, 0)), amount: Math.max(0, toNum(c.amount, 0)), paidOn: String(c.paidOn) }));
+
       out.settings = {};
       const pinHash = String(src.settings?.pinHash || '');
       const pinSalt = String(src.settings?.pinSalt || '');
@@ -3334,6 +3565,7 @@
         activeFilter: validFilters.includes(parsed.activeFilter) ? parsed.activeFilter : 'all',
         calView: ['month', 'week', 'day'].includes(parsed.calView) ? parsed.calView : 'month',
         photoIdleMinutes: Math.max(0, toNum(parsed.photoIdleMinutes, 0)),
+        mealShowBL: parsed.mealShowBL === true,
         trustedPinHash: typeof parsed.trustedPinHash === 'string' ? parsed.trustedPinHash : '',
         ...normalizeShared(src)
       };
@@ -3426,6 +3658,8 @@
       Object.keys(s.chores || {}).forEach(mId => putList(s.chores[mId], `chores/${mId}`));
       putList(s.rewards, 'rewards');
       putList(s.groceries, 'groceries');
+      putList(s.favorites, 'favorites');
+      putList(s.cashouts, 'cashouts');
       Object.keys(s.meals || {}).forEach(wk => Object.keys(s.meals[wk] || {}).forEach(day => {
         Object.keys(s.meals[wk][day] || {}).forEach(slot => {
           out[`meals/${wk}/${day}/${slot}`] = stableStringify(s.meals[wk][day][slot] ?? '');
@@ -3617,6 +3851,7 @@
     }
 
     function renderAllViews() {
+      renderHome();
       renderFilters();
       renderEventViews();
       renderChores();
@@ -3851,6 +4086,11 @@
       });
       document.getElementById('brandMonth').textContent = now.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
       document.getElementById('brandDay').textContent = now.getDate();
+      updateHomeClock(now);
+      if (currentView !== 'home' && !photoModeActive && Date.now() - lastInteractionAt > HOME_RETURN_MS &&
+          !document.querySelector('.modal-backdrop.open')) {
+        switchView('home');
+      }
 
       if (formatDateKey(now) !== todayKey) {
         handleDayRollover(now);
@@ -3935,6 +4175,8 @@
         document.getElementById('wTomorrowLabel').textContent = `${tomDayName} • ${tomInfo.label}`;
         document.getElementById('wTomorrowTemp').textContent = `H:${tomHi}° L:${tomLo}°`;
 
+        weatherNow = { icon: todayInfo.icon, label: todayInfo.label, code: data.current.weather_code, temp: currTemp, hi: todayHi, lo: todayLo, tomDay: tomDayName, tomLabel: tomInfo.label, tomHi, tomLo };
+        renderHome();
         if (manual) showToast('Updated Raeford, NC weather');
       } catch (err) {
         if (manual) showToast('Using offline Raeford weather');
@@ -3942,7 +4184,10 @@
     }
 
     /* Navigation Tabs */
+    let currentView = 'home';
     function switchView(viewId) {
+      currentView = viewId;
+      document.body.classList.toggle('on-home', viewId === 'home');
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-view') === viewId);
       });
@@ -3957,9 +4202,12 @@
         refreshSyncBadges();
         renderPinSettings();
         renderFamilyPhotoSettings();
+        renderFreshNote();
       }
       if (viewId === 'lists') renderLists();
       if (viewId === 'calendar') renderCalendar();
+      if (viewId === 'home') renderHome();
+      window.scrollTo(0, 0);
     }
 
     /* Filter Pills */
@@ -4152,6 +4400,7 @@
     }
 
     function renderEventViews() {
+      renderHome();
       renderCalendar();
       renderAgenda();
       renderUpcoming();
@@ -4453,7 +4702,9 @@
       const items = getFilteredEvents(selectedDateKey);
 
       if (!items.length) {
-        list.innerHTML = `<div class="empty-state">No events scheduled for this filter. Tap <strong>+ Add Event</strong> or switch to <strong>All Family</strong>.</div>`;
+        list.innerHTML = state.activeFilter === 'all'
+          ? `<div class="empty-state">Nothing on the calendar ${isToday ? 'today' : 'this day'}. Tap <strong>+ Add Event</strong> to add something.</div>`
+          : `<div class="empty-state">Nothing ${isToday ? 'today' : 'this day'} for this filter. Tap <strong>All</strong> to see the whole family.</div>`;
         return;
       }
 
@@ -4884,45 +5135,91 @@
         </div>`;
     }
 
+    /* One star pool per kid: stars are worth money until they're spent on rewards or paid out */
+    function allowanceOwed(kid) {
+      return (state.stars[kid] || 0) * (ALLOWANCE_RATES[kid] || 0);
+    }
+
+    function payAllowance(kid) {
+      if (!parentGate(() => payAllowance(kid))) return;
+      const stars = state.stars[kid] || 0;
+      const amount = allowanceOwed(kid);
+      const name = MEMBERS.find(m => m.id === kid)?.name || kid;
+      if (!amount) return showToast(`${name} has nothing owed right now`);
+      if (!confirm(`Pay ${name} $${amount} for ${stars} stars?\n\nTheir stars go back to 0.`)) return;
+      state.cashouts = state.cashouts || [];
+      state.cashouts.push({ id: newId('pay'), kid, stars, amount, paidOn: todayKey });
+      state.stars[kid] = 0;
+      saveState();
+      renderChores();
+      showToast(`Paid ${name} $${amount}`);
+    }
+
+    function undoLastPayment(kid) {
+      if (!parentGate(() => undoLastPayment(kid))) return;
+      const mine = (state.cashouts || []).filter(c => c.kid === kid);
+      const last = mine[mine.length - 1];
+      if (!last) return;
+      if (!confirm(`Undo the $${last.amount} payment from ${formatShortDateKey(last.paidOn)}?\n\nThe ${last.stars} stars go back on their balance.`)) return;
+      state.cashouts = state.cashouts.filter(c => c.id !== last.id);
+      state.stars[kid] = (state.stars[kid] || 0) + last.stars;
+      saveState();
+      renderChores();
+      showToast('Payment undone');
+    }
+
     function renderAllowanceCards() {
       const cycleEl = document.getElementById('allowanceCycleLabel');
-      if (cycleEl) cycleEl.textContent = `This week: ${weekRangeLabel(getAllowanceWeekKey(new Date()))} • closes Sunday 11:59 PM`;
+      if (cycleEl) cycleEl.textContent = 'Stars are worth money until they’re spent in the Rewards Shop or paid out';
 
       const container = document.getElementById('allowanceCards');
       if (!container) return;
       const thisWeek = getAllowanceWeekKey(new Date());
-      const lastWeek = addDaysToKey(thisWeek, -7);
 
       container.innerHTML = ALLOWANCE_KIDS.map(kid => {
         const member = MEMBERS.find(m => m.id === kid);
         const rate = ALLOWANCE_RATES[kid];
-        const todayStars = getStarLogValue(todayKey, kid);
+        const stars = state.stars[kid] || 0;
+        const owed = allowanceOwed(kid);
         const weekStars = getWeekStarsForWeek(kid, thisWeek);
-        const history = [];
-        for (let w = 2; w <= 7; w++) history.push(addDaysToKey(thisWeek, -7 * w));
-        const historyRows = history.filter(wk => getWeekStarsForWeek(kid, wk) > 0 || getPayout(wk, kid));
-        const unpaidOlder = historyRows.filter(wk => !getPayout(wk, kid) && getWeekStarsForWeek(kid, wk) > 0).length;
+        const history = (state.cashouts || []).filter(c => c.kid === kid).slice().reverse();
+        const totalPaid = history.reduce((n, c) => n + c.amount, 0);
 
         return `
           <div class="allowance-kid-card" style="border-left: 4px solid ${member.color};">
             <div class="allowance-top">
-              <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:1rem;">
+              <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.1rem;">
                 ${renderAvatarHTML(member, 'member-avatar-lg')}
                 <div>
                   <div>${member.name}</div>
-                  <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">$${rate} per star • ${todayStars}⭐ today</div>
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">$${rate} per star • ${weekStars}⭐ earned this week</div>
                 </div>
               </div>
               <div style="text-align:right;">
-                <div class="allowance-amount">$${weekStars * rate}</div>
-                <div class="payout-sub">this week so far</div>
+                <div class="allowance-amount">$${owed}</div>
+                <div class="payout-sub">owed now • ${stars}⭐</div>
               </div>
             </div>
-            ${renderPayoutLine(kid, lastWeek, 'Last week')}
-            ${historyRows.length ? `
+            <div class="payout-line">
+              <div>
+                <div class="payout-label">Total owed</div>
+                <div class="payout-sub">${stars} stars × $${rate}${totalPaid ? ` • $${totalPaid} paid so far` : ''}</div>
+              </div>
+              <div class="payout-status">${owed > 0
+                ? `<button class="pay-btn" onclick="payAllowance('${kid}')">Pay $${owed}</button>`
+                : `<span class="paid-badge muted">Nothing owed</span>`}</div>
+            </div>
+            ${history.length ? `
               <details class="payout-history">
-                <summary>Earlier weeks${unpaidOlder ? ` <span class="unpaid-dot">${unpaidOlder} unpaid</span>` : ''}</summary>
-                ${historyRows.map(wk => renderPayoutLine(kid, wk, weekRangeLabel(wk).split(' – ')[0] + ' week')).join('')}
+                <summary>Payment history (${history.length})</summary>
+                ${history.slice(0, 12).map((c, i) => `
+                  <div class="payout-line">
+                    <div>
+                      <div class="payout-label">$${c.amount}</div>
+                      <div class="payout-sub">${formatShortDateKey(c.paidOn)} • ${c.stars} stars</div>
+                    </div>
+                    ${i === 0 ? `<button class="link-btn" onclick="undoLastPayment('${kid}')">Undo</button>` : ''}
+                  </div>`).join('')}
               </details>` : ''}
           </div>
         `;
@@ -4997,6 +5294,7 @@
     function renderChores() {
       renderAllowanceCards();
       renderFocusPanel();
+      renderHome();
 
       const grid = document.getElementById('choresGrid');
       const order = ['jordyn', 'jazlyn', 'joseph', 'monica'];
@@ -5270,7 +5568,7 @@
       const memberName = MEMBERS.find(m => m.id === memberId).name;
       if (!wasDone) {
         const rate = ALLOWANCE_RATES[memberId];
-        const bonusNote = rate ? ` (+$${chore.stars * rate} weekly allowance)` : '';
+        const bonusNote = rate ? ` (+$${chore.stars * rate} allowance)` : '';
         showToast(`+${chore.stars} stars for ${memberName}${bonusNote}!`);
       }
     }
@@ -5286,7 +5584,7 @@
       });
       saveState();
       renderChores();
-      showToast('Daily checkmarks reset (weekly allowance kept)');
+      showToast('Daily checkmarks reset (stars and allowance kept)');
     }
 
     function redeemReward(memberId, rewardId) {
@@ -5300,10 +5598,16 @@
         showToast(`${m.name} needs ${cost - (state.stars[memberId] || 0)} more stars`);
         return;
       }
+      const rate = ALLOWANCE_RATES[memberId];
+      if (rate && !confirm(`${m.name}: spend ${cost} stars on "${title}"?
+
+That's $${cost * rate} less allowance owed.`)) return;
       state.stars[memberId] -= cost;
       saveState();
       renderChores();
-      showToast(`${m.name} redeemed ${title}!`);
+      showToast(rate
+        ? `${m.name} redeemed ${title} (now owed $${allowanceOwed(memberId)})`
+        : `${m.name} redeemed ${title}!`);
     }
 
     /* ---------- Parent PIN (shared by every family device) ---------- */
@@ -5519,52 +5823,120 @@
       showToast('Copied last week’s meals');
     }
 
-    function renderMealsAndGrocery() {
-      const slotLabels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
+    let pickedFavId = null;
+    let favEditMode = false;
+
+    function setMealShowBL(on) {
+      state.mealShowBL = Boolean(on);
+      saveLocalOnly();
+      renderMealsAndGrocery();
+    }
+
+    function mealWeekRelLabel(weekKey) {
       const thisWeek = getAllowanceWeekKey(new Date());
-      const weekStart = dateFromKey(mealWeekKey);
-      const weekEnd = dateFromKey(addDaysToKey(mealWeekKey, 6));
-      const labelEl = document.getElementById('mealWeekLabel');
-      if (labelEl) {
-        const range = `${weekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${weekEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
-        const rel = mealWeekKey === thisWeek ? 'This Week' : (mealWeekKey === addDaysToKey(thisWeek, 7) ? 'Next Week' : (mealWeekKey === addDaysToKey(thisWeek, -7) ? 'Last Week' : ''));
-        labelEl.textContent = rel ? `${rel} • ${range}` : range;
+      if (weekKey === thisWeek) return "This Week's Dinners";
+      if (weekKey === addDaysToKey(thisWeek, 7)) return "Next Week's Dinners";
+      if (weekKey === addDaysToKey(thisWeek, -7)) return "Last Week's Dinners";
+      return 'Dinners';
+    }
+
+    /* Favorites the family saved, or recent dinners as suggestions until they save some */
+    function getFavoriteChoices() {
+      if ((state.favorites || []).length) return { saved: true, list: state.favorites };
+      const seen = new Set();
+      const list = [];
+      Object.keys(state.meals || {}).sort().reverse().forEach(wk => MEAL_DAYS.forEach(d => {
+        const t = state.meals[wk]?.[d]?.D;
+        if (t && !seen.has(t.toLowerCase()) && list.length < 8) {
+          seen.add(t.toLowerCase());
+          list.push({ id: `recent-${list.length}`, text: t });
+        }
+      }));
+      return { saved: false, list };
+    }
+
+    function renderMealsAndGrocery() {
+      renderHome();
+      const labels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
+      const now = new Date();
+      const thisWeek = getAllowanceWeekKey(now);
+      const todayDay = MEAL_DAYS[(now.getDay() + 6) % 7];
+
+      /* Tonight banner */
+      const tonightBox = document.getElementById('mealTonight');
+      if (tonightBox) {
+        const dinner = getMeal(thisWeek, todayDay, 'D');
+        const evening = now.getHours() >= 15;
+        tonightBox.innerHTML = `<section class="meal-tonight">
+          <div>
+            <div class="lbl">${evening ? "Tonight's dinner" : "Today's dinner"} · ${now.toLocaleDateString('en-US', { weekday: 'long' })}</div>
+            <h2>${dinner ? escapeHtml(dinner) : 'Not planned yet'}</h2>
+          </div>
+          ${dinner
+            ? `<button class="meal-tonight-btn" onclick="addMealToGrocery('${thisWeek}', '${todayDay}', 'D')">🛒 To groceries</button>`
+            : `<button class="meal-tonight-btn" onclick="editMealAt('${thisWeek}', '${todayDay}', 'D')">Plan tonight</button>`}
+        </section>`;
       }
 
-      document.getElementById('mealPlanList').innerHTML = MEAL_DAYS.map((day, i) => {
-        const dayKey = addDaysToKey(mealWeekKey, i);
-        const slotsHtml = MEAL_SLOTS.map(slot => {
-          const val = getMeal(mealWeekKey, day, slot);
-          return `
-            <div class="meal-slot" onclick="editMeal('${day}', '${slot}')">
-              <div class="meal-slot-text">
-                <small>${slotLabels[slot]}</small>
-                ${escapeHtml(val) || '—'}
-              </div>
-              <button
-                type="button"
-                class="meal-slot-cart-btn"
-                title="Add ${day} ${slotLabels[slot]} to Grocery List"
-                onclick="event.stopPropagation(); sendSpecificMealToGrocery('${day}', '${slot}')"
-              >+ 🛒</button>
-            </div>
-          `;
-        }).join('');
+      /* Week of dinner cards */
+      const labelEl = document.getElementById('mealWeekLabel');
+      if (labelEl) {
+        const a = dateFromKey(mealWeekKey);
+        const b = dateFromKey(addDaysToKey(mealWeekKey, 6));
+        const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        labelEl.innerHTML = `${mealWeekRelLabel(mealWeekKey)} <span style="font-size:0.95rem; font-weight:700; color:var(--text-muted); margin-left:6px;">${fmt(a)} – ${fmt(b)}</span>`;
+      }
+      const blBox = document.getElementById('mealShowBL');
+      if (blBox) blBox.checked = Boolean(state.mealShowBL);
 
-        return `
-          <div class="meal-day-row ${dayKey === todayKey ? 'today' : ''}">
-            <strong class="meal-day-label">${day}<small>${dateFromKey(dayKey).getMonth() + 1}/${dateFromKey(dayKey).getDate()}</small></strong>
-            ${slotsHtml}
+      const grid = document.getElementById('mealPlanList');
+      grid.classList.toggle('picking', Boolean(pickedFavId));
+      grid.innerHTML = MEAL_DAYS.map((day, i) => {
+        const dayKey = addDaysToKey(mealWeekKey, i);
+        const d = dateFromKey(dayKey);
+        const dinner = getMeal(mealWeekKey, day, 'D');
+        const isToday = dayKey === todayKey;
+        const isPast = dayKey < todayKey;
+        const bl = state.mealShowBL ? `<div class="dinner-bl">${['B', 'L'].map(slot => {
+          const v = getMeal(mealWeekKey, day, slot);
+          return `<button onclick="event.stopPropagation(); editMeal('${day}', '${slot}')"><b>${labels[slot].toUpperCase()}</b>${v ? escapeHtml(v) : '—'}</button>`;
+        }).join('')}</div>` : '';
+        return `<div class="dinner-card ${isToday ? 'today' : ''} ${isPast ? 'past' : ''}" role="button" tabindex="0" onclick="onDinnerCardTap('${day}')">
+          <div class="dinner-day"><small>${day.toUpperCase()}</small><b>${d.getDate()}</b></div>
+          <div class="dinner-main">
+            <div class="dinner-name ${dinner ? '' : 'empty'}">${dinner ? escapeHtml(dinner) : (pickedFavId ? 'Tap to add here' : 'Tap to plan')}</div>
+            ${bl}
           </div>
-        `;
+          ${isToday ? '<span class="tonight-tag">TONIGHT</span>' : ''}
+          ${dinner ? `<button class="dinner-cart" title="Add to grocery list" aria-label="Add ${day} dinner to grocery list" onclick="event.stopPropagation(); addMealToGrocery('${mealWeekKey}', '${day}', 'D')">🛒</button>` : ''}
+        </div>`;
       }).join('');
 
+      /* Favorites */
+      const favBox = document.getElementById('favoritesBox');
+      if (favBox) {
+        const { saved, list } = getFavoriteChoices();
+        const picked = list.find(f => f.id === pickedFavId);
+        document.getElementById('favManageBtn').hidden = !saved;
+        document.getElementById('favManageBtn').textContent = favEditMode ? 'Done' : 'Edit';
+        favBox.innerHTML = `
+          ${!saved && list.length ? '<p class="settings-note" style="margin-bottom:10px;">Recent dinners. Tap ☆ Save to keep one as a favorite.</p>' : ''}
+          <div class="fav-row">
+            ${list.map(f => saved
+              ? `<button class="fav-chip ${f.id === pickedFavId ? 'picked' : ''}" onclick="${favEditMode ? `removeFavorite('${f.id}')` : `pickFavorite('${f.id}')`}">${escapeHtml(f.text)}${favEditMode ? '<span class="x">✕</span>' : ''}</button>`
+              : `<span style="display:inline-flex; gap:4px;"><button class="fav-chip ${f.id === pickedFavId ? 'picked' : ''}" onclick="pickFavorite('${f.id}')">${escapeHtml(f.text)}</button><button class="fav-chip add" onclick="saveFavoriteText(${escapeHtml(JSON.stringify(f.text))})" title="Save as favorite">☆ Save</button></span>`
+            ).join('')}
+            <button class="fav-chip add" onclick="addFavorite()">+ Add favorite</button>
+          </div>
+          ${picked ? `<div class="fav-hint">${escapeHtml(picked.text)} selected. Tap a day above to put it there, or tap it again to cancel.</div>` : ''}`;
+      }
+
+      /* Grocery list */
       const countEl = document.getElementById('groceryCountLabel');
       if (countEl) {
         const remaining = state.groceries.filter(g => !g.checked).length;
-        countEl.textContent = `${remaining} remaining • ${state.groceries.length} total`;
+        countEl.textContent = `${remaining} left • ${state.groceries.length} total • tap items to check them off`;
       }
-
       document.getElementById('groceryList').innerHTML = state.groceries.map(item => `
         <div class="chore-item ${item.checked ? 'done' : ''}" onclick="toggleGrocery('${item.id}')">
           <div class="chore-left">
@@ -5573,37 +5945,87 @@
           </div>
           <button class="mini-action-btn" onclick="event.stopPropagation(); deleteGrocery('${item.id}')">✕</button>
         </div>
-      `).join('');
+      `).join('') || '<div class="wk-empty" style="padding:6px 2px;">Grocery list is empty.</div>';
+    }
+
+    function pickFavorite(id) {
+      pickedFavId = pickedFavId === id ? null : id;
+      renderMealsAndGrocery();
+    }
+
+    function onDinnerCardTap(day) {
+      if (!pickedFavId) return editMeal(day, 'D');
+      const fav = getFavoriteChoices().list.find(f => f.id === pickedFavId);
+      if (!fav) { pickedFavId = null; return renderMealsAndGrocery(); }
+      if (!parentGate(() => onDinnerCardTap(day))) return;
+      setMeal(mealWeekKey, day, 'D', fav.text);
+      pickedFavId = null;
+      saveState();
+      renderMealsAndGrocery();
+      renderAgenda();
+      showToast(`${fav.text} is on the menu for ${day}`);
+    }
+
+    function saveFavoriteText(text) {
+      if (!parentGate(() => saveFavoriteText(text))) return;
+      const t = String(text || '').trim();
+      if (!t) return;
+      state.favorites = state.favorites || [];
+      if (state.favorites.some(f => f.text.toLowerCase() === t.toLowerCase())) return showToast('Already a favorite');
+      state.favorites.push({ id: newId('f'), text: t });
+      pickedFavId = null;
+      saveState();
+      renderMealsAndGrocery();
+      showToast(`Saved "${t}" as a favorite`);
+    }
+
+    function addFavorite() {
+      if (!parentGate(() => addFavorite())) return;
+      const t = (prompt('Favorite meal name:') || '').trim();
+      if (t) saveFavoriteText(t);
+    }
+
+    function removeFavorite(id) {
+      if (!parentGate(() => removeFavorite(id))) return;
+      state.favorites = (state.favorites || []).filter(f => f.id !== id);
+      saveState();
+      renderMealsAndGrocery();
+    }
+
+    function toggleFavEdit() {
+      favEditMode = !favEditMode;
+      pickedFavId = null;
+      renderMealsAndGrocery();
+    }
+
+    function addMealToGrocery(weekKey, day, slot) {
+      const labels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
+      const mealText = getMeal(weekKey, day, slot).trim();
+      if (!mealText) return showToast(`No ${day} ${labels[slot]} set yet`);
+      state.groceries.unshift({ id: newId('g'), text: `${mealText} (${day} ${labels[slot]})`, checked: false });
+      saveState();
+      renderMealsAndGrocery();
+      showToast(`Added "${mealText}" to the grocery list`);
     }
 
     function sendSpecificMealToGrocery(day, slot) {
-      const slotLabels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
-      const mealText = getMeal(mealWeekKey, day, slot).trim();
-      if (!mealText) {
-        showToast(`No ${day} ${slotLabels[slot]} set yet`);
-        return;
-      }
-      state.groceries.unshift({
-        id: newId('g'),
-        text: `${mealText} (${day} ${slotLabels[slot]})`,
-        checked: false
-      });
-      saveState();
-      renderMealsAndGrocery();
-      showToast(`Added "${mealText}" to Grocery List`);
+      addMealToGrocery(mealWeekKey, day, slot);
     }
 
-    function editMeal(day, slot) {
-      if (!parentGate(() => editMeal(day, slot))) return;
+    function editMealAt(weekKey, day, slot) {
+      if (!parentGate(() => editMealAt(weekKey, day, slot))) return;
       const labels = { B: 'Breakfast', L: 'Lunch', D: 'Dinner' };
-      const current = getMeal(mealWeekKey, day, slot);
-      const updated = prompt(`${day} ${labels[slot]}:`, current);
+      const updated = prompt(`${day} ${labels[slot]}:`, getMeal(weekKey, day, slot));
       if (updated !== null) {
-        setMeal(mealWeekKey, day, slot, updated);
+        setMeal(weekKey, day, slot, updated);
         saveState();
         renderMealsAndGrocery();
         renderAgenda();
       }
+    }
+
+    function editMeal(day, slot) {
+      editMealAt(mealWeekKey, day, slot);
     }
 
     function addGroceryItem() {
@@ -6036,6 +6458,194 @@
       el.innerHTML = f === 'all' ? renderFamilyToday() : (f === 'cpr' ? renderCprFocus() : renderMemberFocus(f));
     }
 
+
+    /* ---------- Home screen ---------- */
+    const HOME_RETURN_MS = 10 * 60 * 1000;
+    let weatherNow = null;
+    let homePhotoIdx = 0;
+
+    function homeGreeting(h) {
+      return h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+    }
+
+    function updateHomeClock(now = new Date()) {
+      const c = document.getElementById('homeClock');
+      if (!c) return;
+      const h = now.getHours();
+      c.innerHTML = `${h % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}<small>${h >= 12 ? 'PM' : 'AM'}</small>`;
+      const g = document.getElementById('homeGreeting');
+      if (g) g.textContent = `${homeGreeting(h)}, Fields family`;
+    }
+
+    function homeAvatar(m, px) {
+      const ring = `box-shadow: 0 0 0 3px var(--card-bg), 0 0 0 6px ${m.color};`;
+      if (m.avatar) return `<img src="${m.avatar}" alt="" class="home-av" style="width:${px}px; height:${px}px; ${ring}" />`;
+      return `<span class="home-av" style="width:${px}px; height:${px}px; background:${m.color}; font-size:${Math.round(px * 0.42)}px; ${ring}">${m.name[0]}</span>`;
+    }
+
+    function homeOpenDay(key) {
+      switchView('calendar');
+      selectDate(key);
+    }
+
+    function homeOpenPerson(mId) {
+      switchView('calendar');
+      setFilter(mId);
+      setTimeout(() => document.getElementById('focusPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+
+    function homeWeatherHtml() {
+      const w = weatherNow;
+      if (!w) return '';
+      const night = new Date().getHours() >= 18 || new Date().getHours() < 6;
+      const icon = night && w.code <= 2 ? '🌙' : w.icon;
+      return `<button class="home-weather" onclick="fetchRaefordWeather(true)" title="Tap to refresh the weather">
+        <span class="ico" aria-hidden="true">${icon}</span>
+        <span><span class="temp">${w.temp}°</span>
+          <span class="sub" style="display:block;">${escapeHtml(w.label)} · Raeford · H ${w.hi}° L ${w.lo}°</span>
+          <span class="sub" style="display:block; margin-top:2px;">${escapeHtml(w.tomDay)}: ${escapeHtml(w.tomLabel)}, ${w.tomHi}° / ${w.tomLo}°</span></span>
+      </button>`;
+    }
+
+    /* A timed event today whose end (or start + 1 hour) has passed */
+    function homeEventIsOver(ev) {
+      if (ev.date !== todayKey || getEventEndKey(ev) !== todayKey || ev.allDay || !ev.startTime) return false;
+      const now = new Date();
+      const end = ev.endTime ? timeToMinutes(ev.endTime) : timeToMinutes(ev.startTime) + 60;
+      return end < now.getHours() * 60 + now.getMinutes();
+    }
+
+    function homeCardsHtml() {
+      const cards = [];
+      const used = new Set();
+      getCountdownItems(2).forEach(ev => {
+        used.add(ev.id);
+        const cd = describeCountdown(ev);
+        const lists = getLinkedLists(ev.id);
+        const left = lists.reduce((n, l) => n + l.items.filter(i => !i.checked).length, 0);
+        const listNote = lists.length ? ` · ${left ? `${left} left on the list` : 'list done ✓'}` : '';
+        const big = cd.num === '🎉'
+          ? `<div class="mid">${escapeHtml(cd.unit)}</div>`
+          : `<div class="big">${cd.num}<small>${cd.num === '1' ? 'day' : 'days'}</small></div>`;
+        cards.push(`<button class="home-cd ${cards.length === 0 ? 'hot' : ''}" onclick="homeOpenDay('${ev.date < todayKey ? todayKey : ev.date}')">
+          <div class="lbl">${escapeHtml(ev.title)}</div>${big}
+          <div class="sub">${formatShortDateKey(ev.date)}${escapeHtml(listNote)}</div></button>`);
+      });
+      if (cards.length < 2) {
+        getEventsInRange(todayKey, addDaysToKey(todayKey, 21), true)
+          .filter(ev => !ev.isHoliday && !used.has(ev.id) && getEventEndKey(ev) >= todayKey && !homeEventIsOver(ev))
+          .slice(0, 2 - cards.length)
+          .forEach(ev => {
+            used.add(ev.id);
+            cards.push(`<button class="home-cd" onclick="homeOpenDay('${ev.date < todayKey ? todayKey : ev.date}')">
+              <div class="lbl">Next up</div><div class="mid">${escapeHtml(ev.title)}</div>
+              <div class="sub">${ev.date <= todayKey ? 'Today' : formatShortDateKey(ev.date)} · ${escapeHtml(formatEventTime(ev))}</div></button>`);
+          });
+      }
+      while (cards.length < 2) {
+        cards.push(`<div class="home-cd"><div class="lbl">Countdowns</div><div class="mid">Nothing coming up</div>
+          <div class="sub">Check ⏳ Countdown on an event to show it here</div></div>`);
+      }
+      const dinner = getMealForDate(todayKey, 'D');
+      cards.push(`<button class="home-cd" onclick="switchView('meals')">
+        <div class="lbl">🍽️ ${new Date().getHours() >= 15 ? 'Tonight' : 'Dinner today'}</div>
+        <div class="mid">${dinner ? escapeHtml(dinner) : 'Not planned yet'}</div>
+        ${dinner ? '' : '<div class="sub">Tap to plan dinner</div>'}</button>`);
+      return cards.join('');
+    }
+
+    function homeFamilyHtml() {
+      const todays = getEventsByDay(todayKey, todayKey, true)[todayKey] || [];
+      const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+      return MEMBERS.map(m => {
+        const mine = todays.filter(ev => (ev.members || []).includes(m.id));
+        const next = mine.find(ev => ev.allDay || !ev.startTime || (ev.endTime ? timeToMinutes(ev.endTime) : timeToMinutes(ev.startTime) + 60) >= nowMin);
+        const chores = getChoresForMember(m.id).filter(({ chore }) => choreScheduledOn(chore, todayKey));
+        const done = chores.filter(({ chore }) => isChoreDoneToday(chore)).length;
+        return `<button class="home-person" style="--member:${m.color};" onclick="homeOpenPerson('${m.id}')">
+          ${homeAvatar(m, 104)}
+          <span class="nm">${m.name}</span>
+          <span class="nx">${next ? `${escapeHtml(formatEventTime(next))} · ${escapeHtml(next.title)}` : 'Nothing else today'}</span>
+          <span class="ch">${chores.length ? `${done} of ${chores.length} chores done` : 'No chores today'}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function homeWeekHtml() {
+      const days = Array.from({ length: 7 }, (_, i) => addDaysToKey(todayKey, i));
+      const all = getEventsInRange(days[0], days[6], true);
+      const multi = all.filter(ev => getEventEndKey(ev) !== ev.date);
+      const byDay = getEventsByDay(days[0], days[6], true);
+      const evButton = (ev, key) => `<button class="home-ev" style="border-left-color:${getEventColorsList(ev)[0]};" onclick="event.stopPropagation(); homeOpenDay('${key}')">
+        <span class="t">${escapeHtml(formatEventTime(ev))}</span>${escapeHtml(ev.title)}</button>`;
+      const label = `${formatShortDateKey(days[0]).replace(/^\w+, /, '')} – ${formatShortDateKey(days[6]).replace(/^\w+, /, '')}`;
+
+      if (window.matchMedia('(max-width: 720px)').matches) {
+        return `<div class="home-week-head"><h2 class="home-section-title">Next 7 Days</h2><span>${label}</span></div>
+          <div class="home-daylist">${days.map(key => {
+            const evs = byDay[key] || [];
+            return `<div class="home-dayrow ${key === todayKey ? 'today' : ''}" onclick="homeOpenDay('${key}')">
+              <h4>${key === todayKey ? 'Today' : formatShortDateKey(key)}</h4>
+              ${evs.length ? evs.slice(0, 4).map(ev => evButton(ev, key)).join('<div style="height:6px"></div>') : '<div class="home-open" style="text-align:left; padding:0;">Open</div>'}
+            </div>`;
+          }).join('')}</div>`;
+      }
+
+      const bars = multi.slice(0, 3).map((ev, i) => {
+        const s = Math.max(0, daysBetweenKeys(days[0], ev.date));
+        const e = Math.min(6, daysBetweenKeys(days[0], getEventEndKey(ev)));
+        const thru = getEventEndKey(ev) > days[6] ? ` · through ${formatShortDateKey(getEventEndKey(ev)).replace(/^\w+, /, '')}` : '';
+        return `<button class="home-bar" style="grid-column:${s + 1} / ${e + 2}; grid-row:${i + 2}; background:${buildEventPillBackground(ev)};" onclick="homeOpenDay('${days[s]}')">${escapeHtml(ev.title)}${escapeHtml(thru)}</button>`;
+      }).join('');
+      const colRow = 2 + Math.min(multi.length, 3);
+      const heads = days.map(key => {
+        const d = dateFromKey(key);
+        return `<button class="home-dayhead ${key === todayKey ? 'today' : ''}" style="grid-row:1;" onclick="homeOpenDay('${key}')">${key === todayKey ? 'TODAY' : d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}<b>${d.getDate()}</b></button>`;
+      }).join('');
+      const cols = days.map((key, i) => {
+        const evs = (byDay[key] || []).filter(ev => getEventEndKey(ev) === ev.date || !multi.slice(0, 3).includes(ev));
+        const singles = evs.filter(ev => !multi.slice(0, 3).some(m => m.id === ev.id && m.date === ev.date));
+        return `<div class="home-col ${key === todayKey ? 'today' : ''}" style="grid-column:${i + 1}; grid-row:${colRow};" onclick="homeOpenDay('${key}')">
+          ${singles.length ? singles.slice(0, 4).map(ev => evButton(ev, key)).join('') : '<div class="home-open">Open</div>'}
+          ${singles.length > 4 ? `<div class="home-more">+${singles.length - 4} more</div>` : ''}
+        </div>`;
+      }).join('');
+      return `<div class="home-week-head"><h2 class="home-section-title">Next 7 Days</h2><span>${label}</span></div>
+        <div class="home-week-grid">${heads}${bars}${cols}</div>`;
+    }
+
+    function renderHome() {
+      const root = document.getElementById('view-home');
+      if (!root) return;
+      const now = new Date();
+      const photo = photoUrls.length
+        ? `<div class="home-photo" id="homePhoto" role="img" aria-label="Family photo" style="background-image:url('${photoUrls[homePhotoIdx % photoUrls.length]}');"></div>`
+        : `<div class="home-photo home-photo-family">${MEMBERS.map(m => homeAvatar(m, 110)).join('')}<div class="home-photo-hint">Add pictures in Settings → Photo Mode to show them here</div></div>`;
+      root.innerHTML = `
+        <section class="home-hero">
+          <div>
+            <div class="home-greet" id="homeGreeting">${homeGreeting(now.getHours())}, Fields family</div>
+            <div class="home-clock" id="homeClock"></div>
+            <div class="home-date">${now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</div>
+            ${homeWeatherHtml()}
+          </div>
+          ${photo}
+        </section>
+        <section class="home-cards">${homeCardsHtml()}</section>
+        <h2 class="home-section-title">The Family</h2>
+        <section class="home-family">${homeFamilyHtml()}</section>
+        <section class="home-week">${homeWeekHtml()}</section>`;
+      updateHomeClock(now);
+    }
+
+    /* Slowly rotate the home photo */
+    setInterval(() => {
+      if (photoUrls.length < 2) return;
+      homePhotoIdx++;
+      const el = document.getElementById('homePhoto');
+      if (el) el.style.backgroundImage = `url('${photoUrls[homePhotoIdx % photoUrls.length]}')`;
+    }, 30000);
+
     /* ---------- Photo Mode (screensaver for the fridge tablet) ---------- */
     const PHOTO_DB_NAME = 'fields_family_hub_photos';
     let photoUrls = [];
@@ -6078,6 +6688,7 @@
           ? `${photoUrls.length} photo${photoUrls.length === 1 ? '' : 's'} saved on this device`
           : 'No photos on this device yet — Photo Mode will show the clock and schedule on your theme background.';
       }
+      renderHome();
     }
 
     async function resizePhoto(file, maxEdge = 1920) {
@@ -6273,7 +6884,7 @@
     let resizeTimer = null;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => { if ((state.calView || 'month') === 'week') renderCalendar(); }, 200);
+      resizeTimer = setTimeout(() => { if ((state.calView || 'month') === 'week') renderCalendar(); renderHome(); }, 200);
     });
 
     document.addEventListener('visibilitychange', () => {
@@ -6468,6 +7079,58 @@
 
     applyFamilyPhotos(readPhotoCache().photos);
 
+    /* ---------- Start Fresh (launch day reset) ---------- */
+    const SAMPLE_EVENT_IDS = ['ev-1', 'ev-2', 'ev-3', 'ev-4', 'ev-5', 'ev-6'];
+    const SAMPLE_GROCERY_IDS = ['g1', 'g2', 'g3', 'g4'];
+    const PREFRESH_BACKUP_KEY = 'fields_family_hub_prefresh_backup';
+
+    function sampleCounts() {
+      return {
+        events: state.events.filter(e => SAMPLE_EVENT_IDS.includes(e.id)).length,
+        groceries: state.groceries.filter(g => SAMPLE_GROCERY_IDS.includes(g.id)).length
+      };
+    }
+
+    function renderFreshNote() {
+      const el = document.getElementById('freshSampleNote');
+      if (!el) return;
+      const c = sampleCounts();
+      el.textContent = c.events || c.groceries
+        ? `Found ${c.events} sample event${c.events === 1 ? '' : 's'} and ${c.groceries} sample grocery item${c.groceries === 1 ? '' : 's'}.`
+        : 'No sample entries left — nothing to remove.';
+    }
+
+    function startFresh() {
+      if (!parentGate(() => startFresh())) return;
+      const removeSamples = document.getElementById('freshRemoveSamples')?.checked;
+      const c = sampleCounts();
+      const owed = ALLOWANCE_KIDS.map(k => `${MEMBERS.find(m => m.id === k).name} $${allowanceOwed(k)}`).join(', ');
+      if (!confirm(`Start fresh on every family device?\n\nStars, allowance owed (${owed}), payment history and checkmarks go to zero.${removeSamples ? `\nAlso removing ${c.events} sample events and ${c.groceries} sample grocery items.` : ''}\n\nEverything else stays.`)) return;
+      const typed = prompt('Type START to confirm.');
+      if ((typed || '').trim().toUpperCase() !== 'START') return showToast('Start Fresh cancelled');
+
+      try { localStorage.setItem(PREFRESH_BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), state })); } catch (e) {}
+      try { downloadBackupFile(); } catch (e) {}
+
+      MEMBER_IDS.forEach(mId => { state.stars[mId] = 0; });
+      state.starLog = {};
+      state.payouts = {};
+      state.cashouts = [];
+      Object.keys(state.chores || {}).forEach(mId => (state.chores[mId] || []).forEach(ch => {
+        ch.done = false;
+        delete ch.doneOn;
+      }));
+      if (removeSamples) {
+        state.events = state.events.filter(e => !SAMPLE_EVENT_IDS.includes(e.id));
+        state.groceries = state.groceries.filter(g => !SAMPLE_GROCERY_IDS.includes(g.id));
+        (state.lists || []).forEach(l => { if (SAMPLE_EVENT_IDS.includes(l.eventId)) delete l.eventId; });
+      }
+      saveState();
+      renderAllViews();
+      renderFreshNote();
+      showToast('Fresh start! Everyone is at zero. Happy New Year 🎉');
+    }
+
     /* ---------- Auto-update: always-on screens pick up new versions on their own ---------- */
     const UPDATE_CHECK_MS = 60 * 60 * 1000;
     let pageFingerprint = null;
@@ -6517,6 +7180,7 @@
     }
 
     initApp();
+    document.body.classList.add('on-home');
     renderFamilyPhotoSettings();
     refreshFamilyPhotosIfChanged(true);
     checkForUpdate();
